@@ -14,6 +14,9 @@ Conduits are the local transport backbone. The legacy line-up is three block typ
 - **Energy Cable** — moves Nero energy (NE) between adjacent machines and batteries. *(Still the way to
   move energy — the universal duct does not carry power.)*
 
+Each conduit's tooltip says what it carries and what it does not, so check it if a line is not moving
+anything: an Item Duct or Energy Cable placed against a fluid machine connects visually but never moves fluid.
+
 All three are crafted cheaply (a row of iron around glass / copper / redstone, six at a time) and
 mined with a pickaxe.
 

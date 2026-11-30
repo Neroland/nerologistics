@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-11-30
+
+### Added
+
+- Duct and cable tooltips say what each one carries and what it does not: the Universal Duct carries items and
+  fluids, the Item Duct only items, the Fluid Duct only fluids, and the Energy Cable only power. They also point
+  to the Configurator for setting faces. An Item Duct or Energy Cable placed against a fluid machine connects
+  visually, but never moves fluid.
+
 ## [0.9.1]
 
 ### Added

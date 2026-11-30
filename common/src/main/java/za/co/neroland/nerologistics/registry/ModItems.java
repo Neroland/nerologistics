@@ -29,7 +29,7 @@ public final class ModItems {
 
     // --- Stage 8: universal duct + native storage ---------------------------
     public static final RegistryEntry<BlockItem> UNIVERSAL_DUCT_ITEM =
-            blockItem("universal_duct", ModBlocks.UNIVERSAL_DUCT);
+            conduitItem("universal_duct", ModBlocks.UNIVERSAL_DUCT);
     public static final RegistryEntry<BlockItem> ITEM_STORAGE_ITEM =
             blockItem("item_storage", ModBlocks.ITEM_STORAGE);
     public static final RegistryEntry<BlockItem> AUTO_CRAFTER_ITEM =
@@ -80,9 +80,9 @@ public final class ModItems {
     public static final RegistryEntry<BlockItem> TRAIN_STATION_ITEM =
             blockItem("train_station", ModBlocks.TRAIN_STATION);
 
-    public static final RegistryEntry<BlockItem> ITEM_DUCT_ITEM = blockItem("item_duct", ModBlocks.ITEM_DUCT);
-    public static final RegistryEntry<BlockItem> FLUID_DUCT_ITEM = blockItem("fluid_duct", ModBlocks.FLUID_DUCT);
-    public static final RegistryEntry<BlockItem> ENERGY_CABLE_ITEM = blockItem("energy_cable", ModBlocks.ENERGY_CABLE);
+    public static final RegistryEntry<BlockItem> ITEM_DUCT_ITEM = conduitItem("item_duct", ModBlocks.ITEM_DUCT);
+    public static final RegistryEntry<BlockItem> FLUID_DUCT_ITEM = conduitItem("fluid_duct", ModBlocks.FLUID_DUCT);
+    public static final RegistryEntry<BlockItem> ENERGY_CABLE_ITEM = conduitItem("energy_cable", ModBlocks.ENERGY_CABLE);
 
     // --- Stage 3 ------------------------------------------------------------
     public static final RegistryEntry<BlockItem> WIRELESS_CARGO_TERMINAL_ITEM =
@@ -118,6 +118,12 @@ public final class ModItems {
                 TRAIN_CARGO_INTERFACE_ITEM, TRAIN_STATION_ITEM, DRONE_HUB_ITEM, ROCKET_CARGO_PORT_ITEM,
                 DRONE_PORT_ITEM, DRONE, HYPERSPEED_CARD,
                 LOGISTICS_DASHBOARD_ITEM, CONFIGURATOR);
+    }
+
+    /** A conduit's block item: its tooltip says what it carries (see {@code item.ConduitBlockItem}). */
+    private static RegistryEntry<BlockItem> conduitItem(String name, RegistryEntry<? extends Block> block) {
+        return ITEMS.register(name, key -> new za.co.neroland.nerologistics.item.ConduitBlockItem(block.get(),
+                new Item.Properties().setId(key), name));
     }
 
     private static RegistryEntry<BlockItem> blockItem(String name, RegistryEntry<? extends Block> block) {

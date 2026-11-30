@@ -221,6 +221,15 @@
   "item.nerologistics.configurator": "Configurator",
   "item.nerologistics.configurator.set": "%s face set to %s",
   "item.nerologistics.configurator.read": "%s face is %s",
+  "tooltip.nerologistics.universal_duct.carries": "Carries items and fluids",
+  "tooltip.nerologistics.universal_duct.not": "Not power: use an Energy Cable",
+  "tooltip.nerologistics.item_duct.carries": "Carries items only",
+  "tooltip.nerologistics.item_duct.not": "Not fluids or power",
+  "tooltip.nerologistics.fluid_duct.carries": "Carries fluids only",
+  "tooltip.nerologistics.fluid_duct.not": "Not items or power",
+  "tooltip.nerologistics.energy_cable.carries": "Carries power only",
+  "tooltip.nerologistics.energy_cable.not": "Not items or fluids",
+  "tooltip.nerologistics.conduit.faces": "Set each face with a Configurator",
 
   "gui.nerologistics.menu_open_failed": "This screen could not be opened — the server platform refused it. If this keeps happening, the server is likely a Bukkit/Paper hybrid, which NeroLogistics does not support.",
 

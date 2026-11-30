@@ -67,3 +67,6 @@ node_modules/
 /neoforge/versions/26.2/logs
 /neoforge/versions/26.3/logs
 /neoforge/versions/1.20.6/logs
+
+### Game logs written by test and run tasks ###
+logs/
