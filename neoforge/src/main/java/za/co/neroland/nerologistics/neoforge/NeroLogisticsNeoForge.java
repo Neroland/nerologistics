@@ -5,8 +5,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
+//? if >=1.20.3 {
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+//?}
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -46,7 +48,11 @@ public final class NeroLogisticsNeoForge {
         NeoForgeNetwork.register(modEventBus);
         // Anonymous, NeroLogistics-only crash reporting (opt-out via config; off in dev unless DSN set).
         NeroLogisticsTelemetry.init();
+        //? if >=1.20.3 {
         modEventBus.addListener(NeroLogisticsNeoForge::onRegisterCapabilities);
+        //?} else {
+        /*LegacyCapabilities.register();
+        *///?}
         // Drive cross-dimension shipment arrivals once per server tick, and capture the running server
         // for the NeroLink module (Core's SPI hands a provider nothing but a player UUID).
         //? if >=1.20.5 {
@@ -76,6 +82,7 @@ public final class NeroLogisticsNeoForge {
         }
     }
 
+    //? if >=1.20.3 {
     private static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         // Energy: cables power the network controller, wireless terminal + drone hub via Core's shared cap.
         event.registerBlockEntity(NeoForgeEnergyLookup.ENERGY, ModBlockEntities.NETWORK_CONTROLLER.get(),
@@ -118,4 +125,5 @@ public final class NeroLogisticsNeoForge {
                         : new net.neoforged.neoforge.items.wrapper.InvWrapper(be));
         *///?}
     }
+    //?}
 }

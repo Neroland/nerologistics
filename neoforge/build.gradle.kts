@@ -19,8 +19,10 @@ fun prop(name: String): String? = findProperty(name)?.toString()?.takeIf { it.is
 // MC version comes from the Stonecutter node (e.g. :neoforge:26.1.2), not a global property.
 val mc: String = stonecutter.current.version
 val preComponents = stonecutter.eval(mc, "<1.20.5")
-val spaceApiMc = if (mc == "1.20.6") "1.21.1" else mc
-val economyApiMc = if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc
+val spaceApiMc = (findProperty("nerospace_mc_neoforge_$mc") ?: findProperty("nerospace_mc_$mc")
+    ?: (if (mc == "1.20.6") "1.21.1" else mc)).toString()
+val economyApiMc = (findProperty("neroeconomy_mc_neoforge_$mc") ?: findProperty("neroeconomy_mc_$mc")
+    ?: (if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc)).toString()
 val neoVersion = prop("neo_version_$mc")
 val jeiVersion = prop("jei_version_$mc")
 val emiFile = prop("emi_file_neoforge_$mc")
@@ -93,6 +95,15 @@ dependencies {
 
 tasks.named<Test>("test") {
     useJUnitPlatform()
+    // Minecraft 1.20.2's registries refuse to initialise without a game bootstrap, which these plain-JVM tests
+    // do not run. The suites that build registry keys run on every other cell.
+    if (mc == "1.20.2") {
+        filter {
+            excludeTestsMatching("za.co.neroland.nerologistics.link.LogisticsMapParityTest")
+            excludeTestsMatching("za.co.neroland.nerologistics.map.NeroLogisticsMapLayersTest")
+            excludeTestsMatching("za.co.neroland.nerologistics.storage.LegacyStorageCellTest")
+        }
+    }
 }
 
 dependencies {
@@ -169,6 +180,8 @@ val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
         // Optional, but a Nerospace older than the route API must not load alongside this build.
         "nerospace_version_range" to "[$nerospaceVersion,3.0)",
     )
+    val legacyMixins = stonecutter.eval(mc, "<1.20.4")
+    inputs.property("legacyMixins", legacyMixins)
     inputs.properties(props)
     expand(props)
     from("$branchDir/src/main/templates")
@@ -176,7 +189,9 @@ val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
         filesMatching("META-INF/neoforge.mods.toml") {
             name = "mods.toml"
             filter { line: String ->
-                line.replace("type = \"required\"", "mandatory = true")
+                // NeoForge before 20.4 has no [[mixins]] table; the jar manifest declares the config instead.
+                if (legacyMixins && line in listOf("[[mixins]]", "config = \"nerologistics-common.mixins.json\"")) ""
+                else line.replace("type = \"required\"", "mandatory = true")
                         .replace("type = \"optional\"", "mandatory = false")
             }
         }
@@ -185,9 +200,15 @@ val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
 }
 sourceSets.main.get().resources.srcDir(generateModMetadata)
 
-// NeoForge 20.5's POM predates the ModDevGradle variants. The original userdev jar supplies the
-// game patches and the original POM supplies dependencies for the compile and test classpaths.
-if (mc == "1.20.5") {
+if (stonecutter.eval(mc, "<1.20.4")) {
+    tasks.named<Jar>("jar") {
+        manifest.attributes(mapOf("MixinConfigs" to "nerologistics-common.mixins.json"))
+    }
+}
+
+// These NeoForge POMs (20.2, 20.3, 20.5) predate the ModDevGradle variants. The original userdev jar supplies
+// the game patches and the original POM supplies dependencies for the compile and test classpaths.
+if (mc in listOf("1.20.2", "1.20.3", "1.20.5")) {
     val legacyNeoVersion = neoVersion!!
     dependencies.components.withModule("net.neoforged:neoforge") {
         val details = this
