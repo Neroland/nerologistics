@@ -31,6 +31,15 @@ public final class InventoryTransfer {
         return be instanceof Container container ? container : null;
     }
 
+    /**
+     * Whether {@code other} holds the very {@code stack} instance at {@code slot} — that is, it is another
+     * window onto the same backing storage as the container {@code stack} was read from. Two independent
+     * inventories never share an {@link ItemStack} instance, so this is exact and costs one slot read.
+     */
+    public static boolean sharesStack(Container other, int slot, ItemStack stack) {
+        return !stack.isEmpty() && slot >= 0 && slot < other.getContainerSize() && other.getItem(slot) == stack;
+    }
+
     private static int[] slotsForFace(Container container, Direction side) {
         if (container instanceof WorldlyContainer worldly) {
             return worldly.getSlotsForFace(side);

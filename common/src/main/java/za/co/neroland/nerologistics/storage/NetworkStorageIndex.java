@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -56,6 +57,10 @@ import za.co.neroland.nerologistics.transport.InventoryTransfer;
  *       {@link StorageNode#storagePriority()}, exact per-cell order inside the bay), then
  *       read-through containers. Extract: cells first, then containers. Item matching is exact
  *       (item + components) end to end.</li>
+ *   <li><b>Shared windows count once.</b> Read-through containers that are doors onto one shared store
+ *       (they hand out the same stack instances, see {@link SharedBacking}) are scanned together and their
+ *       goods counted once; simulated inserts and extracts ask only the first door of such a group. Real
+ *       transfers need no special case: every door moves the same live goods.</li>
  *   <li><b>Master toggle.</b> With {@code enableStorageNetwork=false} the index is empty and all
  *       transfer calls return 0 (drive bays go inert on the same flag).</li>
  * </ul>
@@ -101,17 +106,33 @@ public final class NetworkStorageIndex {
         }
     }
 
-    /** A read-through external source: a vanilla container (ITEM) or Core fluid storage (FLUID). */
+    /**
+     * A read-through external source: a vanilla container (ITEM) or Core fluid storage (FLUID). Item sources
+     * that are windows onto the same goods (see {@link SharedBacking}) form a group led by its first member,
+     * {@link #primary}: the group's goods are counted once, and simulations ask only the leader.
+     */
     private static final class SourceRef {
         final BlockPos pos;
         final Direction side;
+        /** This source's position in {@link NetworkStorageIndex#sources}. */
+        final int index;
+        /** Index of the first source of this source's group; {@link #index} when it shares nothing. */
+        int primary;
+        /** Whether this source shares its goods with another source (set by every full item scan). */
+        boolean shared;
         boolean dirty = true;
         final Map<ItemKey, Long> items = new HashMap<>();
         final Map<Fluid, Long> fluids = new HashMap<>();
 
-        SourceRef(BlockPos pos, Direction side) {
+        SourceRef(BlockPos pos, Direction side, int index) {
             this.pos = pos;
             this.side = side;
+            this.index = index;
+            this.primary = index;
+        }
+
+        boolean leads() {
+            return this.primary == this.index;
         }
     }
 
@@ -180,6 +201,9 @@ public final class NetworkStorageIndex {
             return 0;
         }
         rebuildStructureIfNeeded(level);
+        if (simulate) {
+            groupSources(level);
+        }
         long moved = 0;
         for (NodeRef ref : nodesByPriority(level)) {
             if (moved >= amount) {
@@ -193,6 +217,9 @@ public final class NetworkStorageIndex {
         for (SourceRef ref : this.sources) {
             if (moved >= amount) {
                 break;
+            }
+            if (simulate && !ref.leads()) {
+                continue; // the same room as its group's leader, already counted
             }
             Container container = InventoryTransfer.containerAt(level, ref.pos);
             if (container == null) {
@@ -220,6 +247,9 @@ public final class NetworkStorageIndex {
             return 0;
         }
         rebuildStructureIfNeeded(level);
+        if (simulate) {
+            groupSources(level);
+        }
         long moved = 0;
         for (NodeRef ref : this.nodes) {
             if (moved >= amount) {
@@ -233,6 +263,9 @@ public final class NetworkStorageIndex {
         for (SourceRef ref : this.sources) {
             if (moved >= amount) {
                 break;
+            }
+            if (simulate && !ref.leads()) {
+                continue; // the same goods as its group's leader, already counted
             }
             Container container = InventoryTransfer.containerAt(level, ref.pos);
             if (container == null) {
@@ -352,10 +385,10 @@ public final class NetworkStorageIndex {
                 this.nodes.add(new NodeRef(neighbor.immutable()));
             } else if (this.sources.size() < MAX_READTHROUGH_SOURCES) {
                 if (this.network.medium() == NetworkMedium.ITEM && be instanceof Container) {
-                    this.sources.add(new SourceRef(neighbor.immutable(), ep.neighborSide()));
+                    this.sources.add(new SourceRef(neighbor.immutable(), ep.neighborSide(), this.sources.size()));
                 } else if (this.network.medium() == NetworkMedium.FLUID
                         && FluidLookup.INSTANCE.find(level, neighbor, ep.neighborSide()) != null) {
-                    this.sources.add(new SourceRef(neighbor.immutable(), ep.neighborSide()));
+                    this.sources.add(new SourceRef(neighbor.immutable(), ep.neighborSide(), this.sources.size()));
                 }
             }
         }
@@ -383,33 +416,35 @@ public final class NetworkStorageIndex {
             }
             this.totalsDirty = true;
         }
-        // Read-through sources: full rescan at most once per cooldown; dirty ones always rescan.
+        // Read-through sources: full rescan at most once per cooldown; dirty ones always rescan. A scan never
+        // ran since the last rebuild counts as elapsed (subtracting Long.MIN_VALUE would overflow).
         long now = level.getGameTime();
-        boolean cooldownElapsed = now - this.lastSourceScanTick >= NeroLogisticsConfig.storageIndexRefreshTicks();
-        for (SourceRef ref : this.sources) {
-            if (!ref.dirty && !cooldownElapsed) {
-                continue;
-            }
-            ref.dirty = false;
-            ref.items.clear();
-            ref.fluids.clear();
-            if (this.network.medium() == NetworkMedium.ITEM) {
-                Container container = InventoryTransfer.containerAt(level, ref.pos);
-                if (container != null) {
-                    for (int slot = 0; slot < container.getContainerSize(); slot++) {
-                        ItemStack stack = container.getItem(slot);
-                        if (!stack.isEmpty()) {
-                            ref.items.merge(ItemKey.of(stack), (long) stack.getCount(), Long::sum);
-                        }
+        boolean cooldownElapsed = this.lastSourceScanTick == Long.MIN_VALUE
+                || now - this.lastSourceScanTick >= NeroLogisticsConfig.storageIndexRefreshTicks();
+        if (this.network.medium() == NetworkMedium.ITEM) {
+            if (cooldownElapsed) {
+                scanItemSources(level, this.sources, true);
+            } else {
+                for (SourceRef ref : this.sources) {
+                    if (ref.dirty) {
+                        scanItemSources(level, ref.shared ? groupOf(ref) : List.of(ref), false);
                     }
                 }
-            } else {
+            }
+        } else {
+            for (SourceRef ref : this.sources) {
+                if (!ref.dirty && !cooldownElapsed) {
+                    continue;
+                }
+                ref.dirty = false;
+                ref.items.clear();
+                ref.fluids.clear();
                 NeroFluidStorage storage = FluidLookup.INSTANCE.find(level, ref.pos, ref.side);
                 if (storage != null && storage.getFluid() != Fluids.EMPTY && storage.getAmount() > 0) {
                     ref.fluids.merge(storage.getFluid(), storage.getAmount(), Long::sum);
                 }
+                this.totalsDirty = true;
             }
-            this.totalsDirty = true;
         }
         if (cooldownElapsed) {
             this.lastSourceScanTick = now;
@@ -424,6 +459,70 @@ public final class NetworkStorageIndex {
             for (SourceRef ref : this.sources) {
                 mergeCapped(ref.items, ref.fluids);
             }
+        }
+    }
+
+    /**
+     * Rescans item sources together, counting every stack instance once, so two windows onto the same goods
+     * contribute them once. With {@code regroup} ({@code refs} is then every source, in order) it also records
+     * which sources share goods, for the dirty rescans and simulations until the next full scan.
+     */
+    private void scanItemSources(Level level, List<SourceRef> refs, boolean regroup) {
+        Set<ItemStack> counted = Collections.newSetFromMap(new IdentityHashMap<>());
+        List<List<ItemStack>> held = new ArrayList<>(refs.size());
+        for (SourceRef ref : refs) {
+            ref.dirty = false;
+            ref.items.clear();
+            ref.fluids.clear();
+            List<ItemStack> mine = new ArrayList<>();
+            Container container = InventoryTransfer.containerAt(level, ref.pos);
+            if (container != null) {
+                for (int slot = 0; slot < container.getContainerSize(); slot++) {
+                    ItemStack stack = container.getItem(slot);
+                    if (stack.isEmpty()) {
+                        continue;
+                    }
+                    mine.add(stack);
+                    if (counted.add(stack)) {
+                        ref.items.merge(ItemKey.of(stack), (long) stack.getCount(), Long::sum);
+                    }
+                }
+            }
+            held.add(mine);
+        }
+        if (regroup) {
+            int[] primaries = SharedBacking.primaries(held);
+            boolean[] grouped = new boolean[primaries.length];
+            for (int i = 0; i < primaries.length; i++) {
+                if (primaries[i] != i) {
+                    grouped[i] = true;
+                    grouped[primaries[i]] = true;
+                }
+            }
+            for (int i = 0; i < primaries.length; i++) {
+                SourceRef ref = refs.get(i);
+                ref.primary = refs.get(primaries[i]).index;
+                ref.shared = grouped[i];
+            }
+        }
+        this.totalsDirty = true;
+    }
+
+    /** Every source in {@code ref}'s group, in order (the leader first). */
+    private List<SourceRef> groupOf(SourceRef ref) {
+        List<SourceRef> group = new ArrayList<>();
+        for (SourceRef other : this.sources) {
+            if (other.primary == ref.primary) {
+                group.add(other);
+            }
+        }
+        return group;
+    }
+
+    /** Makes sure the item groups are known before a simulation reads them (one full scan after a rebuild). */
+    private void groupSources(Level level) {
+        if (this.network.medium() == NetworkMedium.ITEM && this.lastSourceScanTick == Long.MIN_VALUE) {
+            refresh(level);
         }
     }
 

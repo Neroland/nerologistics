@@ -63,7 +63,10 @@ storable on it:
 Items inserted into the network go to the best cell first and spill over into read-through
 inventories; extraction drains cells first. The index never scans per tick — it refreshes only
 when something actually changed (drives report changes precisely; plain chests are re-read on a
-short cooldown, default 20 ticks) and is hard-capped so megabases stay smooth. The **Storage
+short cooldown, default 20 ticks) and is hard-capped so megabases stay smooth. Blocks that are several
+doors onto one shared store (for example the storage boxes of a NeroColonies colony, see
+[Colony Sorting Depot](Colony-Sorting-Depot.md)) are counted once, and ducts never shuffle items from one such
+door into another. The **Storage
 Terminal** below is the player-facing window onto this index.
 
 ## Storage Terminal

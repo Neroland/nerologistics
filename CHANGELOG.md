@@ -11,6 +11,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The GitHub wiki copy of each page now opens with a link to the same page on nerolandmc.net (wiki publish workflow only; the mod is unchanged).
 
+## [0.11.0] - 2026-12-04
+
+"Sorting Depot." Written, not yet built or run in a game client.
+
+### Added
+
+- **The Sorting Depot**, a colony building for NeroColonies 0.18.0 or later (data only: NeroLogistics has no Java or
+  manifest dependency on NeroColonies, and the files are read only when it is installed). Three levels under
+  `data/nerologistics/nerocolonies/blueprints/` (`sorting_depot_1` to `_3`, Settled, Growing, Growing), built of
+  Neroland Core metal and glass. A Universal Duct spine runs under the floor; a Network Controller, Storage
+  Terminals and the colony's own storage boxes stand on it, so a terminal shows and moves the colony's goods.
+  Level I: a controller, a terminal and a Colony Depot. Level II adds two Storage Crates, a Drive Bay and two
+  Network Modules. Level III adds a third crate, a second Drive Bay, a second terminal and two more modules. A
+  level's fittings stand on the same cells in the level above, so an upgrade keeps them.
+- `tools/gen_colony_blueprints.py` (standard library only) writes and checks them; `--check` fails on drift.
+- `ColonyBlueprintsTest` checks the files against NeroColonies' mod-building rules and the depot's network
+  layout; `SharedBackingTest` covers the shared-window grouping below.
+- Wiki page `Colony-Sorting-Depot.md`.
+
+### Fixed
+
+- Storage index: read-through containers (chests, warehouses, other mods' inventories) were only re-read after
+  the network itself moved items in or out of them, so changes made by hoppers, players or machines never showed
+  in a terminal until the conduit line changed. They are now re-read on the documented cooldown
+  (`storageIndexRefreshTicks`, default 20). The first-scan check overflowed.
+- Storage index: two blocks that are doors onto one shared store (for example two NeroColonies storage boxes of
+  the same colony) are counted once, not twice, and simulated inserts and extracts ask only the first of them.
+- Ducts: a source no longer "moves" items into another door onto its own goods, which reshuffled slots every
+  tick; each source now resolves its container sinks once per pass instead of once per slot.
+- Ducts: a chest, machine or storage placed beside an existing duct is indexed at once; before, the network's
+  endpoint and storage-index caches were dropped only when the duct line itself changed.
+
+### Notes
+
+- Nothing gates a NeroLogistics block, recipe or item. The blocks in the building work exactly as they do
+  anywhere else.
+- `/nerologistics gallery` is unchanged: no block or item was added. The Sorting Depot is shown in NeroColonies'
+  own gallery, in its mod-building district.
+
 ## [0.10.1] - 2026-12-02
 
 ### Changed

@@ -283,5 +283,8 @@
   "gui.nerologistics.duct.fluid": "Fluid per face: click with a filled bucket",
   "gui.nerologistics.duct.item": "Item filter: click with a sample item",
   "gui.nerologistics.duct.energy": "Cable network: %s NE/t (last 20 ticks)",
-  "block.nerologistics.power.readout": "Stored: %1$s/%2$s NE | Used: %3$s NE/t (last 20 ticks)"
+  "block.nerologistics.power.readout": "Stored: %1$s/%2$s NE | Used: %3$s NE/t (last 20 ticks)",
+  "blueprint.nerologistics.sorting_depot_1": "Sorting Depot I",
+  "blueprint.nerologistics.sorting_depot_2": "Sorting Depot II",
+  "blueprint.nerologistics.sorting_depot_3": "Sorting Depot III"
 }

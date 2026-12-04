@@ -35,6 +35,7 @@ import za.co.neroland.nerolandcore.platform.EnergyLookup;
 import za.co.neroland.nerolandcore.platform.FluidLookup;
 import za.co.neroland.nerolandcore.sideconfig.SideMode;
 
+import za.co.neroland.nerologistics.network.NetworkManager;
 import za.co.neroland.nerologistics.network.NetworkMedium;
 import za.co.neroland.nerologistics.compat.NerospaceCompat;
 import za.co.neroland.nerologistics.storage.StorageNode;
@@ -178,6 +179,14 @@ public abstract class AbstractConduitBlock extends BaseEntityBlock {
         if (connected != state) {
             // UPDATE_CLIENTS only: the arms are cosmetic, so no neighbour-update cascade is needed.
             level.setBlock(pos, connected, Block.UPDATE_CLIENTS);
+            // An arm changes exactly when a storage or machine appeared or went on that face. Drop the
+            // network's endpoint and storage-index caches so it is indexed (or forgotten) now, not only
+            // when the conduit line itself next changes.
+            if (self != null) {
+                for (NetworkMedium medium : self.media()) {
+                    NetworkManager.invalidateAt(level, medium, pos);
+                }
+            }
         }
     }
 
