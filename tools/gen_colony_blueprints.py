@@ -6,7 +6,7 @@ Run from the repository root:
     python3 tools/gen_colony_blueprints.py           # write the JSON, then check it
     python3 tools/gen_colony_blueprints.py --check   # check the shipped JSON only (fails on drift)
 
-NeroColonies (0.18+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``.
+NeroColonies (1.0.0+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``.
 NeroLogistics ships one chain there, the Sorting Depot, levels I to III. It is data only: NeroLogistics never
 depends on NeroColonies, and nothing here gates a NeroLogistics block, recipe or item.
 

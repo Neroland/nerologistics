@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **The Sorting Depot**, a colony building for NeroColonies 0.18.0 or later (data only: NeroLogistics has no Java or
+- **The Sorting Depot**, a colony building for NeroColonies 1.0.0 or later (data only: NeroLogistics has no Java or
   manifest dependency on NeroColonies, and the files are read only when it is installed). Three levels under
   `data/nerologistics/nerocolonies/blueprints/` (`sorting_depot_1` to `_3`, Settled, Growing, Growing), built of
   Neroland Core metal and glass. A Universal Duct spine runs under the floor; a Network Controller, Storage
