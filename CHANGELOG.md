@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Create compatibility (data only): ducts, cables, the Network Controller, Drive Bays, Drone Ports, Wireless Cargo
+  Terminals, Train Stations and the Rocket Cargo Port are in Create's `create:non_movable` block tag
+  (`data/create/tags/block/non_movable.json`), so a Create contraption cannot move a block that a network, channel
+  or shipment knows by its position. No dependency on Create; the tag is only read when Create is installed (Create
+  for Minecraft 1.20.1 on Forge and Fabric, 1.21.1 on NeoForge). Wiki page `Create-Compatibility.md`.
+
+### Changed
+
+- Dependencies: Neroland Core 1.26.4; optional Nerospace 2.8.0 and NeroEconomy 0.9.2; NeoForge, Forge 26.3 and
+  Fabric API patch updates on their Minecraft lines.
+
 ## [0.11.0] - 2026-12-04
 
 "Sorting Depot."

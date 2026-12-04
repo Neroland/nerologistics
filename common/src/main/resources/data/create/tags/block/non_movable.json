@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "nerologistics:item_duct",
+    "nerologistics:fluid_duct",
+    "nerologistics:energy_cable",
+    "nerologistics:universal_duct",
+    "nerologistics:network_controller",
+    "nerologistics:drive_bay",
+    "nerologistics:drone_port",
+    "nerologistics:wireless_cargo_terminal",
+    "nerologistics:train_station",
+    "nerologistics:rocket_cargo_port"
+  ]
+}

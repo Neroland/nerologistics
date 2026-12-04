@@ -37,6 +37,8 @@ Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.
   the POPIA/GDPR data posture (attribution opt-out, the port dispatcher).
 - [Colony Sorting Depot](Colony-Sorting-Depot.md) — with NeroColonies installed, a colony building that
   joins colony storage to a NeroLogistics storage network (data only, optional).
+- [Create Compatibility](Create-Compatibility.md) — which blocks Create's contraptions leave in place, and why
+  (data only, optional).
 - [Configuration](Configuration.md) — every config key, with defaults.
 
 NeroLogistics also ships a **quest pack** (chapter "Supply Lines", 15 quests) that appears in the quest book
