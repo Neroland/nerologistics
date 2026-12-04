@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.11.0] - 2026-12-04
 
-"Sorting Depot." Built on the 26.3 cells and NeoForge 1.21.1 with the tests and `ecjCheck` green; not run in a game client.
+"Sorting Depot."
 
 ### Added
 
