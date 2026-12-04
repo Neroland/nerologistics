@@ -241,8 +241,23 @@ public final class ConduitNetwork {
                 continue;
             }
             Direction fromSide = src.neighborSide();
+            // The container sinks this source could feed, resolved once per source rather than once per slot.
+            // A sink found to be another window onto this source's own goods is dropped for the rest of the pass.
+            List<ConduitEndpoint> containerSinks = new ArrayList<>();
+            for (ConduitEndpoint sink : sinks) {
+                if (!sink.neighborPos().equals(src.neighborPos())
+                        && InventoryTransfer.containerAt(level, sink.neighborPos()) != null) {
+                    containerSinks.add(sink);
+                }
+            }
+            if (containerSinks.isEmpty() && (src.mode() != SideMode.INPUT || storageSinks.isEmpty())) {
+                continue; // nowhere this source's items could go
+            }
             int slot = -1;
             while (budget > 0 && (slot = InventoryTransfer.firstExtractableSlot(from, fromSide, slot)) >= 0) {
+                if (containerSinks.isEmpty() && (src.mode() != SideMode.INPUT || storageSinks.isEmpty())) {
+                    break; // every container sink turned out to share this source's goods
+                }
                 ItemStack stack = from.getItem(slot);
                 if (stack.isEmpty() || !srcBe.itemPasses(src.face(), stack)) {
                     continue;
@@ -266,14 +281,18 @@ public final class ConduitNetwork {
                         budget -= inserted;
                     }
                 }
-                for (ConduitEndpoint sink : sinks) {
+                for (int i = 0; i < containerSinks.size(); i++) {
                     if (budget <= 0 || movedTotal >= want) {
                         break;
                     }
-                    if (sink.neighborPos().equals(src.neighborPos())) {
+                    ConduitEndpoint sink = containerSinks.get(i);
+                    Container to = InventoryTransfer.containerAt(level, sink.neighborPos());
+                    if (to != null && InventoryTransfer.sharesStack(to, slot, stack)) {
+                        // Another window onto the same goods (e.g. two doors onto one shared store): moving
+                        // the stack "into" it would only reshuffle slots, and would repeat every tick.
+                        containerSinks.remove(i--);
                         continue;
                     }
-                    Container to = InventoryTransfer.containerAt(level, sink.neighborPos());
                     AbstractConduitBlockEntity sinkBe = conduitBe(level, sink.conduitPos());
                     if (to == null || sinkBe == null || !sinkBe.itemPasses(sink.face(), stack)) {
                         continue;
