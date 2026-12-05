@@ -5,10 +5,20 @@ All notable changes to **NeroLogistics** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.12.0] - 2026-12-05
+
+"Flow Lines."
 
 ### Added
 
+- **Flow lines on the map** (Neroland Core 1.27.0 map API; drawn by a map mod such as NeroMaps, nothing drawn by
+  NeroLogistics itself). A train haul in transit is a directed line on the "Train stations nearby" layer, from its
+  load station to its unload station; a delivery drone in the air is a directed line on the "Drone ports nearby"
+  layer, from its home port or drone hub to its target. Both are flowing: NeroLogistics only holds a route while
+  something moves along it, so there is no idle or stalled route to draw. Nearby only, like the layers: a line is
+  drawn only when both of its ends are within 64 blocks of the online viewer, in their dimension. Several drones on
+  one run draw one line. Read from the in-transit queue and the drones already loaded near the viewer; never loads
+  a chunk, stores nothing and carries no name, UUID or player position. Wiki page `Maps.md`.
 - Create compatibility (data only): ducts, cables, the Network Controller, Drive Bays, Drone Ports, Wireless Cargo
   Terminals, Train Stations and the Rocket Cargo Port are in Create's `create:non_movable` block tag
   (`data/create/tags/block/non_movable.json`), so a Create contraption cannot move a block that a network, channel
@@ -17,8 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: Neroland Core 1.26.4; optional Nerospace 2.8.0 and NeroEconomy 0.9.2; NeoForge, Forge 26.3 and
-  Fabric API patch updates on their Minecraft lines.
+- Dependencies: Neroland Core 1.27.0 (map lines); optional Nerospace 2.11.0 and NeroEconomy 0.10.0; NeoForge,
+  Forge 26.3 and Fabric API patch updates on their Minecraft lines.
 
 ## [0.11.0] - 2026-12-04
 

@@ -1,7 +1,9 @@
 package za.co.neroland.nerologistics.map;
 
 import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -9,11 +11,13 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
 import za.co.neroland.nerolandcore.map.MapBounds;
+import za.co.neroland.nerolandcore.map.MapFlow;
 import za.co.neroland.nerolandcore.map.MapLabel;
 import za.co.neroland.nerolandcore.map.MapLayerInfo;
 import za.co.neroland.nerolandcore.map.MapLayerProvider;
 import za.co.neroland.nerolandcore.map.MapLayerRegistry;
 import za.co.neroland.nerolandcore.map.MapLayerSink;
+import za.co.neroland.nerolandcore.map.MapLine;
 import za.co.neroland.nerolandcore.map.MapMarker;
 import za.co.neroland.nerolandcore.map.MapViewer;
 import za.co.neroland.nerologistics.NeroLogisticsCommon;
@@ -25,6 +29,15 @@ import za.co.neroland.nerologistics.NeroLogisticsCommon;
  * mode or drone count is attached (a port's name is free text a player typed). Networks, drive bays and rocket
  * flights are deliberately not layers: a drive bay is where a base keeps its storage, and a flight points at
  * a distant destination pad.
+ *
+ * <p>Flow lines (Core 1.27.0): a train haul in transit is a directed line on the train-station layer, from its
+ * load station to its unload station; a drone run under way is a directed line on the drone-port layer, from
+ * the drone's home port or hub to its target. Both are {@link MapFlow#FLOWING}: NeroLogistics only holds a
+ * route while something moves along it (a station or port picks its destination afresh for every haul or
+ * dispatch), so it has no idle or stalled route to draw. A line is drawn only when BOTH ends are within
+ * {@link #NEAR} blocks of the online viewer, so it never points at anything farther away than a marker would
+ * show. Hauls and runs are straight point-to-point routes (two points each; there are no rail blocks or drone
+ * paths to follow).
  */
 public final class NeroLogisticsMapLayers implements MapLayerProvider {
 
@@ -79,6 +92,60 @@ public final class NeroLogisticsMapLayers implements MapLayerProvider {
                 "map.marker.nerologistics.drone_port", sink);
         emit(viewer, dimension, this.source.trainStations(viewer.server(), dimension), TRAIN_STATIONS,
                 "station.", "map.marker.nerologistics.train_station", sink);
+        BlockPos at = viewer.position().orElse(null);
+        if (at == null) {
+            return;
+        }
+        lines(viewer, dimension, this.source.trainHauls(viewer.server(), dimension), TRAIN_STATIONS, "haul.",
+                "map.line.nerologistics.train_haul", sink);
+        lines(viewer, dimension, this.source.droneRuns(viewer.server(), dimension, at, NEAR), DRONE_PORTS,
+                "run.", "map.line.nerologistics.drone_run", sink);
+    }
+
+    /** One line per distinct route whose two ends are both in reach; several drones on one run draw once. */
+    private static void lines(MapViewer viewer, ResourceKey<Level> dimension,
+            Collection<NeroLogisticsMapSource.Route> routes, Identifier layer, String prefix, String labelKey,
+            MapLayerSink sink) {
+        Set<String> drawn = new LinkedHashSet<>();
+        for (NeroLogisticsMapSource.Route route : routes) {
+            if (sink.isFull(layer)) {
+                return;
+            }
+            if (!lineShown(viewer, dimension, route)) {
+                continue;
+            }
+            String id = lineId(prefix, route);
+            if (drawn.add(id)) {
+                sink.line(line(id, layer, dimension, route, labelKey));
+            }
+        }
+    }
+
+    /**
+     * Whether a route is drawn for {@code viewer}: both its ends are in reach ({@link #inReach}) and it is not a
+     * route from a block to itself. Pure.
+     */
+    static boolean lineShown(MapViewer viewer, ResourceKey<Level> dimension, NeroLogisticsMapSource.Route route) {
+        return route != null && !route.from().equals(route.to()) && inReach(viewer, dimension, route.from())
+                && inReach(viewer, dimension, route.to());
+    }
+
+    /** A route's stable id: {@code <prefix><from x.y.z>/<to x.y.z>}. Positions only, never a person. Pure. */
+    static String lineId(String prefix, NeroLogisticsMapSource.Route route) {
+        BlockPos f = route.from();
+        BlockPos t = route.to();
+        return prefix + f.getX() + "." + f.getY() + "." + f.getZ() + "/" + t.getX() + "." + t.getY() + "." + t.getZ();
+    }
+
+    static MapLine line(String id, Identifier layer, ResourceKey<Level> dimension,
+            NeroLogisticsMapSource.Route route, String labelKey) {
+        return MapLine.builder(id, layer, dimension)
+                .point(route.from().getX(), route.from().getZ())
+                .point(route.to().getX(), route.to().getZ())
+                .directed(true)
+                .flow(MapFlow.FLOWING)
+                .label(MapLabel.translatable(labelKey))
+                .build();
     }
 
     private static void emit(MapViewer viewer, ResourceKey<Level> dimension, Collection<BlockPos> positions,

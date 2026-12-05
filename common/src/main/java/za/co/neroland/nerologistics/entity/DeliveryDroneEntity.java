@@ -58,6 +58,16 @@ public class DeliveryDroneEntity extends Entity {
         return this.homePos;
     }
 
+    /** Where this drone is flying to (its cached target point). Meaningful only while {@link #isDispatched()}. */
+    public BlockPos targetPos() {
+        return this.targetPos;
+    }
+
+    /** Whether a port or hub assigned this drone a route; an unassigned drone just hovers. */
+    public boolean isDispatched() {
+        return this.dispatched;
+    }
+
     //? if >=1.20.5 {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {

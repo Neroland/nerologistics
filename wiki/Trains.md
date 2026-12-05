@@ -28,6 +28,11 @@ hauling lots of material across a base or between bases before you have rockets.
 If you run **Create**, the [Train Cargo Interface](Terminals.md) still lets a NeroLogistics network load
 and unload Create trains — native stations are the default, Create trains are a bonus.
 
+## On the map
+
+With a Neroland map mod installed, a haul in transit is drawn as a line from its load station to its unload
+station while both are within 64 blocks of you. See [Maps](Maps.md).
+
 ## Configuration
 
 | Key | Default | Meaning |
