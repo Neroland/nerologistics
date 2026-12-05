@@ -34,6 +34,11 @@ Because a port's cargo buffer is a standard inventory, a duct on network A pushe
 port and a duct on network B pulls them from the matching import port. This is how you run **multiple
 separate controllers** and still move goods between them.
 
+## On the map
+
+With a Neroland map mod installed, a drone in the air is drawn as a line from its port to its target while both
+are within 64 blocks of you. Hyperspeed transfers spawn no drone, so they draw no line. See [Maps](Maps.md).
+
 ## Configuration
 
 | Key | Default | Meaning |
