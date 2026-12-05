@@ -4,7 +4,7 @@ Player- and contributor-facing documentation for **NeroLogistics**, part of the 
 sci-fi Minecraft mod ecosystem. Built on **Neroland Core**.
 
 NeroLogistics moves items, fluids, energy and cargo within a base, wirelessly, by drone and between
-dimensions. Use the matching Neroland Core build at version 1.24.0 or newer (below 2.0).
+dimensions. Use the matching Neroland Core build at version 1.27.0 or newer (below 2.0).
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
 
@@ -33,6 +33,8 @@ Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.
   policies (keep stocked, export excess, auto-ship), rocket-port conditions and redstone alarms.
 - [Companion Link Module](Link-Module.md) — the read-only storage/network/shipment/drone view a
   NeroLink companion client sees, the two safe actions, and why it is scoped by proximity.
+- [Maps](Maps.md) — with a Neroland map mod installed, drone ports, train stations and the drone runs and
+  train hauls under way near you.
 - [Dashboard & Privacy](Dashboard-and-Privacy.md) — the logistics dashboard, the shipping report and
   the POPIA/GDPR data posture (attribution opt-out, the port dispatcher).
 - [Colony Sorting Depot](Colony-Sorting-Depot.md) — with NeroColonies installed, a colony building that

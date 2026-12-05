@@ -1,6 +1,8 @@
 package za.co.neroland.nerologistics.map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -18,10 +20,15 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 
 import za.co.neroland.nerolandcore.map.MapBounds;
+import za.co.neroland.nerolandcore.map.MapFlow;
 import za.co.neroland.nerolandcore.map.MapLayerConformance;
+import za.co.neroland.nerolandcore.map.MapLayerRegistry;
+import za.co.neroland.nerolandcore.map.MapLine;
+import za.co.neroland.nerolandcore.map.MapQueryResult;
 import za.co.neroland.nerolandcore.map.MapViewer;
+import za.co.neroland.nerologistics.map.NeroLogisticsMapSource.Route;
 
-/** Core's map-layer conformance fixture over NeroLogistics' two proximity layers. */
+/** Core's map-layer conformance fixture over NeroLogistics' two proximity layers, markers and flow lines. */
 class NeroLogisticsMapLayersTest {
 
     static final ResourceKey<Level> OVERWORLD =
@@ -35,6 +42,8 @@ class NeroLogisticsMapLayersTest {
     static final class Seeded implements NeroLogisticsMapSource {
         final List<BlockPos> ports = new ArrayList<>();
         final List<BlockPos> stations = new ArrayList<>();
+        final List<Route> hauls = new ArrayList<>();
+        final List<Route> runs = new ArrayList<>();
 
         @Override
         public Collection<BlockPos> dronePorts(@Nullable MinecraftServer server, ResourceKey<Level> dimension) {
@@ -45,6 +54,21 @@ class NeroLogisticsMapLayersTest {
         public Collection<BlockPos> trainStations(@Nullable MinecraftServer server, ResourceKey<Level> dimension) {
             return OVERWORLD.equals(dimension) ? stations : List.of();
         }
+
+        @Override
+        public Collection<Route> trainHauls(@Nullable MinecraftServer server, ResourceKey<Level> dimension) {
+            return OVERWORLD.equals(dimension) ? hauls : List.of();
+        }
+
+        @Override
+        public Collection<Route> droneRuns(@Nullable MinecraftServer server, ResourceKey<Level> dimension,
+                BlockPos centre, int radius) {
+            return OVERWORLD.equals(dimension) ? runs : List.of(); // unfiltered: the provider must filter
+        }
+    }
+
+    static Route route(int fx, int fz, int tx, int tz) {
+        return new Route(new BlockPos(fx, 64, fz), new BlockPos(tx, 64, tz));
     }
 
     static Seeded seeded() {
@@ -54,6 +78,11 @@ class NeroLogisticsMapLayersTest {
         s.ports.add(new BlockPos(70, 64, 0));     // beyond 64 blocks
         s.stations.add(new BlockPos(0, 64, -50));
         s.stations.add(new BlockPos(3_000, 64, 0));
+        s.hauls.add(route(0, -50, 10, -30));      // both ends near: drawn
+        s.hauls.add(route(0, -50, 3_000, 0));     // far end out of reach: not drawn
+        s.runs.add(route(20, 10, -40, 30));       // two drones on one run: drawn once
+        s.runs.add(route(20, 10, -40, 30));
+        s.runs.add(route(20, 10, 70, 0));         // target beyond 64 blocks: not drawn
         return s;
     }
 
@@ -68,8 +97,8 @@ class NeroLogisticsMapLayersTest {
                 .dimensions(OVERWORLD, NETHER)
                 .bounds(MapBounds.around(0, 0, 512))
                 .farBounds(MapBounds.around(20_000, 20_000, 256))
-                .expectEntitledSees(NeroLogisticsMapLayers.DRONE_PORTS, 2)
-                .expectEntitledSees(NeroLogisticsMapLayers.TRAIN_STATIONS, 1)
+                .expectEntitledSees(NeroLogisticsMapLayers.DRONE_PORTS, 3)
+                .expectEntitledSees(NeroLogisticsMapLayers.TRAIN_STATIONS, 2)
                 .verify();
     }
 
@@ -80,5 +109,47 @@ class NeroLogisticsMapLayersTest {
         assertEquals(false, NeroLogisticsMapLayers.inReach(viewer, OVERWORLD, new BlockPos(3_000, 64, 0)),
                 "a station 3 000 blocks away is out of reach however the map is panned");
         assertEquals(false, NeroLogisticsMapLayers.inReach(viewer, OVERWORLD, new BlockPos(70, 64, 0)));
+    }
+
+    @Test
+    void routesUnderWayAreDirectedFlowingLinesWithBothEndsInReach() {
+        MapLayerRegistry.register(new NeroLogisticsMapLayers(seeded()));
+        MapQueryResult r = MapLayerRegistry.query("nerologistics", at(VIEWER, 0, 0), OVERWORLD,
+                MapBounds.around(0, 0, 4_096));
+        List<String> ids = new ArrayList<>();
+        for (MapLine line : r.lines()) {
+            ids.add(line.layer().getPath() + "/" + line.id());
+            assertTrue(line.directed(), "a haul or run goes from its origin to its destination");
+            assertEquals(MapFlow.FLOWING, line.flow(), "a route is only held while something moves along it");
+            assertEquals(2, line.points());
+        }
+        assertEquals(List.of("train_stations/haul.0.64.-50/10.64.-30", "drone_ports/run.20.64.10/-40.64.30"), ids,
+                "one line per distinct route; a route with a far end is not drawn");
+        MapLine haul = r.lines().get(0);
+        assertEquals(List.of(0, -50, 10, -30), List.of(haul.x(0), haul.z(0), haul.x(1), haul.z(1)));
+
+        MapQueryResult offline = MapLayerRegistry.query("nerologistics",
+                MapViewer.forTest(VIEWER, null, null, null), OVERWORLD, MapBounds.around(0, 0, 4_096));
+        assertEquals(List.of(), offline.lines(), "nothing while offline");
+        MapQueryResult far = MapLayerRegistry.query("nerologistics", at(VIEWER, 2_000, 2_000), OVERWORLD,
+                MapBounds.around(0, 0, 4_096));
+        assertEquals(List.of(), far.lines(), "reach is measured from the viewer, not the map bounds");
+    }
+
+    @Test
+    void lineRule() {
+        MapViewer viewer = at(VIEWER, 0, 0);
+        assertTrue(NeroLogisticsMapLayers.lineShown(viewer, OVERWORLD, route(0, -50, 10, -30)));
+        assertFalse(NeroLogisticsMapLayers.lineShown(viewer, OVERWORLD, route(0, -50, 3_000, 0)),
+                "the far end would point past the proximity radius");
+        assertFalse(NeroLogisticsMapLayers.lineShown(viewer, OVERWORLD, route(3_000, 0, 0, -50)),
+                "the origin too");
+        assertFalse(NeroLogisticsMapLayers.lineShown(viewer, NETHER, route(0, -50, 10, -30)),
+                "another dimension");
+        assertFalse(NeroLogisticsMapLayers.lineShown(viewer, OVERWORLD, route(5, 5, 5, 5)), "a route to itself");
+        assertFalse(NeroLogisticsMapLayers.lineShown(MapViewer.forTest(VIEWER, null, null, null), OVERWORLD,
+                route(0, -50, 10, -30)), "an offline viewer");
+        assertFalse(NeroLogisticsMapLayers.lineShown(viewer, OVERWORLD, null));
+        assertEquals("haul.0.64.-50/10.64.-30", NeroLogisticsMapLayers.lineId("haul.", route(0, -50, 10, -30)));
     }
 }
