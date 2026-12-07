@@ -11,7 +11,7 @@
   logistics network); add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerologistics`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerologistics`. Author: **Neroland**.
-- Version: **0.12.0** (`mod_version` in `gradle.properties` is the source of truth). 0.12.0 draws train hauls
+- Version: **0.12.1** (`mod_version` in `gradle.properties` is the source of truth). 0.12.1 guards crash reporting against looping exception chains. 0.12.0 draws train hauls
   in transit and drone runs under way as directed `FLOWING` lines (Core 1.27.0 map API) on the two proximity layers in
   `map/NeroLogisticsMapLayers`, only when both ends are within `MapLayerInfo.BUILT_PROXIMITY` of the online viewer;
   read from the in-transit queue and loaded drone entities, nothing stored. 0.11.0 added the
