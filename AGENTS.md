@@ -11,7 +11,8 @@
   logistics network); add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerologistics`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerologistics`. Author: **Neroland**.
-- Version: **0.12.0** (`mod_version` in `gradle.properties` is the source of truth). 0.12.0 draws train hauls
+- Version: **0.13.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.30.0). 0.13.0 adds
+  Minecraft 26.4 (NeoForge and Fabric). 0.12.0 draws train hauls
   in transit and drone runs under way as directed `FLOWING` lines (Core 1.27.0 map API) on the two proximity layers in
   `map/NeroLogisticsMapLayers`, only when both ends are within `MapLayerInfo.BUILT_PROXIMITY` of the online viewer;
   read from the in-transit queue and loaded drone entities, nothing stored. 0.11.0 added the
@@ -27,8 +28,9 @@
   `compat/nerospace/` may import `za.co.neroland.nerospace.*`, and only behind `NerospaceCompat`'s
   `isModLoaded` guard. Until the Nerospace tag publishes, run `./gradlew publishToMavenLocal` in
   `../nerospace` first. See `docs/NEROSPACE-ROUTE-INTEGRATION.md`.
-- Targets **MC 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2 AND 26.3** on **NeoForge,
-  MinecraftForge/Forge, and Fabric** → the **"27 cells"** (1.21.8 also runs on 1.21.7, 1.21.10 on 1.21.9).
+- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5
+  and 26.4), and Fabric** → **56 cells** (1.21.8 also runs on 1.21.7, 1.21.10 on 1.21.9). Forge has no 26.4 release
+  yet, so 26.4 is NeoForge and Fabric only.
   **Java 25** for 26.x, **Java 21** for 1.21.x. Mappings = official Mojang names (26.x ships de-obfuscated;
   1.21.x Fabric cells use Mojang mappings + remap). Source is written for 26.x; older lines use `//?`
   blocks and the `legacyRenames` list in `stonecutter.gradle.kts`.
@@ -53,7 +55,7 @@
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>`
   (`:fabric:26.1.2 :fabric:26.2 :fabric:26.3 :neoforge:26.1.2 :neoforge:26.2 :neoforge:26.3 :forge:26.1.2 :forge:26.2 :forge:26.3`). `common` is
   NOT a node — its source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins
-  live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions=1.21.1,…,26.3`.
+  live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions=1.20,…,26.4`.
 - **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
 
 - **Shared build conventions.** The scripts apply the `za.co.neroland.*` convention plugins from
