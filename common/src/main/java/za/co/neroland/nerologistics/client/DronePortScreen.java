@@ -56,7 +56,14 @@ public class DronePortScreen extends AbstractContainerScreen<DronePortMenu> {
     }
 
     *///?}
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+        extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
+    }
+
+    *///?}
+    //? if >=26.1 <26.4 {
     @Override
     //?}
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
@@ -75,12 +82,23 @@ public class DronePortScreen extends AbstractContainerScreen<DronePortMenu> {
             extractor.fill(sx, sy, sx + 16, sy + 16, config ? CONFIG : WELL);
             index++;
         }
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*super.extractContents(extractor);
+        *///?} else if >=26.1 {
         super.extractContents(extractor, mouseX, mouseY, partialTick);
         //?}
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+        extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
+    }
+
+    *///?}
+    //? if <26.4 {
     @Override
+    //?}
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font, Component.translatable("block.nerologistics.drone_port.hint"),

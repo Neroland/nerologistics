@@ -73,7 +73,14 @@ public class FilterScreen extends AbstractContainerScreen<FilterMenu> {
     }
 
     *///?}
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+        extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
+    }
+
+    *///?}
+    //? if >=26.1 <26.4 {
     @Override
     //?}
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
@@ -90,12 +97,23 @@ public class FilterScreen extends AbstractContainerScreen<FilterMenu> {
             extractor.fill(sx - 1, sy - 1, sx + 17, sy + 17, WELL_EDGE);
             extractor.fill(sx, sy, sx + 16, sy + 16, WELL);
         }
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*super.extractContents(extractor);
+        *///?} else if >=26.1 {
         super.extractContents(extractor, mouseX, mouseY, partialTick);
         //?}
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+        extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
+    }
+
+    *///?}
+    //? if <26.4 {
     @Override
+    //?}
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         if (this.menu.showsFluids()) {

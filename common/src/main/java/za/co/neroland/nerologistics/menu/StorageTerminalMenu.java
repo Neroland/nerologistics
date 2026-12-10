@@ -140,12 +140,23 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
         checkContainerDataCount(this.data, DATA_COUNT);
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
+                //? if >=26.4 {
+                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9,
+                        INV_X + col * 18, INV_Y + row * 18,
+                        net.minecraft.world.inventory.Slot.Section.INVENTORY));
+                *///?} else {
                 this.addSlot(new Slot(playerInventory, col + row * 9 + 9,
                         INV_X + col * 18, INV_Y + row * 18));
+                //?}
             }
         }
         for (int col = 0; col < 9; col++) {
+            //? if >=26.4 {
+            /*this.addSlot(new Slot(playerInventory, col, INV_X + col * 18, HOTBAR_Y,
+                    net.minecraft.world.inventory.Slot.Section.HOTBAR));
+            *///?} else {
             this.addSlot(new Slot(playerInventory, col, INV_X + col * 18, HOTBAR_Y));
+            //?}
         }
         this.addDataSlots(this.data);
     }
@@ -380,7 +391,11 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
         if (fluid == null || fluid == Fluids.EMPTY) {
             return;
         }
+        //? if >=26.4 {
+        /*Item bucket = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(fluid.getBucket());
+        *///?} else {
         Item bucket = fluid.getBucket();
+        //?}
         if (bucket == Items.AIR) {
             return;
         }

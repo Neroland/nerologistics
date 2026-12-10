@@ -70,7 +70,11 @@ public class DriveBayBlock extends OrientedDeviceBlock {
     /*protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
     *///?}
         return level.getBlockEntity(pos) instanceof DriveBayBlockEntity drive
+                //? if >=26.4 {
+                /*? Math.clamp((int) Math.round(drive.fillFraction() * 15.0), 0, 15)
+                *///?} else {
                 ? Mth.clamp((int) Math.round(drive.fillFraction() * 15.0), 0, 15)
+                //?}
                 : 0;
     }
 
