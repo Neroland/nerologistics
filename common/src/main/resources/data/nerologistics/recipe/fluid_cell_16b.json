@@ -1,4 +1,5 @@
 { "type": "minecraft:crafting_shaped", "category": "misc",
-  "key": { "I": "minecraft:iron_ingot", "G": "minecraft:glass", "B": "minecraft:bucket" },
-  "pattern": [ "IGI", "GBG", "IGI" ],
+  "key": { "I": "minecraft:iron_ingot", "G": "minecraft:glass", "B": "minecraft:bucket",
+    "R": "minecraft:redstone" },
+  "pattern": [ "IGI", "GBG", "IRI" ],
   "result": { "id": "nerologistics:fluid_cell_16b", "count": 1 } }

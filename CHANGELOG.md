@@ -5,6 +5,16 @@ All notable changes to **NeroLogistics** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.1] - 2026-12-10
+
+### Fixed
+
+- The 16B Fluid Cell recipe now has Redstone at the bottom centre, so it no longer clashes with the NeroTech Process Tank.
+
+### Changed
+
+- Optional NeroEconomy pin raised to 0.12.0.
+
 ## [0.13.0] - 2026-12-08
 
 ### Added
