@@ -90,7 +90,14 @@ public class LogisticsProcessorScreen extends AbstractContainerScreen<LogisticsP
     }
 
     *///?}
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+        extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
+    }
+
+    *///?}
+    //? if >=26.1 <26.4 {
     @Override
     //?}
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
@@ -111,7 +118,9 @@ public class LogisticsProcessorScreen extends AbstractContainerScreen<LogisticsP
         for (int rule = 0; rule < RULES; rule++) {
             extractRuleRow(extractor, x, y + ROW_Y + rule * ROW_H, rule);
         }
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*super.extractContents(extractor);
+        *///?} else if >=26.1 {
         super.extractContents(extractor, mouseX, mouseY, partialTick);
         //?}
         extractStatusTooltip(extractor, mouseX, mouseY);
@@ -198,7 +207,16 @@ public class LogisticsProcessorScreen extends AbstractContainerScreen<LogisticsP
         return -1;
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+        extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
+    }
+
+    *///?}
+    //? if <26.4 {
     @Override
+    //?}
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, SUBTLE, false);

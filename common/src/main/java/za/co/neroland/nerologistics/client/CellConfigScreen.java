@@ -71,7 +71,14 @@ public class CellConfigScreen extends AbstractContainerScreen<CellConfigMenu> {
     }
 
     *///?}
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+        extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
+    }
+
+    *///?}
+    //? if >=26.1 <26.4 {
     @Override
     //?}
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
@@ -107,7 +114,9 @@ public class CellConfigScreen extends AbstractContainerScreen<CellConfigMenu> {
                     Component.translatable("gui.nerologistics.cell_config.preset_load"),
                     preset == CellConfigMenu.PRESET_SAVED);
         }
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*super.extractContents(extractor);
+        *///?} else if >=26.1 {
         super.extractContents(extractor, mouseX, mouseY, partialTick);
         //?}
     }
@@ -119,7 +128,16 @@ public class CellConfigScreen extends AbstractContainerScreen<CellConfigMenu> {
         extractor.text(this.font, label, bx + (PW - tw) / 2, by + 2, enabled ? BUTTON_TEXT : DISABLED_TEXT, false);
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+        extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
+    }
+
+    *///?}
+    //? if <26.4 {
     @Override
+    //?}
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font,
