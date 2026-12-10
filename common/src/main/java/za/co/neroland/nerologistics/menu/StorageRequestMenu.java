@@ -26,15 +26,29 @@ public class StorageRequestMenu extends AbstractContainerMenu {
         super(ModMenuTypes.STORAGE_REQUEST.get(), id);
         this.container = container;
         for (int col = 0; col < BUFFER; col++) {
+            //? if >=26.4 {
+            /*this.addSlot(new Slot(container, col, 8 + col * 18, 18, Slot.Section.CONTAINER));
+            *///?} else {
             this.addSlot(new Slot(container, col, 8 + col * 18, 18));
+            //?}
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
+                //? if >=26.4 {
+                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18,
+                        net.minecraft.world.inventory.Slot.Section.INVENTORY));
+                *///?} else {
                 this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                //?}
             }
         }
         for (int col = 0; col < 9; col++) {
+            //? if >=26.4 {
+            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142,
+                    net.minecraft.world.inventory.Slot.Section.HOTBAR));
+            *///?} else {
             this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
+            //?}
         }
     }
 

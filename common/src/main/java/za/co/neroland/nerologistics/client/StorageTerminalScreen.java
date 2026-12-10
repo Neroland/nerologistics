@@ -246,7 +246,14 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
     }
 
     *///?}
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+        extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
+    }
+
+    *///?}
+    //? if >=26.1 <26.4 {
     @Override
     //?}
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
@@ -273,7 +280,9 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
         extractGridEntries(extractor, mouseX, mouseY);
         extractScrollbar(extractor);
         extractButtons(extractor, mouseX, mouseY);
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*super.extractContents(extractor);
+        *///?} else if >=26.1 {
         super.extractContents(extractor, mouseX, mouseY, partialTick);
         //?}
     }
@@ -337,7 +346,12 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
         if (fluid == null || fluid == Fluids.EMPTY) {
             return new ItemStack(Items.BARRIER);
         }
+        //? if >=26.4 {
+        /*ItemStack bucket = new ItemStack(
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(fluid.getBucket()));
+        *///?} else {
         ItemStack bucket = new ItemStack(fluid.getBucket());
+        //?}
         return bucket.isEmpty() ? new ItemStack(Items.BARRIER) : bucket;
     }
 
@@ -372,7 +386,16 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
         extractor.text(this.font, label, x + (bw - tw) / 2, y + 2, lit ? BUTTON_TEXT : SUBTLE, false);
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+        extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
+    }
+
+    *///?}
+    //? if <26.4 {
     @Override
+    //?}
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         int status = this.menu.status();
