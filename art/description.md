@@ -12,7 +12,7 @@
 
 NeroLogistics is the **transport & automation** mod of the Neroland ecosystem — the brain that moves items, fluids, energy and cargo around your base, across it without wires, by drone, and between dimensions. Wire up duct networks, link bases on a wireless channel, stock terminals from across a network, and ship cargo to the Nether (or another planet) by rocket.
 
-Built on **Neroland Core**, so its energy, side-config, progression gates and data handling are shared with the rest of the lineup. *(Early alpha — actively developed.)*
+Built on **Neroland Core**, so its energy, side-config, progression gates and data handling are shared with the rest of the lineup.
 
 ---
 
