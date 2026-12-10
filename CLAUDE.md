@@ -11,7 +11,7 @@
   logistics network); add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerologistics`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerologistics`. Author: **Neroland**.
-- Version: **0.13.1** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.30.0). 0.13.0 adds
+- Version: **0.13.2** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.30.0). 0.13.0 adds
   Minecraft 26.4 (NeoForge, Fabric and Forge). 0.12.0 draws train hauls
   in transit and drone runs under way as directed `FLOWING` lines (Core 1.27.0 map API) on the two proximity layers in
   `map/NeroLogisticsMapLayers`, only when both ends are within `MapLayerInfo.BUILT_PROXIMITY` of the online viewer;
