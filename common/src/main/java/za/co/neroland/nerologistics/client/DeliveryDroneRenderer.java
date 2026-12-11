@@ -53,7 +53,7 @@ public class DeliveryDroneRenderer extends EntityRenderer<DeliveryDroneEntity, D
     //?}
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     public void submit(DeliveryDroneRenderState state, PoseStack poseStack, SubmitNodeCollector collector,
             CameraRenderState cameraState) {
         poseStack.pushPose();
@@ -68,9 +68,9 @@ public class DeliveryDroneRenderer extends EntityRenderer<DeliveryDroneEntity, D
         poseStack.popPose();
         super.submit(state, poseStack, collector, cameraState);
     }
-    *///?}
+    //?}
     //? if >=1.21.9 && <26.3 {
-    @Override
+    /*@Override
     public void submit(DeliveryDroneRenderState state, PoseStack poseStack, SubmitNodeCollector collector,
             CameraRenderState cameraState) {
         poseStack.pushPose();
@@ -86,7 +86,7 @@ public class DeliveryDroneRenderer extends EntityRenderer<DeliveryDroneEntity, D
         poseStack.popPose();
         super.submit(state, poseStack, collector, cameraState);
     }
-    //?}
+    *///?}
     //? if >=1.21.2 && <1.21.9 {
     /*// Before 1.21.9 there is no submit pipeline: the renderer draws straight into the buffer source.
     @Override

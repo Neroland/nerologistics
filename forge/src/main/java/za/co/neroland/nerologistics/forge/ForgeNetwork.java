@@ -93,10 +93,10 @@ import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.ChannelBuilder;
 import net.minecraftforge.network.SimpleChannel;
 //?} else {
-import net.minecraftforge.network.NetworkRegistry;
+/^import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
-//?}
+^///?}
 
 import za.co.neroland.nerologistics.NeroLogisticsCommon;
 import za.co.neroland.nerologistics.network.NeroLogisticsNetwork;
@@ -112,9 +112,9 @@ public final class ForgeNetwork implements INetworkHelper {
         channel = ChannelBuilder.named(new ResourceLocation(NeroLogisticsCommon.MOD_ID, "main"))
                 .networkProtocolVersion(PROTOCOL_VERSION).optional().simpleChannel();
         //?} else {
-        channel = NetworkRegistry.newSimpleChannel(new ResourceLocation(NeroLogisticsCommon.MOD_ID, "main"),
+        /^channel = NetworkRegistry.newSimpleChannel(new ResourceLocation(NeroLogisticsCommon.MOD_ID, "main"),
                 () -> Integer.toString(PROTOCOL_VERSION), ForgeNetwork::acceptVersion, ForgeNetwork::acceptVersion);
-        //?}
+        ^///?}
         int id = 0;
         for (NeroLogisticsNetwork.Clientbound<?> packet : NeroLogisticsNetwork.clientbound()) {
             registerClientbound(packet, id++);
@@ -125,11 +125,11 @@ public final class ForgeNetwork implements INetworkHelper {
     }
 
     //? if <1.20.2 {
-    private static boolean acceptVersion(String version) {
+    /^private static boolean acceptVersion(String version) {
         return Integer.toString(PROTOCOL_VERSION).equals(version) || NetworkRegistry.ABSENT.version().equals(version)
                 || NetworkRegistry.ACCEPTVANILLA.equals(version);
     }
-    //?}
+    ^///?}
 
     private static <T extends LegacyPayload> void registerClientbound(NeroLogisticsNetwork.Clientbound<T> packet, int id) {
         channel.messageBuilder(packet.type().payloadClass(), id, NetworkDirection.PLAY_TO_CLIENT)
@@ -147,8 +147,8 @@ public final class ForgeNetwork implements INetworkHelper {
                     //? if >=1.20.2 {
                     ServerPlayer player = context.getSender();
                     //?} else {
-                    ServerPlayer player = context.get().getSender();
-                    //?}
+                    /^ServerPlayer player = context.get().getSender();
+                    ^///?}
                     if (player != null) {
                         packet.handler().accept(payload, player);
                     }
@@ -161,14 +161,14 @@ public final class ForgeNetwork implements INetworkHelper {
         //? if >=1.20.2 {
         var connection = player.connection.getConnection();
         //?} else {
-        var connection = player.connection.connection;
-        //?}
+        /^var connection = player.connection.connection;
+        ^///?}
         if (channel != null && channel.isRemotePresent(connection)) {
             //? if >=1.20.2 {
             channel.send(payload, connection);
             //?} else {
-            channel.send(PacketDistributor.PLAYER.with(() -> player), payload);
-            //?}
+            /^channel.send(PacketDistributor.PLAYER.with(() -> player), payload);
+            ^///?}
         }
     }
 
@@ -179,8 +179,8 @@ public final class ForgeNetwork implements INetworkHelper {
             //? if >=1.20.2 {
             channel.send(payload, connection.getConnection());
             //?} else {
-            channel.sendToServer(payload);
-            //?}
+            /^channel.sendToServer(payload);
+            ^///?}
         }
     }
 }

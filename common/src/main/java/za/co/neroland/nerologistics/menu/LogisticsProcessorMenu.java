@@ -117,20 +117,20 @@ public class LogisticsProcessorMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 //? if >=26.4 {
-                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 178 + row * 18,
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 178 + row * 18,
                         net.minecraft.world.inventory.Slot.Section.INVENTORY));
-                *///?} else {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 178 + row * 18));
-                //?}
+                //?} else {
+                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 178 + row * 18));
+                *///?}
             }
         }
         for (int col = 0; col < 9; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 236,
+            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 236,
                     net.minecraft.world.inventory.Slot.Section.HOTBAR));
-            *///?} else {
-            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 236));
-            //?}
+            //?} else {
+            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 236));
+            *///?}
         }
         this.addDataSlots(this.data);
     }
@@ -139,10 +139,10 @@ public class LogisticsProcessorMenu extends AbstractContainerMenu {
     private static final class GhostSlot extends Slot {
         GhostSlot(Container container, int index, int x, int y) {
             //? if >=26.4 {
-            /*super(container, index, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, index, x, y);
-            //?}
+            super(container, index, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, index, x, y);
+            *///?}
         }
 
         @Override

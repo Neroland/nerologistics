@@ -71,10 +71,10 @@ public class DriveBayBlock extends OrientedDeviceBlock {
     *///?}
         if (!(level.getBlockEntity(pos) instanceof DriveBayBlockEntity drive)) return 0;
         //? if >=26.4 {
-        /*return Math.clamp((int) Math.round(drive.fillFraction() * 15.0), 0, 15);
-        *///?} else {
-        return Mth.clamp((int) Math.round(drive.fillFraction() * 15.0), 0, 15);
-        //?}
+        return Math.clamp((int) Math.round(drive.fillFraction() * 15.0), 0, 15);
+        //?} else {
+        /*return Mth.clamp((int) Math.round(drive.fillFraction() * 15.0), 0, 15);
+        *///?}
     }
 
     //? if <1.21.5 {

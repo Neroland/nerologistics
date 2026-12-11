@@ -247,15 +247,15 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
 
     *///?}
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractContents(GuiGraphicsExtractor extractor) {
         extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
     }
 
-    *///?}
-    //? if >=26.1 <26.4 {
-    @Override
     //?}
+    //? if >=26.1 <26.4 {
+    /*@Override
+    *///?}
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         int x = this.leftPos;
         int y = this.topPos;
@@ -281,10 +281,10 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
         extractScrollbar(extractor);
         extractButtons(extractor, mouseX, mouseY);
         //? if >=26.4 {
-        /*super.extractContents(extractor);
-        *///?} else if >=26.1 {
-        super.extractContents(extractor, mouseX, mouseY, partialTick);
-        //?}
+        super.extractContents(extractor);
+        //?} else if >=26.1 {
+        /*super.extractContents(extractor, mouseX, mouseY, partialTick);
+        *///?}
     }
 
     private void extractGridEntries(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
@@ -347,11 +347,11 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
             return new ItemStack(Items.BARRIER);
         }
         //? if >=26.4 {
-        /*ItemStack bucket = new ItemStack(
+        ItemStack bucket = new ItemStack(
                 net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(fluid.getBucket()));
-        *///?} else {
-        ItemStack bucket = new ItemStack(fluid.getBucket());
-        //?}
+        //?} else {
+        /*ItemStack bucket = new ItemStack(fluid.getBucket());
+        *///?}
         return bucket.isEmpty() ? new ItemStack(Items.BARRIER) : bucket;
     }
 
@@ -387,15 +387,15 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     protected void extractLabels(GuiGraphicsExtractor extractor) {
         extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
     }
 
-    *///?}
-    //? if <26.4 {
-    @Override
     //?}
+    //? if <26.4 {
+    /*@Override
+    *///?}
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         int status = this.menu.status();

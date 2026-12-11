@@ -72,15 +72,15 @@ public class CellConfigScreen extends AbstractContainerScreen<CellConfigMenu> {
 
     *///?}
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractContents(GuiGraphicsExtractor extractor) {
         extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
     }
 
-    *///?}
-    //? if >=26.1 <26.4 {
-    @Override
     //?}
+    //? if >=26.1 <26.4 {
+    /*@Override
+    *///?}
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         int x = this.leftPos;
         int y = this.topPos;
@@ -115,10 +115,10 @@ public class CellConfigScreen extends AbstractContainerScreen<CellConfigMenu> {
                     preset == CellConfigMenu.PRESET_SAVED);
         }
         //? if >=26.4 {
-        /*super.extractContents(extractor);
-        *///?} else if >=26.1 {
-        super.extractContents(extractor, mouseX, mouseY, partialTick);
-        //?}
+        super.extractContents(extractor);
+        //?} else if >=26.1 {
+        /*super.extractContents(extractor, mouseX, mouseY, partialTick);
+        *///?}
     }
 
     private void drawPresetButton(GuiGraphicsExtractor extractor, int bx, int by, Component label, boolean enabled) {
@@ -129,15 +129,15 @@ public class CellConfigScreen extends AbstractContainerScreen<CellConfigMenu> {
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     protected void extractLabels(GuiGraphicsExtractor extractor) {
         extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
     }
 
-    *///?}
-    //? if <26.4 {
-    @Override
     //?}
+    //? if <26.4 {
+    /*@Override
+    *///?}
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font,

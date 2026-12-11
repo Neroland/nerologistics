@@ -59,30 +59,30 @@ public class AutoCrafterMenu extends AbstractContainerMenu {
         // Real output buffer row.
         for (int col = 0; col < OUTPUT; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(output, col, 8 + col * 18, 78, Slot.Section.RESULT));
-            *///?} else {
-            this.addSlot(new Slot(output, col, 8 + col * 18, 78));
-            //?}
+            this.addSlot(new Slot(output, col, 8 + col * 18, 78, Slot.Section.RESULT));
+            //?} else {
+            /*this.addSlot(new Slot(output, col, 8 + col * 18, 78));
+            *///?}
         }
 
         // Player inventory + hotbar.
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 //? if >=26.4 {
-                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 114 + row * 18,
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 114 + row * 18,
                         net.minecraft.world.inventory.Slot.Section.INVENTORY));
-                *///?} else {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 114 + row * 18));
-                //?}
+                //?} else {
+                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 114 + row * 18));
+                *///?}
             }
         }
         for (int col = 0; col < 9; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 172,
+            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 172,
                     net.minecraft.world.inventory.Slot.Section.HOTBAR));
-            *///?} else {
-            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 172));
-            //?}
+            //?} else {
+            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 172));
+            *///?}
         }
     }
 
@@ -134,10 +134,10 @@ public class AutoCrafterMenu extends AbstractContainerMenu {
     private static final class GhostSlot extends Slot {
         GhostSlot(Container container, int index, int x, int y) {
             //? if >=26.4 {
-            /*super(container, index, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, index, x, y);
-            //?}
+            super(container, index, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, index, x, y);
+            *///?}
         }
 
         @Override

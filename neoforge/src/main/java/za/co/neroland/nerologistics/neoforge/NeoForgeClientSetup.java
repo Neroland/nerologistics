@@ -2,11 +2,11 @@ package za.co.neroland.nerologistics.neoforge;
 
 import net.neoforged.bus.api.IEventBus;
 //? if <26.4 {
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+*///?}
 //? if >=1.20.4 <26.4 {
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+*///?}
 
 import za.co.neroland.nerologistics.client.AutoCrafterScreen;
 import za.co.neroland.nerologistics.client.BufferScreen;
@@ -29,22 +29,22 @@ public final class NeoForgeClientSetup {
 
     public static void init(IEventBus modEventBus) {
         //? if >=26.4 {
-        /*// 26.4 keeps menu screens and entity renderers in client registries, filled through RegisterEvent.
+        // 26.4 keeps menu screens and entity renderers in client registries, filled through RegisterEvent.
         modEventBus.addListener(NeoForgeClientSetup::onRegisterClientRegistries);
-        *///?} else if >=1.20.4 {
-        modEventBus.addListener(NeoForgeClientSetup::onRegisterScreens);
-        //?} else {
+        //?} else if >=1.20.4 {
+        /*modEventBus.addListener(NeoForgeClientSetup::onRegisterScreens);
+        *///?} else {
         /*// NeoForge 20.2 / 20.3 have no RegisterMenuScreensEvent: screens go through vanilla MenuScreens in client setup.
         modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) ->
                 event.enqueueWork(NeoForgeClientSetup::registerLegacyScreens));
         *///?}
         //? if <26.4 {
-        modEventBus.addListener(NeoForgeClientSetup::onRegisterRenderers);
-        //?}
+        /*modEventBus.addListener(NeoForgeClientSetup::onRegisterRenderers);
+        *///?}
     }
 
     //? if >=26.4 {
-    /*private static void onRegisterClientRegistries(net.neoforged.neoforge.registries.RegisterEvent event) {
+    private static void onRegisterClientRegistries(net.neoforged.neoforge.registries.RegisterEvent event) {
         event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper -> {
             screen(helper, ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
             screen(helper, ModMenuTypes.FILTER.get(), FilterScreen::new);
@@ -73,8 +73,8 @@ public final class NeoForgeClientSetup {
             net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
         helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
     }
-    *///?} else if >=1.20.4 {
-    private static void onRegisterScreens(RegisterMenuScreensEvent event) {
+    //?} else if >=1.20.4 {
+    /*private static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
         event.register(ModMenuTypes.FILTER.get(), FilterScreen::new);
         event.register(ModMenuTypes.AUTO_CRAFTER.get(), AutoCrafterScreen::new);
@@ -85,7 +85,7 @@ public final class NeoForgeClientSetup {
         event.register(ModMenuTypes.STORAGE_TERMINAL.get(), StorageTerminalScreen::new);
         event.register(ModMenuTypes.LOGISTICS_PROCESSOR.get(), LogisticsProcessorScreen::new);
     }
-    //?} else {
+    *///?} else {
     /*private static void registerLegacyScreens() {
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.FILTER.get(), FilterScreen::new);
@@ -100,8 +100,8 @@ public final class NeoForgeClientSetup {
     *///?}
 
     //? if <26.4 {
-    private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    /*private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.DELIVERY_DRONE.get(), DeliveryDroneRenderer::new);
     }
-    //?}
+    *///?}
 }

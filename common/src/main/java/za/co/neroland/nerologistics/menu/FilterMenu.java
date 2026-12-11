@@ -65,20 +65,20 @@ public class FilterMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 //? if >=26.4 {
-                /*this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 140 + row * 18,
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 140 + row * 18,
                         net.minecraft.world.inventory.Slot.Section.INVENTORY));
-                *///?} else {
-                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 140 + row * 18));
-                //?}
+                //?} else {
+                /*this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 140 + row * 18));
+                *///?}
             }
         }
         for (int col = 0; col < 9; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(inventory, col, 8 + col * 18, 198,
+            this.addSlot(new Slot(inventory, col, 8 + col * 18, 198,
                     net.minecraft.world.inventory.Slot.Section.HOTBAR));
-            *///?} else {
-            this.addSlot(new Slot(inventory, col, 8 + col * 18, 198));
-            //?}
+            //?} else {
+            /*this.addSlot(new Slot(inventory, col, 8 + col * 18, 198));
+            *///?}
         }
         updateData();
         addDataSlots(this.data);
@@ -215,10 +215,10 @@ public class FilterMenu extends AbstractContainerMenu {
 
         GhostSlot(Container container, int index, int x, int y, int medium) {
             //? if >=26.4 {
-            /*super(container, index, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, index, x, y);
-            //?}
+            super(container, index, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, index, x, y);
+            *///?}
             this.medium = medium;
         }
 
