@@ -15,8 +15,8 @@
   "item.nerologistics.universal_duct": "Universal Duct",
   "block.nerologistics.item_storage": "Item Storage",
   "item.nerologistics.item_storage": "Item Storage",
-  "block.nerologistics.auto_crafter": "Auto-Crafter",
-  "item.nerologistics.auto_crafter": "Auto-Crafter",
+  "block.nerologistics.auto_crafter": "Pattern Crafter",
+  "item.nerologistics.auto_crafter": "Pattern Crafter",
   "block.nerologistics.buffer": "Buffer",
   "item.nerologistics.buffer": "Buffer",
   "block.nerologistics.buffer.hint": "Sneak-click block to toggle mode",
@@ -218,7 +218,6 @@
 
   "entity.nerologistics.delivery_drone": "Delivery Drone",
 
-  "item.nerologistics.configurator": "Configurator",
   "item.nerologistics.configurator.set": "%s face set to %s",
   "item.nerologistics.configurator.read": "%s face is %s",
   "tooltip.nerologistics.universal_duct.carries": "Carries items and fluids",
@@ -249,7 +248,7 @@
   "quest.nerologistics.supply_lines.off_the_leash.title": "Off the Leash",
   "quest.nerologistics.supply_lines.off_the_leash.desc": "A wireless terminal: the network in your pocket. Reach your storage from across the base without walking back to the screen.",
   "quest.nerologistics.supply_lines.self_assembly.title": "Self-Assembly",
-  "quest.nerologistics.supply_lines.self_assembly.desc": "An auto crafter and a logistics processor. Teach the network a recipe once and it will make the thing for you, every time you ask.",
+  "quest.nerologistics.supply_lines.self_assembly.desc": "A pattern crafter and a logistics processor. Teach the network a recipe once and it will make the thing for you, every time you ask.",
   "quest.nerologistics.supply_lines.drone_corps.title": "Drone Corps",
   "quest.nerologistics.supply_lines.drone_corps.desc": "A drone port and a pair of drones. Cargo that flies itself between outposts - the sky is now part of the supply chain.",
   "quest.nerologistics.supply_lines.rail_freight.title": "Rail Freight",

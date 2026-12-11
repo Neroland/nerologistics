@@ -86,17 +86,17 @@ public final class NeroLogisticsConfig {
 
     // --- Stage 9: native auto-crafting -------------------------------------
     private static final ConfigValue<Boolean> ENABLE_AUTO_CRAFTING = SCHEMA.bool("enableAutoCrafting",
-            true, true, "master toggle for the auto-crafter");
+            true, true, "master toggle for the Pattern Crafter");
 
     private static final ConfigValue<Integer> CRAFT_INTERVAL = SCHEMA.intRange("craftIntervalTicks",
-            20, 1, 1_200, true, "ticks between an auto-crafter's crafting passes");
+            20, 1, 1_200, true, "ticks between a Pattern Crafter's crafting passes");
 
     private static final ConfigValue<Integer> AUTO_CRAFT_ENERGY = SCHEMA.intRange("autoCraftEnergyPerCraft",
-            200, 0, 10_000_000, true, "NE charged per item crafted by an auto-crafter");
+            200, 0, 10_000_000, true, "NE charged per item crafted by a Pattern Crafter");
 
     private static final ConfigValue<Integer> AUTO_CRAFTS_PER_INTERVAL = SCHEMA.intRange("autoCraftsPerInterval",
             4, 1, 4_096, true,
-            "base crafts an auto-crafter runs per interval (scaled by the managing controller's capacity)");
+            "base crafts a Pattern Crafter runs per interval (scaled by the managing controller's capacity)");
 
     // --- Stage 3: wireless + drones ----------------------------------------
     private static final ConfigValue<Integer> WIRELESS_RANGE = SCHEMA.intRange("wirelessRange",

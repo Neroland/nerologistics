@@ -99,17 +99,20 @@ public final class NeroLogisticsCommands {
             "Live stats + shipping report (also /nerologistics shipping)"
     };
 
-    /** The non-block item components, shown in floating item frames alongside the block row. */
+    /**
+     * The non-block item components (namespace:path), shown in floating item frames alongside the block row.
+     * The Configurator is Neroland Core's shared one.
+     */
     private static final String[] ITEM_SHOWCASE = {
-            "drone", "hyperspeed_card", "configurator",
-            "wireless_terminal", "item_cell_64k", "fluid_cell_128b"
+            "nerologistics:drone", "nerologistics:hyperspeed_card", "nerolandcore:configurator",
+            "nerologistics:wireless_terminal", "nerologistics:item_cell_64k", "nerologistics:fluid_cell_128b"
     };
 
     /** One-line usage hint per {@link #ITEM_SHOWCASE} entry (same order). */
     private static final String[] ITEM_SHOWCASE_USAGE = {
             "Load into a Drone Port — each drone is a parallel lane",
             "Drone Port upgrade — instant, unrendered transfer",
-            "Duct face modes · cargo port lane (sneak: launch schedule)",
+            "Core's wrench: duct face modes · cargo port lane (sneak: schedule)",
             "Sneak-click a Controller to bind, then use anywhere in range",
             "Item storage for the Drive Bay — sneak-use to partition/prioritise",
             "Fluid storage for the Drive Bay"
@@ -236,8 +239,12 @@ public final class NeroLogisticsCommands {
         // --- Item components: floating item frames on plinths, a short row in front of the blocks ---
         for (int i = 0; i < ITEM_SHOWCASE.length; i++) {
             int x = bx + i * SPACING;
-            itemDisplay(level, new BlockPos(x, fy + 1, bz + 2), ITEM_SHOWCASE[i],
-                    Component.translatable("item.nerologistics." + ITEM_SHOWCASE[i]),
+            String id = ITEM_SHOWCASE[i];
+            int colon = id.indexOf(':');
+            String namespace = id.substring(0, colon);
+            String path = id.substring(colon + 1);
+            itemDisplay(level, new BlockPos(x, fy + 1, bz + 2), namespace, path,
+                    Component.translatable("item." + namespace + "." + path),
                     ITEM_SHOWCASE_USAGE[i]);
         }
 
@@ -368,12 +375,11 @@ public final class NeroLogisticsCommands {
         }
     }
 
-    /** A plinth with a floating (frameless) item frame on top showing {@code itemName}, plus a label. */
-    private static void itemDisplay(ServerLevel level, BlockPos plinth, String itemName, Component name,
-            String usage) {
+    /** A plinth with a floating (frameless) item frame on top showing {@code namespace:path}, plus a label. */
+    private static void itemDisplay(ServerLevel level, BlockPos plinth, String namespace, String path,
+            Component name, String usage) {
         level.setBlockAndUpdate(plinth, Blocks.SMOOTH_STONE.defaultBlockState());
-        Item item = BuiltInRegistries.ITEM.getValue(
-                Identifier.fromNamespaceAndPath(NeroLogisticsCommon.MOD_ID, itemName));
+        Item item = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(namespace, path));
         ItemFrame frame = new ItemFrame(level, plinth.above(), Direction.UP);
         frame.setInvisible(true);
         //? if >=26.3 {

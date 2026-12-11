@@ -25,8 +25,8 @@ See [Buffers](Buffers.md).
 
 ## Auto-crafting
 
-- **`enableAutoCrafting`** (default `true`) — master toggle for the auto-crafter.
-- **`craftIntervalTicks`** (default `20`) — ticks between an auto-crafter's crafting passes.
+- **`enableAutoCrafting`** (default `true`) — master toggle for the Pattern Crafter.
+- **`craftIntervalTicks`** (default `20`) — ticks between a Pattern Crafter's crafting passes.
 - **`autoCraftEnergyPerCraft`** (default `200`) — NE charged per item crafted.
 - **`autoCraftsPerInterval`** (default `4`) — base crafts per pass, scaled by the managing controller's
   capacity.

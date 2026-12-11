@@ -1,11 +1,11 @@
 # Auto-Crafting
 
-The **Auto-Crafter** crafts items on its own by pulling ingredients from the network it is attached to.
-Each Auto-Crafter holds one **pattern** (a recipe) and keeps producing it from network stock.
+The **Pattern Crafter** crafts items on its own by pulling ingredients from the network it is attached to.
+Each Pattern Crafter holds one **pattern** (a recipe) and keeps producing it from network stock.
 
 ## How it works
 
-1. Place an Auto-Crafter touching a [duct](Universal-Duct-and-Storage.md) line and power it with an
+1. Place a Pattern Crafter touching a [duct](Universal-Duct-and-Storage.md) line and power it with an
    [Energy Cable](Conduits.md).
 2. **Right-click** to open it. The left 3×3 grid is the **pattern inputs**; the slot to the right is the
    **pattern output**.
@@ -16,7 +16,7 @@ Each Auto-Crafter holds one **pattern** (a recipe) and keeps producing it from n
    it consumes one of each input and places the output in its **output buffer** (the bottom row), which
    ducts and hoppers then distribute.
 
-Because the output is stored in the pattern, the Auto-Crafter can produce **any** recipe — vanilla or
+Because the output is stored in the pattern, the Pattern Crafter can produce **any** recipe — vanilla or
 modded — without a recipe lookup.
 
 ## Throughput
@@ -29,7 +29,7 @@ as transport. Each craft costs energy (`autoCraftEnergyPerCraft`) and the pass i
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `enableAutoCrafting` | `true` | Master toggle for the auto-crafter. |
+| `enableAutoCrafting` | `true` | Master toggle for the Pattern Crafter. |
 | `craftIntervalTicks` | `20` | Ticks between crafting passes. |
 | `autoCraftEnergyPerCraft` | `200` | NE charged per item crafted. |
 | `autoCraftsPerInterval` | `4` | Base crafts per pass (scaled by the controller's capacity). |

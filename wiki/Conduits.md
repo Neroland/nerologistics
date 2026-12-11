@@ -49,8 +49,10 @@ NeroLogistics standalone or alongside the other Nero mods.
 
 ## Per-face modes
 
-Right-click with an empty hand or sneak-use a NeroLogistics, Nerospace or NeroTech Configurator to
-open the face panel. Right-click a face while holding a Configurator to cycle it directly.
+Right-click with an empty hand or sneak-use the Configurator to open the face panel. Right-click a
+face while holding a Configurator to cycle it directly. The Configurator is Neroland Core's shared
+wrench (`nerolandcore:configurator`), the same one every Nero mod's machines answer to; an old
+NeroLogistics Configurator turns into it when the world loads.
 
 Every conduit face carries a Core **side-config** mode for its medium's channel, exactly like a
 machine face:
