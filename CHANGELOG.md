@@ -5,6 +5,17 @@ All notable changes to **NeroLogistics** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.1] - 2026-12-11
+
+### Fixed
+
+- Fabric 26.4: the game crashed while creating or loading a world, because the `/nerologistics` command used a check
+  that Minecraft 26.4 no longer accepts. The command now checks that it was run by a player when it runs.
+
+### Changed
+
+- Dependencies: Nerospace 2.16.0 (optional), NeoForge 26.4.0.19-beta, Forge 26.4-67.0.4.
+
 ## [0.14.0] - 2026-12-11
 
 ### Changed
