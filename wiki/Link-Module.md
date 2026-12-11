@@ -118,7 +118,7 @@ are offline, which is rather the point of an alert.
 
 ### What is deliberately absent
 
-No action extracts from the storage network, pushes items into a buffer, runs the auto-crafter, fires
+No action extracts from the storage network, pushes items into a buffer, runs the Pattern Crafter, fires
 a cargo port early or retargets a drone port. All of those move quantities of things in a world you
 are not standing in. **Cancelling a shipment in flight is absent for the same reason**: the manifest
 holds the only copy of its payload, so "cancel" would have to either destroy it or materialise it

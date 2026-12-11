@@ -12,7 +12,7 @@ middle slots, iron on either side of the centre, and redstone in the centre.
 
 - **One line, two media.** Internally the duct joins both the item and fluid networks at the same
   positions, so you no longer run parallel item and fluid lines.
-- **Faces.** Right-click with an empty hand or sneak-use a Configurator to open all six face controls.
+- **Faces.** Right-click with an empty hand or sneak-use the Configurator (Neroland Core) to open all six face controls.
   Click any face to cycle Off, In, Out and Both. The mode applies to both items and fluids.
 - **Item filter.** Click a filter slot with a sample item, or shift-click a sample in your inventory.
   An empty item filter lets all items through.

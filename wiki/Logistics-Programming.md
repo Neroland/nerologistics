@@ -7,7 +7,7 @@ automation mods.
 ## The block
 
 Place the processor against any **item duct** (or universal duct) and it joins that network, exactly
-like the buffer and auto-crafter. Right-click opens the rule GUI. The processor draws NE from energy
+like the buffer and Pattern Crafter. Right-click opens the rule GUI. The processor draws NE from energy
 cables and charges a small amount per executed action (`logisticsEnergyPerAction`, default 100).
 
 ## Rules

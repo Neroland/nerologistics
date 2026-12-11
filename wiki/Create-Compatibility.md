@@ -31,7 +31,7 @@ that is now empty. These blocks are in `create:non_movable`, so Create will not 
 | Train Station | Listed by position for its line; hauls in transit are delivered to the station's recorded position. |
 | Rocket Cargo Port | Shipments record the port's position as their origin, and the port keeps its dispatcher and schedule for that place. |
 
-Everything else moves with a contraption as normal: terminals, buffers, item storage, the auto-crafter, the logistics
+Everything else moves with a contraption as normal: terminals, buffers, item storage, the Pattern Crafter, the logistics
 processor, the drone hub, the Train Cargo Interface (built for Create trains), Network Modules and the dashboard. When
 a moved block lands next to a network again, the network finds it on its next look-up.
 

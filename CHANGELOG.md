@@ -5,12 +5,21 @@ All notable changes to **NeroLogistics** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.14.0] - 2026-12-11
 
 ### Changed
 
+- The Configurator is now Neroland Core's shared one (`nerolandcore:configurator`), the same wrench every Nero mod's
+  machines answer to. It still sets duct faces, opens the face panel, cycles a Rocket Cargo Port's shipping class and
+  launch schedule and reads a device's power, exactly as before. NeroLogistics no longer registers its own
+  Configurator item, recipe or texture. Existing NeroLogistics Configurators turn into Core's when the world loads.
+- The Auto-Crafter is now called the **Pattern Crafter**. Its id (`nerologistics:auto_crafter`), recipe and
+  behaviour are unchanged, so placed crafters and their patterns stay as they are.
+- `/nerologistics gallery` shows Core's Configurator in the item row.
 - Store page: drop the out-of-date alpha and beta labels.
 - Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
+- Dependencies: Neroland Core 1.33.0 (required for the shared Configurator), NeoForge 26.4.0.16-beta, Forge
+  26.4-67.0.2; optional Nerospace 2.15.2 and NeroEconomy 0.12.1.
 
 ## [0.13.2] - 2026-12-10
 
@@ -25,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Dependencies: Neroland Core 1.31.1.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
 
 ## [0.13.1] - 2026-12-10
 

@@ -21,7 +21,7 @@ import za.co.neroland.nerolandcore.registry.BlockCodecs;
 import za.co.neroland.nerologistics.menu.MenuOpener;
 import za.co.neroland.nerologistics.registry.ModBlockEntities;
 
-/** Auto-Crafter block — right-click opens the pattern GUI; a server ticker drives crafting. */
+/** Pattern Crafter block (id {@code auto_crafter}) — right-click opens the pattern GUI; a server ticker drives crafting. */
 public class AutoCrafterBlock extends OrientedDeviceBlock {
 
     public static final MapCodec<AutoCrafterBlock> CODEC = BlockCodecs.simple(AutoCrafterBlock::new);

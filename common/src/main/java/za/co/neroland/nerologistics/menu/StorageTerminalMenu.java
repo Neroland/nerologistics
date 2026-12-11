@@ -141,22 +141,22 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 //? if >=26.4 {
-                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9,
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9,
                         INV_X + col * 18, INV_Y + row * 18,
                         net.minecraft.world.inventory.Slot.Section.INVENTORY));
-                *///?} else {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9,
+                //?} else {
+                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9,
                         INV_X + col * 18, INV_Y + row * 18));
-                //?}
+                *///?}
             }
         }
         for (int col = 0; col < 9; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(playerInventory, col, INV_X + col * 18, HOTBAR_Y,
+            this.addSlot(new Slot(playerInventory, col, INV_X + col * 18, HOTBAR_Y,
                     net.minecraft.world.inventory.Slot.Section.HOTBAR));
-            *///?} else {
-            this.addSlot(new Slot(playerInventory, col, INV_X + col * 18, HOTBAR_Y));
-            //?}
+            //?} else {
+            /*this.addSlot(new Slot(playerInventory, col, INV_X + col * 18, HOTBAR_Y));
+            *///?}
         }
         this.addDataSlots(this.data);
     }
@@ -353,10 +353,10 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
             stack.shrink((int) returned);
             if (!stack.isEmpty()) {
                 //? if >=26.3 {
-                /*player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
-                *///?} else {
-                player.drop(stack, false);
-                //?}
+                player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
+                //?} else {
+                /*player.drop(stack, false);
+                *///?}
             }
         }
     }
@@ -392,10 +392,10 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
             return;
         }
         //? if >=26.4 {
-        /*Item bucket = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(fluid.getBucket());
-        *///?} else {
-        Item bucket = fluid.getBucket();
-        //?}
+        Item bucket = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(fluid.getBucket());
+        //?} else {
+        /*Item bucket = fluid.getBucket();
+        *///?}
         if (bucket == Items.AIR) {
             return;
         }
@@ -413,10 +413,10 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
             player.getInventory().add(filled);
             if (!filled.isEmpty()) {
                 //? if >=26.3 {
-                /*player.drop(filled, false, net.minecraft.util.Prediction.SERVER_ONLY);
-                *///?} else {
-                player.drop(filled, false);
-                //?}
+                player.drop(filled, false, net.minecraft.util.Prediction.SERVER_ONLY);
+                //?} else {
+                /*player.drop(filled, false);
+                *///?}
             }
         }
     }

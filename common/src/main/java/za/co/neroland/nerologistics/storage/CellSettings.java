@@ -79,10 +79,10 @@ public record CellSettings(List<ItemStack> partition, int priority) {
         }
         for (ItemStack ghost : this.partition) {
             //? if >=26.4 {
-            /*if (!ghost.isEmpty() && ghost.typeHolder().is(fluid.getBucket())) {
-            *///?} else {
-            if (!ghost.isEmpty() && ghost.getItem() == fluid.getBucket()) {
-            //?}
+            if (!ghost.isEmpty() && ghost.typeHolder().is(fluid.getBucket())) {
+            //?} else {
+            /*if (!ghost.isEmpty() && ghost.getItem() == fluid.getBucket()) {
+            *///?}
                 return true;
             }
         }

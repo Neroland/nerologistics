@@ -11,7 +11,11 @@
   logistics network); add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerologistics`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerologistics`. Author: **Neroland**.
-- Version: **0.13.2** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.30.0). 0.13.0 adds
+- Version: **0.14.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.33.0). 0.14.0 drops
+  NeroLogistics' own Configurator for Core's shared `nerolandcore:configurator` (Core's `LegacyIds` converts old
+  stacks): anything that reacts to the wrench checks `instanceof ConfiguratorTool` and conduits/the cargo port are
+  `ConfiguratorTool.Target`s; never register a NeroLogistics configurator again. The `auto_crafter` block is shown as
+  "Pattern Crafter" (id unchanged). 0.13.0 adds
   Minecraft 26.4 (NeoForge, Fabric and Forge). 0.12.0 draws train hauls
   in transit and drone runs under way as directed `FLOWING` lines (Core 1.27.0 map API) on the two proximity layers in
   `map/NeroLogisticsMapLayers`, only when both ends are within `MapLayerInfo.BUILT_PROXIMITY` of the online viewer;
@@ -64,10 +68,10 @@
 
 ## Build & verify
 
-- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.2:build` or all nine:
+- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.4:build` or all nine:
   `:neoforge:26.1.2:build :neoforge:26.2:build :neoforge:26.3:build :forge:26.1.2:build :forge:26.2:build :forge:26.3:build
   :fabric:26.1.2:build :fabric:26.2:build :fabric:26.3:build`.
-- Static analysis: `./gradlew :fabric:26.2:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
+- Static analysis: `./gradlew :fabric:26.4:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
   The task only FAILS on errors.
 - A Cowork agent sandbox cannot decompile Minecraft — run builds natively (or via the local gradle MCP)
   on the developer's machine.

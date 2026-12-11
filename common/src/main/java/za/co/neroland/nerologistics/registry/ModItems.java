@@ -10,7 +10,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
 import za.co.neroland.nerologistics.NeroLogisticsCommon;
-import za.co.neroland.nerologistics.item.ConfiguratorItem;
 import za.co.neroland.nerologistics.item.WirelessTerminalItem;
 import za.co.neroland.nerologistics.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.nerologistics.storage.StorageCellItem;
@@ -102,9 +101,8 @@ public final class ModItems {
     public static final RegistryEntry<BlockItem> LOGISTICS_DASHBOARD_ITEM =
             blockItem("logistics_dashboard", ModBlocks.LOGISTICS_DASHBOARD);
 
-    // --- Tools --------------------------------------------------------------
-    public static final RegistryEntry<Item> CONFIGURATOR =
-            ITEMS.register("configurator", key -> new ConfiguratorItem(new Item.Properties().setId(key)));
+    // The Configurator is Neroland Core's shared one (nerolandcore:configurator) since 0.14.0; Core converts
+    // old nerologistics:configurator stacks on load.
 
     private static List<RegistryEntry<? extends ItemLike>> creativeOrder() {
         return List.of(NETWORK_CONTROLLER_ITEM, NETWORK_MODULE_ITEM,
@@ -117,7 +115,7 @@ public final class ModItems {
                 WIRELESS_CARGO_TERMINAL_ITEM, STORAGE_REQUEST_TERMINAL_ITEM,
                 TRAIN_CARGO_INTERFACE_ITEM, TRAIN_STATION_ITEM, DRONE_HUB_ITEM, ROCKET_CARGO_PORT_ITEM,
                 DRONE_PORT_ITEM, DRONE, HYPERSPEED_CARD,
-                LOGISTICS_DASHBOARD_ITEM, CONFIGURATOR);
+                LOGISTICS_DASHBOARD_ITEM);
     }
 
     /** A conduit's block item: its tooltip says what it carries (see {@code item.ConduitBlockItem}). */

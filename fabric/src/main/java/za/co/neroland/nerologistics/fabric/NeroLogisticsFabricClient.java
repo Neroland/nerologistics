@@ -2,8 +2,8 @@ package za.co.neroland.nerologistics.fabric;
 
 import net.fabricmc.api.ClientModInitializer;
 //? if <26.4 {
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-//?}
+/*import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+*///?}
 import net.minecraft.client.gui.screens.MenuScreens;
 
 import za.co.neroland.nerologistics.NeroLogisticsCommon;
@@ -29,7 +29,7 @@ public final class NeroLogisticsFabricClient implements ClientModInitializer {
         // Clientbound receivers for NeroLogistics' own payloads (client-only API).
         FabricNetwork.registerClient();
         //? if >=26.4 {
-        /*// 26.4 keeps menu screens and entity renderers in client registries.
+        // 26.4 keeps menu screens and entity renderers in client registries.
         screen(ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
         screen(ModMenuTypes.FILTER.get(), FilterScreen::new);
         screen(ModMenuTypes.AUTO_CRAFTER.get(), AutoCrafterScreen::new);
@@ -45,8 +45,8 @@ public final class NeroLogisticsFabricClient implements ClientModInitializer {
                 net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
                 net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.DELIVERY_DRONE.get()),
                 drone);
-        *///?} else {
-        MenuScreens.register(ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
+        //?} else {
+        /*MenuScreens.register(ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
         MenuScreens.register(ModMenuTypes.FILTER.get(), FilterScreen::new);
         MenuScreens.register(ModMenuTypes.AUTO_CRAFTER.get(), AutoCrafterScreen::new);
         MenuScreens.register(ModMenuTypes.BUFFER.get(), BufferScreen::new);
@@ -56,16 +56,16 @@ public final class NeroLogisticsFabricClient implements ClientModInitializer {
         MenuScreens.register(ModMenuTypes.STORAGE_TERMINAL.get(), StorageTerminalScreen::new);
         MenuScreens.register(ModMenuTypes.LOGISTICS_PROCESSOR.get(), LogisticsProcessorScreen::new);
         EntityRendererRegistry.register(ModEntities.DELIVERY_DRONE.get(), DeliveryDroneRenderer::new);
-        //?}
+        *///?}
     }
 
     //? if >=26.4 {
-    /*private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
             U extends net.minecraft.client.gui.screens.Screen
                     & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void screen(
             net.minecraft.world.inventory.MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> constructor) {
         net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
                 net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
     }
-    *///?}
+    //?}
 }

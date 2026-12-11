@@ -4,7 +4,7 @@ Player- and contributor-facing documentation for **NeroLogistics**, part of the 
 sci-fi Minecraft mod ecosystem. Built on **Neroland Core**.
 
 NeroLogistics moves items, fluids, energy and cargo within a base, wirelessly, by drone and between
-dimensions. Use the matching Neroland Core build at version 1.30.0 or newer (below 2.0).
+dimensions. Use the matching Neroland Core build at version 1.33.0 or newer (below 2.0).
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
 All three loaders also support Minecraft 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1,
@@ -18,7 +18,7 @@ All three loaders also support Minecraft 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7�
   the native item storage block the network indexes.
 - [Storage Network](Storage-Network.md) — portable storage cells, the six-bay Drive Bay, and the
   per-network storage index that aggregates cells, chests and tanks.
-- [Auto-Crafting](Auto-Crafting.md) — the auto-crafter that builds items from network stock using a
+- [Auto-Crafting](Auto-Crafting.md) — the Pattern Crafter that builds items from network stock using a
   pattern.
 - [Buffers](Buffers.md) — keep-stocked and passive-cache reservoir blocks.
 - [Drone Ports](Drone-Ports.md) — standalone RF ports that move items point-to-point and between
