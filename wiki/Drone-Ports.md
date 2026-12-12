@@ -28,6 +28,9 @@ crucially, **no drone entity is spawned or rendered**. This is the performance p
 hyperspeed ports moves goods with zero drone-render cost. Without the card, drones are visible entities
 flying at a watchable speed, capped per port by the number of installed drones.
 
+Hover over an empty upgrade slot in the port's screen to see what it takes: the Drone Port accepts only the
+Hyperspeed Card there, and one card is enough.
+
 ## Bridging networks
 
 Because a port's cargo buffer is a standard inventory, a duct on network A pushes items into an export

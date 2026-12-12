@@ -5,6 +5,17 @@ All notable changes to **NeroLogistics** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.0] - 2026-12-12
+
+### Added
+
+- Drone Port: hovering an empty upgrade slot shows which modules the machine accepts (the Hyperspeed Card).
+
+### Changed
+
+- Requires Neroland Core 1.35.0.
+- Dependencies: NeoForge 26.4.0.24-beta, Nerospace 2.17.1 (optional), NeroEconomy 0.13.1 (optional).
+
 ## [0.14.1] - 2026-12-11
 
 ### Fixed

@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
+import za.co.neroland.nerolandcore.client.UpgradeSlotTooltip;
 import za.co.neroland.nerologistics.menu.DronePortMenu;
 
 /**
@@ -53,6 +54,7 @@ public class DronePortScreen extends AbstractContainerScreen<DronePortMenu> {
     public void render(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         super.render(extractor, mouseX, mouseY, partialTick);
         this.renderTooltip(extractor, mouseX, mouseY);
+        UpgradeSlotTooltip.show(extractor, this.font, upgradeHintSlot(), mouseX, mouseY);
     }
 
     *///?}
@@ -87,6 +89,10 @@ public class DronePortScreen extends AbstractContainerScreen<DronePortMenu> {
         //?} else if >=26.1 {
         /*super.extractContents(extractor, mouseX, mouseY, partialTick);
         *///?}
+        // An empty upgrade slot under the mouse says what it accepts (before 26.1, render() does this).
+        //? if >=26.1 {
+        UpgradeSlotTooltip.show(extractor, this.font, upgradeHintSlot(), mouseX, mouseY);
+        //?}
     }
 
     //? if >=26.4 {
@@ -104,5 +110,15 @@ public class DronePortScreen extends AbstractContainerScreen<DronePortMenu> {
         extractor.text(this.font, Component.translatable("block.nerologistics.drone_port.hint"),
                 8, 36, SUBTLE, false);
         extractor.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, SUBTLE, false);
+    }
+
+    /** The slot under the mouse, for the upgrade slot hint (26.4 keeps it behind a slot widget). */
+    private Slot upgradeHintSlot() {
+        //? if >=26.4 {
+        net.minecraft.client.gui.components.inventory.SlotWidget widget = getHoveredSlot();
+        return widget == null ? null : widget.slot();
+        //?} else {
+        /*return this.hoveredSlot;
+        *///?}
     }
 }

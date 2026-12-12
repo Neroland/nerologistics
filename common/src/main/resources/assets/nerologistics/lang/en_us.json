@@ -84,6 +84,7 @@
   "block.nerologistics.drone_port.mode": "Drone port: %s",
   "block.nerologistics.drone_port.mode.export": "export",
   "block.nerologistics.drone_port.mode.import": "import",
+  "gui.nerologistics.drone_port.upgrade_note": "One card makes every transfer near-instant",
   "item.nerologistics.drone": "Drone",
   "item.nerologistics.hyperspeed_card": "Hyperspeed Card",
 
