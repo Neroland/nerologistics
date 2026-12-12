@@ -11,7 +11,7 @@
   logistics network); add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerologistics`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerologistics`. Author: **Neroland**.
-- Version: **0.14.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.33.0). 0.14.0 drops
+- Version: **0.14.1** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.33.0). 0.14.0 drops
   NeroLogistics' own Configurator for Core's shared `nerolandcore:configurator` (Core's `LegacyIds` converts old
   stacks): anything that reacts to the wrench checks `instanceof ConfiguratorTool` and conduits/the cargo port are
   `ConfiguratorTool.Target`s; never register a NeroLogistics configurator again. The `auto_crafter` block is shown as

@@ -129,8 +129,9 @@ public final class NeroLogisticsCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
+                // No requires(...): Minecraft 26.4 accepts only permission checks there; every
+                // subcommand refuses a non-player itself.
                 Commands.literal("nerologistics")
-                        .requires(src -> src.getPlayer() != null)
                         .then(Commands.literal("shipping")
                                 .executes(ctx -> runSafely(ctx.getSource(), "shipping",
                                         () -> shipping(ctx.getSource()))))
