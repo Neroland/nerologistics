@@ -1,5 +1,8 @@
 package za.co.neroland.nerologistics.menu;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -8,6 +11,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import za.co.neroland.nerolandcore.upgrade.HintedSlot;
+import za.co.neroland.nerolandcore.upgrade.UpgradeHints;
 import za.co.neroland.nerologistics.conduit.DronePortBlockEntity;
 import za.co.neroland.nerologistics.registry.ModItems;
 import za.co.neroland.nerologistics.registry.ModMenuTypes;
@@ -52,10 +57,16 @@ public class DronePortMenu extends AbstractContainerMenu {
             *///?}
         }
         for (int col = 0; col < DRONES; col++) {
-            this.addSlot(new FilteredSlot(drones, col, 8 + col * 18, 46, ModItems.DRONE.get()));
+            this.addSlot(new FilteredSlot(drones, col, 8 + col * 18, 46, ModItems.DRONE.get(), List.of()));
         }
+        // Hover hint for an empty upgrade slot: the port takes only the Hyperspeed Card.
+        List<Component> upgradeHint = UpgradeHints.builder()
+                .accepts(Component.translatable("item.nerologistics.hyperspeed_card"))
+                .note(Component.translatable("gui.nerologistics.drone_port.upgrade_note"))
+                .build();
         for (int col = 0; col < UPGRADES; col++) {
-            this.addSlot(new FilteredSlot(upgrades, col, 116 + col * 18, 46, ModItems.HYPERSPEED_CARD.get()));
+            this.addSlot(new FilteredSlot(upgrades, col, 116 + col * 18, 46, ModItems.HYPERSPEED_CARD.get(),
+                    upgradeHint));
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -118,17 +129,25 @@ public class DronePortMenu extends AbstractContainerMenu {
         return result;
     }
 
-    /** A slot that only accepts one specific item. */
-    private static final class FilteredSlot extends Slot {
+    /** A slot that only accepts one specific item; an empty slot shows {@code hint} on hover. */
+    private static final class FilteredSlot extends Slot implements HintedSlot {
         private final net.minecraft.world.item.Item allowed;
+        private final List<Component> hint;
 
-        FilteredSlot(Container container, int index, int x, int y, net.minecraft.world.item.Item allowed) {
+        FilteredSlot(Container container, int index, int x, int y, net.minecraft.world.item.Item allowed,
+                List<Component> hint) {
             //? if >=26.4 {
             super(container, index, x, y, Slot.Section.CONTAINER);
             //?} else {
             /*super(container, index, x, y);
             *///?}
             this.allowed = allowed;
+            this.hint = hint;
+        }
+
+        @Override
+        public List<Component> slotHint() {
+            return this.hint;
         }
 
         @Override
