@@ -44,12 +44,12 @@
         "setblock 10 201 -27 nerologistics:drone_port[facing=south]{Energy:200000,Drone0:{id:\"nerologistics:drone\",count:1},Buf0:{id:\"minecraft:gold_ingot\",count:64},Buf1:{id:\"minecraft:gold_ingot\",count:64}}"
       ],
       "camera": [
-        8.5,
-        206.5,
-        -13.5
+        2.5,
+        207.0,
+        -19.0
       ],
-      "yaw": 148.2,
-      "pitch": 16.7,
+      "yaw": 180.0,
+      "pitch": 35.0,
       "settleTicks": 75
     },
     {
@@ -92,12 +92,12 @@
         "setblock 10 201 -27 nerologistics:drone_port[facing=south]{Energy:200000,Drone0:{id:\"nerologistics:drone\",count:1},Buf0:{id:\"minecraft:gold_ingot\",count:64},Buf1:{id:\"minecraft:gold_ingot\",count:64}}"
       ],
       "camera": [
-        -13.5,
-        207.0,
-        -19.5
+        -12.5,
+        204.5,
+        -20.5
       ],
-      "yaw": -111.5,
-      "pitch": 17.6,
+      "yaw": -150.0,
+      "pitch": 15.0,
       "settleTicks": 75
     },
     {
@@ -116,34 +116,40 @@
       ]
     },
     {
-      "slug": "network_blocks",
-      "camera": [
-        17.5,
-        203.0,
-        -14.5
-      ],
-      "yaw": 0.0,
-      "pitch": 7.1
-    },
-    {
       "slug": "processing_and_transport_blocks",
       "camera": [
-        50.5,
-        203.0,
-        -11.5
+        25.5,
+        203.5,
+        26.5
       ],
-      "yaw": 0.0,
-      "pitch": 8.6
+      "yaw": 180.0,
+      "pitch": 25.0,
+      "commands": [
+        "fill 19 200 18 31 200 25 minecraft:polished_deepslate",
+        "fill 19 201 17 31 203 17 minecraft:deepslate_tiles",
+        "fill 19 203 17 31 203 17 minecraft:sea_lantern",
+        "setblock 21 201 20 nerologistics:wireless_cargo_terminal[facing=south]",
+        "setblock 23 201 20 nerologistics:storage_request_terminal[facing=south]",
+        "setblock 25 201 20 nerologistics:train_cargo_interface[facing=south]",
+        "setblock 27 201 20 nerologistics:drone_hub[facing=south]",
+        "setblock 29 201 20 nerologistics:rocket_cargo_port[facing=south]",
+        "setblock 21 201 23 nerologistics:train_station[facing=south]",
+        "setblock 23 201 23 nerologistics:item_duct",
+        "setblock 25 201 23 nerologistics:fluid_duct",
+        "setblock 27 201 23 nerologistics:energy_cable",
+        "setblock 29 201 23 nerologistics:logistics_dashboard[facing=south]",
+        "wait 5"
+      ]
     },
     {
       "slug": "live_network_lines",
       "camera": [
-        14.5,
-        206.0,
-        41.5
+        10.5,
+        204.5,
+        40.5
       ],
-      "yaw": 142.8,
-      "pitch": 21.3
+      "yaw": 135.0,
+      "pitch": 28.0
     },
     {
       "slug": "logistics_processor_screen",
