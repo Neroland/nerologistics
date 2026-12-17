@@ -1,0 +1,164 @@
+{
+  "prefix": "nerologistics",
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0
+  },
+  "setup": [
+    "/nerologistics gallery",
+    "wait 40",
+    "kill @e[type=minecraft:text_display]",
+    "fill -14 200 -34 14 200 -19 minecraft:polished_deepslate",
+    "fill -14 201 -34 14 206 -34 minecraft:deepslate_tiles",
+    "fill -14 205 -34 14 205 -34 minecraft:sea_lantern",
+    "fill -8 201 -33 6 202 -33 nerologistics:universal_duct",
+    "fill -7 203 -33 -1 203 -33 nerologistics:universal_duct",
+    "fill -7 201 -32 -4 203 -32 nerologistics:drive_bay[facing=south]{Bay0:{id:\"nerologistics:item_cell_64k\",count:1},Bay1:{id:\"nerologistics:item_cell_64k\",count:1},Bay2:{id:\"nerologistics:item_cell_8k\",count:1},Bay3:{id:\"nerologistics:item_cell_8k\",count:1},Bay4:{id:\"nerologistics:item_cell_1k\",count:1},Bay5:{id:\"nerologistics:item_cell_512k\",count:1}}",
+    "fill -2 201 -32 -1 203 -32 nerologistics:network_module",
+    "setblock -2 201 -32 nerologistics:network_controller[facing=south]",
+    "setblock 1 201 -32 nerologistics:item_storage[facing=south]{Buf0:{id:\"minecraft:diamond\",count:64},Buf1:{id:\"minecraft:iron_ingot\",count:64},Buf2:{id:\"minecraft:gold_ingot\",count:64},Buf3:{id:\"minecraft:redstone\",count:64},Buf4:{id:\"minecraft:copper_ingot\",count:64},Buf5:{id:\"minecraft:emerald\",count:32},Buf6:{id:\"minecraft:lapis_lazuli\",count:64},Buf7:{id:\"minecraft:quartz\",count:64}}",
+    "setblock 2 201 -32 nerologistics:item_storage[facing=south]{Buf0:{id:\"minecraft:oak_log\",count:64},Buf1:{id:\"minecraft:spruce_planks\",count:64},Buf2:{id:\"minecraft:glass\",count:64},Buf3:{id:\"minecraft:stone\",count:64},Buf4:{id:\"minecraft:coal\",count:64},Buf5:{id:\"minecraft:amethyst_shard\",count:48},Buf6:{id:\"minecraft:prismarine_shard\",count:32},Buf7:{id:\"minecraft:glowstone_dust\",count:64}}",
+    "setblock 3 201 -32 nerologistics:item_storage[facing=south]{Buf0:{id:\"minecraft:wheat\",count:64},Buf1:{id:\"minecraft:bread\",count:32},Buf2:{id:\"minecraft:apple\",count:24},Buf3:{id:\"minecraft:carrot\",count:64},Buf4:{id:\"minecraft:potato\",count:64},Buf5:{id:\"minecraft:slime_ball\",count:16},Buf6:{id:\"minecraft:ender_pearl\",count:16},Buf7:{id:\"minecraft:blaze_rod\",count:12}}",
+    "setblock 1 202 -32 nerologistics:logistics_processor[facing=south]",
+    "setblock 2 202 -32 nerologistics:storage_terminal[facing=south]",
+    "setblock 3 202 -32 nerologistics:auto_crafter[facing=south]",
+    "fill 5 201 -32 6 202 -32 nerologistics:buffer[facing=south]",
+    "fill -8 201 -32 -8 201 -27 nerologistics:universal_duct",
+    "setblock -9 201 -27 nerologistics:universal_duct",
+    "fill -10 201 -27 -10 206 -27 nerologistics:universal_duct",
+    "setblock -10 207 -27 nerologistics:drone_port[facing=east]{Mode:1}",
+    "wait 40"
+  ],
+  "shots": [
+    {
+      "slug": "logistics_hub_with_drones",
+      "commands": [
+        "setblock 8 201 -28 nerologistics:drone_port[facing=south]{Energy:200000,Drone0:{id:\"nerologistics:drone\",count:1},Buf0:{id:\"minecraft:iron_ingot\",count:64},Buf1:{id:\"minecraft:iron_ingot\",count:64}}",
+        "setblock 5 201 -24 nerologistics:drone_port[facing=south]{Energy:200000,Drone0:{id:\"nerologistics:drone\",count:1},Buf0:{id:\"minecraft:copper_ingot\",count:64},Buf1:{id:\"minecraft:copper_ingot\",count:64}}",
+        "setblock 9 201 -23 nerologistics:drone_port[facing=south]{Energy:200000,Drone0:{id:\"nerologistics:drone\",count:1},Buf0:{id:\"minecraft:redstone\",count:64},Buf1:{id:\"minecraft:redstone\",count:64}}",
+        "setblock 10 201 -27 nerologistics:drone_port[facing=south]{Energy:200000,Drone0:{id:\"nerologistics:drone\",count:1},Buf0:{id:\"minecraft:gold_ingot\",count:64},Buf1:{id:\"minecraft:gold_ingot\",count:64}}"
+      ],
+      "camera": [
+        8.5,
+        206.5,
+        -13.5
+      ],
+      "yaw": 148.2,
+      "pitch": 16.7,
+      "settleTicks": 75
+    },
+    {
+      "slug": "storage_core_drive_bays",
+      "commands": [
+        "kill @e[type=minecraft:item]"
+      ],
+      "camera": [
+        3.5,
+        203.5,
+        -24.5
+      ],
+      "yaw": 141.3,
+      "pitch": 18.0
+    },
+    {
+      "slug": "storage_terminal_screen",
+      "camera": [
+        2.5,
+        201.5,
+        -29.0
+      ],
+      "yaw": 180.0,
+      "pitch": 5.0,
+      "open": [
+        2,
+        202,
+        -32
+      ]
+    },
+    {
+      "slug": "drone_courier_run",
+      "commands": [
+        "fill 5 201 -28 10 201 -23 minecraft:air replace nerologistics:drone_port",
+        "wait 2",
+        "kill @e[type=minecraft:item]",
+        "setblock 8 201 -28 nerologistics:drone_port[facing=south]{Energy:200000,Drone0:{id:\"nerologistics:drone\",count:1},Buf0:{id:\"minecraft:iron_ingot\",count:64},Buf1:{id:\"minecraft:iron_ingot\",count:64}}",
+        "setblock 5 201 -24 nerologistics:drone_port[facing=south]{Energy:200000,Drone0:{id:\"nerologistics:drone\",count:1},Buf0:{id:\"minecraft:copper_ingot\",count:64},Buf1:{id:\"minecraft:copper_ingot\",count:64}}",
+        "setblock 9 201 -23 nerologistics:drone_port[facing=south]{Energy:200000,Drone0:{id:\"nerologistics:drone\",count:1},Buf0:{id:\"minecraft:redstone\",count:64},Buf1:{id:\"minecraft:redstone\",count:64}}",
+        "setblock 10 201 -27 nerologistics:drone_port[facing=south]{Energy:200000,Drone0:{id:\"nerologistics:drone\",count:1},Buf0:{id:\"minecraft:gold_ingot\",count:64},Buf1:{id:\"minecraft:gold_ingot\",count:64}}"
+      ],
+      "camera": [
+        -13.5,
+        207.0,
+        -19.5
+      ],
+      "yaw": -111.5,
+      "pitch": 17.6,
+      "settleTicks": 75
+    },
+    {
+      "slug": "drone_port_screen",
+      "camera": [
+        5.5,
+        202.0,
+        -21.5
+      ],
+      "yaw": 180.0,
+      "pitch": 30.0,
+      "open": [
+        5,
+        201,
+        -24
+      ]
+    },
+    {
+      "slug": "network_blocks",
+      "camera": [
+        17.5,
+        203.0,
+        -14.5
+      ],
+      "yaw": 0.0,
+      "pitch": 7.1
+    },
+    {
+      "slug": "processing_and_transport_blocks",
+      "camera": [
+        50.5,
+        203.0,
+        -11.5
+      ],
+      "yaw": 0.0,
+      "pitch": 8.6
+    },
+    {
+      "slug": "live_network_lines",
+      "camera": [
+        14.5,
+        206.0,
+        41.5
+      ],
+      "yaw": 142.8,
+      "pitch": 21.3
+    },
+    {
+      "slug": "logistics_processor_screen",
+      "camera": [
+        4.5,
+        201.2,
+        34.5
+      ],
+      "yaw": 0.0,
+      "pitch": 20.0,
+      "open": [
+        4,
+        201,
+        37
+      ]
+    }
+  ]
+}
