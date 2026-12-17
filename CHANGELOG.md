@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Builds against Neroland Core 1.35.2, NeroEconomy 0.13.2, Nerospace 2.19.3. Neroland Core 1.35.2 or newer is now required.
 
+### Fixed
+
+- Storage Terminal: the "Inventory" label has its own row under the sort buttons instead of overlapping them, and
+  the search hint fits its box.
+
 ## [0.15.1] - 2026-12-14
 
 ### Changed
@@ -26,7 +31,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   0.155.5+26.1.2, Fabric API 0.161.2+26.2, Fabric API 0.169.4+26.3, Fabric API 0.169.4+26.4, Sentry 8.68.0.
 - CI: every GitHub Action now follows its latest major tag, so fixes and minor updates arrive without a change here.
 - Tooling: markdownlint 0.42.2 for the local Gradle helper server.
-
 
 ## [0.15.0] - 2026-12-12
 

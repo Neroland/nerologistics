@@ -59,7 +59,8 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
     private static final int SCROLL_THUMB = 0xFF3A506B;
 
     private static final int W = 194;
-    private static final int H = 194;
+    /** Hotbar wells plus the same 6-pixel bottom margin as before. */
+    private static final int H = StorageTerminalMenu.HOTBAR_Y + 24;
     private static final int COLS = StorageTerminalMenu.GRID_COLS;
     private static final int ROWS = StorageTerminalMenu.GRID_ROWS;
     private static final int GRID_X = StorageTerminalMenu.GRID_X;
@@ -74,6 +75,8 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
     private static final int SORT_W = 78;
     private static final int TAB_X = GRID_X + 84;
     private static final int TAB_W = 60;
+    /** The player "Inventory" label sits under the button strip, never on it. */
+    static final int INVENTORY_LABEL_Y = BUTTON_Y + BUTTON_H + 4;
 
     private enum SortMode {
         COUNT("gui.nerologistics.storage_terminal.sort.count"),
@@ -109,17 +112,38 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
         this.titleLabelX = 8;
         this.titleLabelY = 6;
         this.inventoryLabelX = StorageTerminalMenu.INV_X;
-        this.inventoryLabelY = StorageTerminalMenu.INV_Y - 12;
+        this.inventoryLabelY = INVENTORY_LABEL_Y;
+    }
+
+    /** The search box's width; a bordered box draws its text 4 px in from each side. */
+    private static final int SEARCH_W = 90;
+
+    /**
+     * Fits the search hint inside the box: returned as is when it fits, otherwise cut to the widest
+     * prefix that fits with an ellipsis, so a long translation never spills past the box or the panel.
+     */
+    private Component fitHint(Component hint) {
+        int max = SEARCH_W - 8;
+        String text = hint.getString();
+        if (this.font.width(text) <= max) {
+            return hint;
+        }
+        String ellipsis = "\u2026";
+        int end = text.length();
+        while (end > 0 && this.font.width(text.substring(0, end).stripTrailing() + ellipsis) > max) {
+            end--;
+        }
+        return Component.literal(text.substring(0, end).stripTrailing() + ellipsis);
     }
 
     @Override
     protected void init() {
         super.init();
-        this.searchBox = new EditBox(this.font, this.leftPos + 96, this.topPos + 4, 90, 12,
+        this.searchBox = new EditBox(this.font, this.leftPos + 96, this.topPos + 4, SEARCH_W, 12,
                 Component.translatable("gui.nerologistics.storage_terminal.search"));
         this.searchBox.setMaxLength(64);
         this.searchBox.setBordered(true);
-        this.searchBox.setHint(Component.translatable("gui.nerologistics.storage_terminal.search_hint"));
+        this.searchBox.setHint(fitHint(Component.translatable("gui.nerologistics.storage_terminal.search_hint")));
         this.searchBox.setTooltip(Tooltip.create(
                 Component.translatable("gui.nerologistics.storage_terminal.search_help")));
         this.searchBox.setValue(this.searchText);
