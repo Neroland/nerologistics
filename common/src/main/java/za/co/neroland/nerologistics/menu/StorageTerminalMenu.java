@@ -64,10 +64,13 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
     public static final int GRID_X = 17;
     public static final int GRID_Y = 20;
 
-    /** Player-inventory geometry. */
+    /**
+     * Player-inventory geometry. The screen puts a 12-high sort/tab strip 4 below the grid (y 96 to
+     * 108) and the "Inventory" label 4 below that (y 112), so the slots start 12 below the label.
+     */
     public static final int INV_X = 17;
-    public static final int INV_Y = 112;
-    public static final int HOTBAR_Y = 170;
+    public static final int INV_Y = 124;
+    public static final int HOTBAR_Y = INV_Y + 3 * 18 + 4;
 
     public static final int DATA_COUNT = 2;
     /** data[0]: terminal status. */
