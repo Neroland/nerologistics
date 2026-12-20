@@ -33,8 +33,8 @@
   `compat/nerospace/` may import `za.co.neroland.nerospace.*`, and only behind `NerospaceCompat`'s
   `isModLoaded` guard. Until the Nerospace tag publishes, run `./gradlew publishToMavenLocal` in
   `../nerospace` first. See `docs/NEROSPACE-ROUTE-INTEGRATION.md`.
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5),
-  and Fabric** → **57 cells** (1.21.8 also runs on 1.21.7, 1.21.10 on 1.21.9).
+- Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5),
+  and Fabric** → **60 cells** (1.21.8 also runs on 1.21.7, 1.21.10 on 1.21.9).
   **Java 25** for 26.x, **Java 21** for 1.21.x. Mappings = official Mojang names (26.x ships de-obfuscated;
   1.21.x Fabric cells use Mojang mappings + remap). Source is written for 26.x; older lines use `//?`
   blocks and the `legacyRenames` list in `stonecutter.gradle.kts`.
