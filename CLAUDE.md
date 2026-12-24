@@ -11,7 +11,7 @@
   logistics network); add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerologistics`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerologistics`. Author: **Neroland**.
-- Version: **0.17.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.37.2). 0.17.0 adds
+- Version: **0.17.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.37.3). 0.17.0 adds
   `demo/NeroLogisticsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; check it with
   `:fabric:26.4.1:captureDemo`). 0.15.0 shows a
   hover hint on the Drone Port's empty upgrade slots (Core's `HintedSlot`). 0.14.0 drops
