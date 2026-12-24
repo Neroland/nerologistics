@@ -288,5 +288,17 @@
   "block.nerologistics.power.readout": "Stored: %1$s/%2$s NE | Used: %3$s NE/t (last 20 ticks)",
   "blueprint.nerologistics.sorting_depot_1": "Sorting Depot I",
   "blueprint.nerologistics.sorting_depot_2": "Sorting Depot II",
-  "blueprint.nerologistics.sorting_depot_3": "Sorting Depot III"
+  "blueprint.nerologistics.sorting_depot_3": "Sorting Depot III",
+  "demo.nerologistics.name": "NeroLogistics",
+  "demo.nerologistics.guide.1": "Ducts, drones and one shared store.",
+  "demo.nerologistics.guide.2": "South: drone pads and sorting ducts.",
+  "demo.nerologistics.guide.3": "North: storage network and workshop.",
+  "demo.nerologistics.storage.title": "Storage Network",
+  "demo.nerologistics.storage.try": "Open the green terminal and search the stock",
+  "demo.nerologistics.workshop.title": "Pattern Crafter",
+  "demo.nerologistics.workshop.try": "Open it to see the pattern it keeps crafting",
+  "demo.nerologistics.drones.title": "Drone Ports",
+  "demo.nerologistics.drones.try": "Open a port to see its cargo and its drone",
+  "demo.nerologistics.sorting.title": "Sorting Ducts",
+  "demo.nerologistics.sorting.try": "Take from a chest and it refills by filter"
 }

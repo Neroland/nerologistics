@@ -5,6 +5,25 @@ All notable changes to **NeroLogistics** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.17.0] - 2026-12-24
+
+### Added
+
+- A NeroLogistics exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer:
+  drone ports flying goods across the path, a storage network with a terminal, a Pattern Crafter workshop and sorting
+  ducts, each with a short sign.
+
+### Changed
+
+- Requires Neroland Core 1.37.2.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Crash reports name two tags differently (mc_side and build), because Sentry reserves the old names.
+
+### Fixed
+
+- The NeroLink module reports the real mod version instead of 0.7.0-beta.1.
+- The creative inventory no longer crashes when a Forge client joins a server without NeroLogistics.
+
 ## [0.16.0] - 2026-12-20
 
 ### Added
