@@ -1,41 +1,57 @@
-[![NeroLink App](https://img.shields.io/badge/NeroLink_App-Available_Now-60d4e8?style=for-the-badge)](https://nerolandmc.net/nerolink/) [![Explore the Neroland ecosystem](https://img.shields.io/badge/Explore-The_Neroland_Ecosystem-1a5a6c?style=for-the-badge)](https://nerolandmc.net/ecosystem/)
-
-> 📱 **The NeroLink App — your Neroland world on your phone.** Check energy, alerts and machines live, claim quest rewards and search your storage without logging in. **[Get the app at nerolandmc.net →](https://nerolandmc.net/nerolink/)**
->
-> 🌌 **Explore the Neroland ecosystem.** See how NeroLogistics fits together with the rest of the Nero mods — every mod, wiki and changelog in one place. **[View the ecosystem at nerolandmc.net →](https://nerolandmc.net/ecosystem/)** · [NeroLogistics on the website](https://nerolandmc.net/mods/nerologistics/)
-
----
-
 # NeroLogistics
 
-**Move it anywhere — ducts, wireless links, delivery drones and inter-dimensional rockets for the Neroland universe.**
+**Type a name, click once, and pull any item in your base out of a single screen.** NeroLogistics is a Minecraft storage network and logistics mod that connects your chests, then sends the overflow out by duct, drone, train and rocket.
 
-NeroLogistics is the **transport & automation** mod of the Neroland ecosystem — the brain that moves items, fluids, energy and cargo around your base, across it without wires, by drone, and between dimensions. Wire up duct networks, link bases on a wireless channel, stock terminals from across a network, and ship cargo to the Nether (or another planet) by rocket.
+![Banks of storage blocks joined by glowing ducts, with delivery drones hovering overhead](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/gallery/nerologistics_gallery_02_storage_core_drive_bays.png)
 
-Built on **Neroland Core**, so its energy, side-config, progression gates and data handling are shared with the rest of the lineup.
+You know the wall of chests where nothing is where you left it? This is the cure. Run a duct past the chests you already own, add a terminal, and they become one searchable store. Then teach your base to restock, craft and ship by itself while you get on with something better.
 
----
+## Why you'll want it
 
-## What you can build
+- 🔍 **Find anything in seconds.** The Storage Terminal lists every item on your network, with search, sorting and live counts. Your old chests count too.
+- 💾 **Swap a wall of chests for one block.** Storage cells hold from 1,000 up to 512,000 items, and a Drive Bay holds six. Cells keep their contents when you move them.
+- 🚁 **Send in the drones.** Give a Drone Port some drones and watch them carry goods across your base, no pipes needed.
+- 🧠 **Your base restocks itself.** Tell a Logistics Processor "keep 64 torches in this chest" and stop thinking about it.
+- 🛠️ **Crafting on tap.** Show a Pattern Crafter what to make once, and it keeps building from your stored items.
+- 🚂 **Haul in bulk for free.** Train Stations move big loads between bases with no power and no track to lay.
+- 🌋 **Ship between dimensions.** Launch cargo from the Overworld to the Nether, or to another planet if you play with Nerospace.
 
-1. **Conduits.** **Item Ducts**, **Fluid Ducts** and **Energy Cables** form per-dimension networks that rebuild incrementally as you place and break them. Each face speaks Core's **side-config** vocabulary (input / output / IO / disabled), and ducts carry **per-face filters** — by item, tag, mod, or full data-component (NBT).
-2. **Wireless cargo.** **Wireless Cargo Terminals** on the same channel link without any cable, moving items between bases for an energy cost.
-3. **Storage request terminal.** Aggregates everything on the attached network into one GUI and keeps a buffer stocked to your filter.
-4. **Drones.** A **Drone Hub** dispatches a hard-capped pool of **delivery drones** to terminals on its channel — point-to-point delivery with no infrastructure between.
-5. **Create trains.** A **Train Cargo Interface** presents your network to Create train load/unload — no hard Create dependency.
-6. **Cross-dimension shipping.** **Rocket Cargo Ports** launch cargo to a same-channel port in another dimension: slow, fuel-and-energy-hungry, and gated behind Core's **orbit** progression. Shipments never keep two dimensions chunk-loaded.
-7. **Dashboard.** A **Logistics Dashboard** reports network size, throughput, shipping queues and drone status at a glance.
+![Delivery drones carrying crates above a row of Drone Ports](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/gallery/nerologistics_gallery_04_drone_courier_run.png)
 
-## Built for big bases
+## Your first hour
 
-- ⚡ **Performance-first** — cached endpoints, incremental network rebuilds, per-tick transfer budgets, and hard caps on network size, drone pools and the shipping queue. Large networks degrade to higher latency, **not lower TPS**.
-- 🎛️ **Tune or disable anything** — per-medium throughput, ranges, energy costs, and master toggles for wireless / drones / cross-dimension shipping, all server-authoritative.
+1. Craft a batch of **Universal Ducts** from copper, glass, iron and redstone. One craft gives eight, and they carry both items and fluids.
+2. Run the ducts past your chests.
+3. Make two **1k Item Cells** and an **Item Duct**. One cell and the duct go into a **Storage Terminal**. Place it against your ducts, open it and search. It needs no power.
+4. Craft a **Drive Bay**, connect it to the ducts and slot in your second cell for extra room.
+5. Need to supply a far-off mine? Craft two **Train Stations**, sneak and right-click to set one to load and one to unload, and fill the first.
 
-## Privacy-first (POPIA / GDPR)
+## Even better together
 
-NeroLogistics stores **no personal data by default** — everything is keyed by block and dimension, never by player. Optional per-player throughput attribution is **off by default**, UUID-only when enabled, retention-pruned, and erasable through Core's shared data-erasure hook. Anonymous crash reporting (Sentry, EU servers) carries only stack traces and version strings — never names, UUIDs, IPs or world data. **On by default** — opt out any time with `telemetryEnabled = false` in `config/nerologistics.properties`. Full disclosure in [PRIVACY.md](https://github.com/Neroland/nerologistics/blob/main/PRIVACY.md).
+All of these are optional:
 
-## Why it fits the ecosystem
+- **[NeroTech](https://www.curseforge.com/minecraft/mc-mods/nerotech)** gives you generators to run your drones and crafters, and plenty of goods to move.
+- **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)** turns shipping into real Cargo Rocket flights to your planets and stations.
+- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)** can build a Sorting Depot that puts the whole colony's storage in one terminal.
+- **[NeroMaps](https://www.curseforge.com/minecraft/mc-mods/neromaps)** shows nearby drone runs and train hauls as moving lines.
+- **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)** adds Supply Lines, a chapter of 15 quests.
 
-- 🧩 **Built on Neroland Core** — one energy type, one side-config system, one progression arc, shared `c:` tags. NeroLogistics ships in its own creative tab.
-- 🔌 **Interoperates, never hard-depends** — it discovers vanilla inventories, Nero machines, and (where present) Create and AE2 through Core capabilities and tags. Nerospace and Nerotech are optional: with them absent, NeroLogistics plays **fully standalone** (cross-dimension shipping even works between vanilla dimensions).
+## Good to know
+
+- **Minecraft 1.20 to 26.4.1** on NeoForge (1.20.2 and up), Forge (every version except 1.20.5) and Fabric.
+- **Required:** [Neroland Core](https://www.curseforge.com/minecraft/mc-mods/neroland-core), plus Fabric API on Fabric.
+- **Bring a generator.** Ducts, terminals, cells and trains run without power, but drones, crafters and processors need it, and NeroLogistics has no generator of its own.
+- **Multiplayer:** install it on the server and every client. Server owners can switch off or limit drones, trains, wireless links and shipping.
+- **See it working:** operators in creative can run `/nerologistics gallery`.
+- **Modpacks are welcome.** No need to ask, just credit "NeroLogistics by Neroland" and link this page and the [GitHub repository](https://github.com/Neroland/nerologistics).
+
+## Links
+
+- [NeroLogistics on nerolandmc.net](https://nerolandmc.net/mods/nerologistics/)
+- [Wiki](https://github.com/Neroland/nerologistics/wiki)
+- [Discord](https://discord.gg/ArPXvYUzJG)
+- [Issues](https://github.com/Neroland/nerologistics/issues)
+- [Changelog](https://github.com/Neroland/nerologistics/blob/main/CHANGELOG.md)
+- [NeroLink app](https://nerolandmc.net/nerolink/): search nearby storage and follow drones and shipments on your phone.
+
+**Privacy:** NeroLogistics sends anonymous crash reports: the error, game and system versions and one setting, never your name, IP, world or mod list. Turn them off with `telemetryEnabled=false` in `config/nerologistics.properties`. Your world save can keep your player ID with your milestones and quest rewards, and on a cargo port you pointed at a Nerospace destination; per-player shipping totals exist only if a server switches them on. `/neroland data eraseme` erases your data. Details: [PRIVACY.md](https://github.com/Neroland/nerologistics/blob/main/PRIVACY.md).
