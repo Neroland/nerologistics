@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The NeroLink module reports the real mod version instead of 0.7.0-beta.1.
 - The creative inventory no longer crashes when a Forge client joins a server without NeroLogistics.
+- Item and fluid counts in the Storage Terminal no longer run into each other.
 
 ## [0.16.0] - 2026-12-20
 
