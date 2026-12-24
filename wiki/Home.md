@@ -4,14 +4,15 @@ Player- and contributor-facing documentation for **NeroLogistics**, part of the 
 sci-fi Minecraft mod ecosystem. Built on **Neroland Core**.
 
 NeroLogistics moves items, fluids, energy and cargo within a base, wirelessly, by drone and between
-dimensions. Use the matching Neroland Core build at version 1.35.0 or newer (below 2.0).
+dimensions. Use the matching Neroland Core build at version 1.37.3 or newer (below 2.0).
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
 All three loaders also support Minecraft 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1,
-26.1.1, 26.1.2, 26.2, 26.3 and 26.4.
+26.1.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1.
 
 ## Contents
 
+- [Demo World](Demo-World.md) — a ready-built, running exhibit in Neroland Core's Nero Mods Demo world.
 - [Network Controller](Controller.md) — the optional single brain that manages a network and scales
   its throughput with network modules.
 - [Universal Duct & Native Storage](Universal-Duct-and-Storage.md) — one duct for items + fluids, and

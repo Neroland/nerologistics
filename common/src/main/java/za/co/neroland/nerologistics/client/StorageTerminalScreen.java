@@ -61,6 +61,8 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
     private static final int W = 194;
     /** Hotbar wells plus the same 6-pixel bottom margin as before. */
     private static final int H = StorageTerminalMenu.HOTBAR_Y + 24;
+    /** Counts are drawn at this size, and smaller still when that does not fit a cell. */
+    private static final float COUNT_SCALE = 0.75F;
     private static final int COLS = StorageTerminalMenu.GRID_COLS;
     private static final int ROWS = StorageTerminalMenu.GRID_ROWS;
     private static final int GRID_X = StorageTerminalMenu.GRID_X;
@@ -324,11 +326,11 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
                 StorageTerminalContentsPayload.FluidLine line = this.fluidView.get(index);
                 ItemStack icon = fluidIcon(line.fluidId());
                 extractor.item(icon, gx, gy);
-                extractor.itemDecorations(this.font, icon, gx, gy, abbreviate(line.amount() / 1000L) + "B");
+                extractCount(extractor, icon, gx, gy, abbreviate(line.amount() / 1000L) + "B");
             } else {
                 StorageTerminalContentsPayload.ItemLine line = this.itemView.get(index);
                 extractor.item(line.prototype(), gx, gy);
-                extractor.itemDecorations(this.font, line.prototype(), gx, gy, abbreviate(line.count()));
+                extractCount(extractor, line.prototype(), gx, gy, abbreviate(line.count()));
             }
             if (index == hovered) {
                 extractor.fill(gx, gy, gx + 16, gy + 16, GRID_HOVER);
@@ -337,6 +339,26 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
         if (hovered >= 0 && hovered < activeSize()) {
             extractTooltipFor(extractor, hovered, mouseX, mouseY);
         }
+    }
+
+    /** The count in a cell's corner, small enough that every count stays inside its own cell. */
+    private void extractCount(GuiGraphicsExtractor extractor, ItemStack icon, int gx, int gy, String count) {
+        extractor.itemDecorations(this.font, icon, gx, gy, "");
+        int width = this.font.width(count);
+        float scale = Math.min(COUNT_SCALE, 16.0F / width);
+        //? if >=1.21.6 {
+        extractor.pose().pushMatrix();
+        extractor.pose().translate(gx + 17.0F - width * scale, gy + 17.0F - 8.0F * scale);
+        extractor.pose().scale(scale, scale);
+        extractor.text(this.font, count, 0, 0, 0xFFFFFFFF);
+        extractor.pose().popMatrix();
+        //?} else {
+        /*extractor.pose().pushPose();
+        extractor.pose().translate(gx + 17.0F - width * scale, gy + 17.0F - 8.0F * scale, 200.0F);
+        extractor.pose().scale(scale, scale, 1.0F);
+        extractor.text(this.font, count, 0, 0, 0xFFFFFFFF);
+        extractor.pose().popPose();
+        *///?}
     }
 
     private void extractTooltipFor(GuiGraphicsExtractor extractor, int index, int mouseX, int mouseY) {

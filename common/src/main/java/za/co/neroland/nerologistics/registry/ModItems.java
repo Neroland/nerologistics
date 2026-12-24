@@ -1,6 +1,5 @@
 package za.co.neroland.nerologistics.registry;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.core.registries.Registries;
@@ -104,20 +103,6 @@ public final class ModItems {
     // The Configurator is Neroland Core's shared one (nerolandcore:configurator) since 0.14.0; Core converts
     // old nerologistics:configurator stacks on load.
 
-    private static List<RegistryEntry<? extends ItemLike>> creativeOrder() {
-        return List.of(NETWORK_CONTROLLER_ITEM, NETWORK_MODULE_ITEM,
-                UNIVERSAL_DUCT_ITEM, ITEM_STORAGE_ITEM, AUTO_CRAFTER_ITEM, BUFFER_ITEM,
-                LOGISTICS_PROCESSOR_ITEM,
-                DRIVE_BAY_ITEM, ITEM_CELL_1K, ITEM_CELL_8K, ITEM_CELL_64K, ITEM_CELL_512K,
-                FLUID_CELL_16B, FLUID_CELL_128B, FLUID_CELL_1024B, FLUID_CELL_8192B,
-                STORAGE_TERMINAL_ITEM, WIRELESS_TERMINAL,
-                ITEM_DUCT_ITEM, FLUID_DUCT_ITEM, ENERGY_CABLE_ITEM,
-                WIRELESS_CARGO_TERMINAL_ITEM, STORAGE_REQUEST_TERMINAL_ITEM,
-                TRAIN_CARGO_INTERFACE_ITEM, TRAIN_STATION_ITEM, DRONE_HUB_ITEM, ROCKET_CARGO_PORT_ITEM,
-                DRONE_PORT_ITEM, DRONE, HYPERSPEED_CARD,
-                LOGISTICS_DASHBOARD_ITEM);
-    }
-
     /** A conduit's block item: its tooltip says what it carries (see {@code item.ConduitBlockItem}). */
     private static RegistryEntry<BlockItem> conduitItem(String name, RegistryEntry<? extends Block> block) {
         return ITEMS.register(name, key -> new za.co.neroland.nerologistics.item.ConduitBlockItem(block.get(),
@@ -134,13 +119,22 @@ public final class ModItems {
                 key -> new StorageCellItem(new Item.Properties().setId(key).stacksTo(1), kind, tier));
     }
 
-    /** Every NeroLogistics item as {@link ItemLike}, in display order — drained into the creative tab. */
-    public static List<ItemLike> creativeContents() {
-        List<ItemLike> out = new ArrayList<>();
-        for (RegistryEntry<? extends ItemLike> entry : creativeOrder()) {
-            out.add(entry.get());
-        }
-        return out;
+    /**
+     * Every NeroLogistics item in display order, for {@link ModCreativeTab}. Entries stay unresolved: on Forge an entry
+     * can be unbound in a session, so the tab resolves each one on its own.
+     */
+    public static List<RegistryEntry<? extends ItemLike>> creativeContents() {
+        return List.of(NETWORK_CONTROLLER_ITEM, NETWORK_MODULE_ITEM,
+                UNIVERSAL_DUCT_ITEM, ITEM_STORAGE_ITEM, AUTO_CRAFTER_ITEM, BUFFER_ITEM,
+                LOGISTICS_PROCESSOR_ITEM,
+                DRIVE_BAY_ITEM, ITEM_CELL_1K, ITEM_CELL_8K, ITEM_CELL_64K, ITEM_CELL_512K,
+                FLUID_CELL_16B, FLUID_CELL_128B, FLUID_CELL_1024B, FLUID_CELL_8192B,
+                STORAGE_TERMINAL_ITEM, WIRELESS_TERMINAL,
+                ITEM_DUCT_ITEM, FLUID_DUCT_ITEM, ENERGY_CABLE_ITEM,
+                WIRELESS_CARGO_TERMINAL_ITEM, STORAGE_REQUEST_TERMINAL_ITEM,
+                TRAIN_CARGO_INTERFACE_ITEM, TRAIN_STATION_ITEM, DRONE_HUB_ITEM, ROCKET_CARGO_PORT_ITEM,
+                DRONE_PORT_ITEM, DRONE, HYPERSPEED_CARD,
+                LOGISTICS_DASHBOARD_ITEM);
     }
 
     private ModItems() {

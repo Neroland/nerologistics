@@ -31,7 +31,7 @@ public final class NeroLogisticsCommon {
      * checklist: every {@code mod_version} bump must update this constant too</b>; it is not
      * build-injected.
      */
-    public static final String MOD_VERSION = "0.7.0-beta.1";
+    public static final String MOD_VERSION = "0.17.0";
 
     public static final Logger LOGGER = LoggerFactory.getLogger("NeroLogistics");
 
@@ -76,5 +76,8 @@ public final class NeroLogisticsCommon {
         // wiring, and wrapped internally so a link failure can never take the mod down.
         NeroLogisticsLinkModule.init();
         za.co.neroland.nerologistics.map.NeroLogisticsMapLayers.register(); // Core map layers (NeroMaps); additive, swallows failure
+        // Nero Mods Demo: NeroLogistics' exhibit in Core's demo world. Core's demo worlds exist on Minecraft 26.3 and newer.
+        //? if >=26.3
+        za.co.neroland.nerologistics.demo.NeroLogisticsDemoModule.register();
     }
 }
