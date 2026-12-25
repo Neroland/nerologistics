@@ -88,6 +88,17 @@ public final class NeroLogisticsConfig {
     private static final ConfigValue<Boolean> ENABLE_AUTO_CRAFTING = SCHEMA.bool("enableAutoCrafting",
             true, true, "master toggle for the Pattern Crafter");
 
+    private static final ConfigValue<Boolean> ENABLE_CRAFTING_REQUESTS = SCHEMA.bool("enableCraftingRequests",
+            true, true, "crafting on request: Pattern Cards, Machine Links and orders from a Storage Terminal "
+            + "(needs enableAutoCrafting too)");
+
+    private static final ConfigValue<Integer> CRAFTING_MAX_JOBS = SCHEMA.intRange("craftingMaxJobs",
+            8, 1, 64, true, "crafting orders one network runs at the same time");
+
+    private static final ConfigValue<Integer> CRAFTING_JOB_TIMEOUT = SCHEMA.intRange("craftingJobTimeoutTicks",
+            6_000, 200, 72_000, true, "ticks a crafting order waits without progress before it is dropped "
+            + "(items it already made stay in storage)");
+
     private static final ConfigValue<Integer> CRAFT_INTERVAL = SCHEMA.intRange("craftIntervalTicks",
             20, 1, 1_200, true, "ticks between a Pattern Crafter's crafting passes");
 
@@ -338,6 +349,18 @@ public final class NeroLogisticsConfig {
 
     public static boolean enableAutoCrafting() {
         return ENABLE_AUTO_CRAFTING.get();
+    }
+
+    public static boolean enableCraftingRequests() {
+        return ENABLE_CRAFTING_REQUESTS.get();
+    }
+
+    public static int craftingMaxJobs() {
+        return CRAFTING_MAX_JOBS.get();
+    }
+
+    public static int craftingJobTimeoutTicks() {
+        return CRAFTING_JOB_TIMEOUT.get();
     }
 
     public static int craftIntervalTicks() {

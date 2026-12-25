@@ -59,7 +59,10 @@ import za.co.neroland.nerologistics.storage.StorageCellItem;
  *       manifests or Nerospace cargo flights, whichever route is active), plus the rocket cargo ports
  *       in reach with their shipping class, schedule, last refusal, fuel and energy;</li>
  *   <li>{@code drones} — drone ports in reach (mode, name, lanes installed vs in flight, hyperspeed,
- *       buffer, energy) and the delivery drones currently in the air around the requester.</li>
+ *       buffer, energy) and the delivery drones currently in the air around the requester;</li>
+ *   <li>{@code crafting} — what each item network with a controller in reach can craft from its Pattern
+ *       Cards, and its running orders with progress and missing items. Accepts {@code q} and
+ *       {@code limit} (1–1000, default 200) for the craftable list.</li>
  * </ul>
  *
  * <p>Any other section name yields an empty object, as Core's contract prescribes.
@@ -84,7 +87,8 @@ public final class NeroLogisticsLinkSnapshots implements LinkSnapshotProvider {
             NeroLogisticsLinkModule.SECTION_STORAGE,
             NeroLogisticsLinkModule.SECTION_NETWORK,
             NeroLogisticsLinkModule.SECTION_SHIPMENTS,
-            NeroLogisticsLinkModule.SECTION_DRONES);
+            NeroLogisticsLinkModule.SECTION_DRONES,
+            NeroLogisticsLinkModule.SECTION_CRAFTING);
 
     /** Default number of aggregated storage lines returned when the client asks for no {@code limit}. */
     private static final int DEFAULT_LINES = 250;
@@ -129,6 +133,11 @@ public final class NeroLogisticsLinkSnapshots implements LinkSnapshotProvider {
                 case NeroLogisticsLinkModule.SECTION_NETWORK -> network(server, playerId, reach);
                 case NeroLogisticsLinkModule.SECTION_SHIPMENTS -> shipments(server, playerId, reach);
                 case NeroLogisticsLinkModule.SECTION_DRONES -> drones(server, playerId, reach);
+                case NeroLogisticsLinkModule.SECTION_CRAFTING -> {
+                    JsonObject root = envelope(server, playerId, reach);
+                    NeroLogisticsLinkCrafting.snapshot(root, reach, params);
+                    yield root;
+                }
                 // Unknown section: nothing to say.
                 default -> new JsonObject();
             };

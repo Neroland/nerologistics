@@ -20,6 +20,7 @@ make a new one whenever you want a fresh copy.
 |------|--------------|----------|
 | Drone Ports | Three ports sending copper, redstone and iron across the path | Open a port to see its cargo and its drone |
 | Storage Network | A wall of drive bays, a Network Controller and its modules, filled by the drones | Open the green terminal and search the stock |
+| Crafting on Request | A Pattern Encoder, a Pattern Crafter and a Machine Link on a furnace, all on the storage network | Open the terminal, press Craft and order a hopper |
 | Pattern Crafter | Iron arrives by drone, becomes iron blocks and flies on to storage | Open the crafter to see its pattern |
 | Sorting Ducts | Six goods on one duct line, let down into three chests by filters | Take a stack from a chest and it refills |
 
@@ -28,6 +29,8 @@ make a new one whenever you want a fresh copy.
 ![The storage network wall](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_storage.png)
 
 ![The storage terminal](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_terminal.png)
+
+![Crafting on request](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_crafting.png)
 
 ![The sorting ducts](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_sorting.png)
 

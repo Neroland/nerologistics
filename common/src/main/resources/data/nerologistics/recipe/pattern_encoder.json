@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "C": "minecraft:copper_ingot",
+    "T": "minecraft:crafting_table",
+    "B": "nerologistics:blank_pattern_card"
+  },
+  "pattern": [
+    "IRI",
+    "CTC",
+    "IBI"
+  ],
+  "result": {
+    "id": "nerologistics:pattern_encoder"
+  }
+}

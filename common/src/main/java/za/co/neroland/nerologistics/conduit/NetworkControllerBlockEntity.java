@@ -16,6 +16,9 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
+import za.co.neroland.nerologistics.craft.CraftPattern;
+import za.co.neroland.nerologistics.craft.CraftQueue;
+import za.co.neroland.nerologistics.craft.CraftQueueCodec;
 import za.co.neroland.nerologistics.network.ConduitNetwork;
 import za.co.neroland.nerologistics.network.NetworkManager;
 import za.co.neroland.nerologistics.network.NetworkMedium;
@@ -58,6 +61,8 @@ public class NetworkControllerBlockEntity extends AbstractTerminalBlockEntity {
     private int moduleCount;
     private double capacityMultiplier = 1.0;
     private Status status = Status.IDLE;
+    /** The crafting orders of the network this controller manages; items and counts only. */
+    private final CraftQueue<CraftPattern> craftQueue = new CraftQueue<>();
     /** False until this controller has announced itself to the adjacent networks (first server tick). */
     private boolean joined;
 
@@ -72,6 +77,11 @@ public class NetworkControllerBlockEntity extends AbstractTerminalBlockEntity {
 
     public int moduleCount() {
         return this.moduleCount;
+    }
+
+    /** The network's crafting orders. Whoever changes them calls {@link #setChanged()}. */
+    public CraftQueue<CraftPattern> craftQueue() {
+        return this.craftQueue;
     }
 
     public Status status() {
@@ -89,6 +99,9 @@ public class NetworkControllerBlockEntity extends AbstractTerminalBlockEntity {
         ValueOutput output = ValueOutput.of(tag, registries);
     *///?}
         output.putInt("Modules", this.moduleCount);
+        if (!this.craftQueue.isEmpty()) {
+            output.store("CraftJobs", CraftQueueCodec.JOBS, this.craftQueue.jobs());
+        }
     }
 
     //? if >=1.21.6 {
@@ -102,6 +115,7 @@ public class NetworkControllerBlockEntity extends AbstractTerminalBlockEntity {
         ValueInput input = ValueInput.of(tag, registries);
     *///?}
         this.moduleCount = input.getIntOr("Modules", 0);
+        this.craftQueue.restore(input.read("CraftJobs", CraftQueueCodec.JOBS).orElse(java.util.List.of()));
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, NetworkControllerBlockEntity be) {
@@ -126,6 +140,10 @@ public class NetworkControllerBlockEntity extends AbstractTerminalBlockEntity {
         }
         if (level.getGameTime() % REFRESH_INTERVAL == 0L) {
             be.refresh(serverLevel, pos, powered);
+            if (!be.craftQueue.isEmpty()) {
+                be.craftQueue.tick(REFRESH_INTERVAL, NeroLogisticsConfig.craftingJobTimeoutTicks());
+                be.setChanged();
+            }
         }
     }
 

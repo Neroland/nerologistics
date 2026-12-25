@@ -14,6 +14,8 @@ attaching one controller to a conduit line **manages** that network and scales i
 - **Governs throughput.** While powered, the controller multiplies its network's per-tick transfer
   budget for items, fluids and energy. An **unpowered** controller still *manages* the network, but at
   the base (unboosted) rate.
+- **Keeps the crafting orders.** Items ordered on a terminal's Craft tab are queued here and saved with the controller.
+  Without a controller a network takes no orders. See [Auto-Crafting](Auto-Crafting.md#ordering-something).
 - **Modular capacity — expands as you build.** Place **Network Modules** next to the controller (they
   chain — any module connected to the cluster counts). Each module adds throughput. The bonus per
   module, the module cap and the maximum multiplier are all server-config values.

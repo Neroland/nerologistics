@@ -89,9 +89,35 @@ The drone fleet around you — the section the companion app's drones screen is 
   it launched from.
 - The relevant balance keys: port range, max drones per port, capacity per drone, energy per dispatch.
 
+### `crafting`
+
+What the networks around you can make, and the orders they are running (see [Auto-Crafting](Auto-Crafting.md)). Only
+item networks whose Network Controller is in range are listed.
+
+- `crafting_enabled`, `max_jobs` (orders a network runs at once) and `max_amount` (the most items per order, 4096).
+- `networks`: one row per network with `controller_position` and
+  - `craftable`: `item` (registry id), `name`, `key` (what to send back in an order) and `stored`; `craftable_truncated`
+    says when there was more.
+  - `jobs`: `id`, `item`, `name`, `amount`, `runs_done`, `runs_total`, `waiting` and `missing` (`item`, `name`, `count`).
+    A job never says who asked for it, because the mod does not record that.
+
+Optional query parameters: `q` (part of an id or a name) and `limit` (1–1000, default 200).
+
 ## What you can do
 
-Two actions, and deliberately only two.
+Three actions, and deliberately no more.
+
+### `request_craft`
+
+Orders an item from a network near you, exactly like the terminal's Craft tab. Parameters: `item` (a craftable's `key`),
+`amount` (1–4096) and `x`, `y`, `z` (the network's controller). Add `preview: true` to get the plan without starting it.
+
+It answers with `item`, `name`, `key`, `amount`, `started`, `reason` (`ok`, `disabled`, `no_controller`, `queue_full`,
+`no_pattern` or `too_large`), the `steps` of the plan and what is `missing`. The result of an order goes into storage; nothing
+is ever handed to a player or taken out of the network.
+
+It requires you to be online and near the controller. A controller that is out of reach, unloaded or not there all answer
+identically. With `enableCraftingRequests=false` or `enableAutoCrafting=false` it is refused.
 
 ### `set_shipping_class`
 
@@ -118,9 +144,8 @@ are offline, which is rather the point of an alert.
 
 ### What is deliberately absent
 
-No action extracts from the storage network, pushes items into a buffer, runs the Pattern Crafter, fires
-a cargo port early or retargets a drone port. All of those move quantities of things in a world you
-are not standing in. **Cancelling a shipment in flight is absent for the same reason**: the manifest
+No action extracts from the storage network, pushes items into a buffer, cancels somebody's crafting
+order, fires a cargo port early or retargets a drone port. Those either move things out of the network or undo what someone else set up. **Cancelling a shipment in flight is absent for the same reason**: the manifest
 holds the only copy of its payload, so "cancel" would have to either destroy it or materialise it
 somewhere, and both are item movement dressed up as a toggle.
 
@@ -182,4 +207,5 @@ into "my phone can read every base on the server".
 - [Cross-Dimension Shipping](Cross-Dimension-Shipping.md) — cargo ports, routes and shipping classes.
 - [Drone Ports](Drone-Ports.md) — what the `drones` section is describing.
 - [Storage Network](Storage-Network.md) — cells, drive bays and the index behind the `storage` section.
+- [Auto-Crafting](Auto-Crafting.md) — the cards and orders behind the `crafting` section.
 - [Configuration](Configuration.md) — every config key, including `enableLinkModule`.

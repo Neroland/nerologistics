@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "nerologistics:block/machine_link"
+    },
+    "facing=east": {
+      "model": "nerologistics:block/machine_link",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "nerologistics:block/machine_link",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nerologistics:block/machine_link",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "nerologistics:block/machine_link",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "nerologistics:block/machine_link",
+      "x": 90
+    }
+  }
+}

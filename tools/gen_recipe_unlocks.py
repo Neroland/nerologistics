@@ -87,7 +87,7 @@ def triggers(recipe):
 
 def criterion(items):
     return {
-        "conditions": {"items": [{"items": items[0] if len(items) == 1 else items}]},
+        "conditions": {"items": [{"items": items}]},
         "trigger": "minecraft:inventory_changed",
     }
 

@@ -26,7 +26,11 @@ import za.co.neroland.nerologistics.NeroLogisticsCommon;
 import za.co.neroland.nerologistics.conduit.AutoCrafterBlockEntity;
 import za.co.neroland.nerologistics.conduit.DronePortBlockEntity;
 import za.co.neroland.nerologistics.conduit.ItemStorageBlockEntity;
+import za.co.neroland.nerologistics.conduit.MachineLinkBlock;
+import za.co.neroland.nerologistics.conduit.MachineLinkBlockEntity;
+import za.co.neroland.nerologistics.conduit.PatternEncoderBlockEntity;
 import za.co.neroland.nerologistics.conduit.UniversalDuctBlockEntity;
+import za.co.neroland.nerologistics.craft.ShowcaseCards;
 import za.co.neroland.nerologistics.registry.ModBlocks;
 import za.co.neroland.nerologistics.registry.ModItems;
 import za.co.neroland.nerologistics.storage.DriveBayBlockEntity;
@@ -51,7 +55,7 @@ public final class NeroLogisticsDemoModule implements DemoModule {
     private static final String TO_WORKSHOP = "Workshop";
 
     private static final Item[] STOCK = {
-            Items.IRON_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.EMERALD, Items.LAPIS_LAZULI, Items.QUARTZ,
+            Items.RAW_IRON, Items.GOLD_INGOT, Items.DIAMOND, Items.EMERALD, Items.LAPIS_LAZULI, Items.QUARTZ,
             Items.COAL, Items.AMETHYST_SHARD, Items.OAK_LOG, Items.GLASS, Items.STONE, Items.OBSIDIAN,
             Items.WHEAT, Items.CARROT, Items.POTATO, Items.BREAD, Items.APPLE, Items.ENDER_PEARL,
             Items.BLAZE_ROD, Items.SLIME_BALL, Items.GLOWSTONE_DUST, Items.STRING, Items.LEATHER, Items.PAPER};
@@ -122,7 +126,34 @@ public final class NeroLogisticsDemoModule implements DemoModule {
         driveBay(ctx, 11, 1, bay++);
         ctx.set(ctx.at(11, 2, NORTH_FRONT), facing(ModBlocks.STORAGE_TERMINAL.get(), Direction.SOUTH));
         driveBay(ctx, 11, 3, bay);
-        sign(ctx, "storage", 8, 5, NORTH_FRONT);
+        sign(ctx, "storage", 5, 5, NORTH_FRONT);
+        crafting(ctx);
+    }
+
+    // Crafting on request, on the same ducts: a Pattern Crafter with cards, a Machine Link holding a furnace, and the
+    // encoder that writes the cards. The terminal's Craft tab orders a hopper from raw iron, coal and logs.
+    private static void crafting(DemoBuildContext ctx) {
+        ctx.set(ctx.at(7, 1, NORTH_FRONT), facing(ModBlocks.AUTO_CRAFTER.get(), Direction.SOUTH));
+        battery(ctx, 7, 0, NORTH_FRONT);
+        ductFace(ctx, 7, 1, NORTH_DUCT, Direction.SOUTH, SideMode.INPUT);
+        if (ctx.level().getBlockEntity(ctx.at(7, 1, NORTH_FRONT)) instanceof AutoCrafterBlockEntity crafter) {
+            ShowcaseCards.load(ctx.level(), crafter);
+        }
+
+        // The link reaches down to the furnace; the duct behind the furnace leaves it alone.
+        ductFace(ctx, 10, 1, NORTH_DUCT, Direction.SOUTH, SideMode.DISABLED);
+        ctx.set(ctx.at(10, 1, NORTH_FRONT), facing(Blocks.FURNACE, Direction.SOUTH));
+        ctx.set(ctx.at(10, 2, NORTH_FRONT), ModBlocks.MACHINE_LINK.get().defaultBlockState()
+                .setValue(MachineLinkBlock.FACING, Direction.DOWN));
+        if (ctx.level().getBlockEntity(ctx.at(10, 2, NORTH_FRONT)) instanceof MachineLinkBlockEntity link) {
+            ShowcaseCards.load(link);
+        }
+
+        ctx.set(ctx.at(12, 1, NORTH_FRONT), facing(ModBlocks.PATTERN_ENCODER.get(), Direction.SOUTH));
+        if (ctx.level().getBlockEntity(ctx.at(12, 1, NORTH_FRONT)) instanceof PatternEncoderBlockEntity encoder) {
+            encoder.cards().setItem(0, new ItemStack(ModItems.BLANK_PATTERN_CARD.get(), 16));
+        }
+        sign(ctx, "crafting", 11, 5, NORTH_FRONT);
     }
 
     // Ingots land on the west mast, the Pattern Crafter turns nine into a block, and the blocks fill the chest and then

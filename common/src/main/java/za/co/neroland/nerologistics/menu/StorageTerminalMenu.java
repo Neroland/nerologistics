@@ -26,6 +26,7 @@ import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
 import za.co.neroland.nerologistics.network.ClientStorageTerminal;
 import za.co.neroland.nerologistics.network.ConduitNetwork;
 import za.co.neroland.nerologistics.network.NeroLogisticsNetwork;
+import za.co.neroland.nerologistics.network.CraftingRequestPayload;
 import za.co.neroland.nerologistics.network.NetworkMedium;
 import za.co.neroland.nerologistics.network.StorageTerminalActionPayload;
 import za.co.neroland.nerologistics.network.StorageTerminalContentsPayload;
@@ -101,6 +102,10 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
     private final ServerPlayer serverPlayer;
     private final ContainerData data;
 
+    /** The Craft tab's server side; {@code null} on the client. */
+    @Nullable
+    private final CraftingDesk crafting;
+
     // --- Server sync state ---------------------------------------------------
     private long lastSyncGameTime = Long.MIN_VALUE;
     private boolean forceSync = true;
@@ -140,6 +145,8 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
         } else {
             this.data = clientData != null ? clientData : new SimpleContainerData(DATA_COUNT);
         }
+        this.crafting = this.serverPlayer == null ? null : new CraftingDesk(containerId, this.serverPlayer,
+                target::level, () -> target.network(NetworkMedium.ITEM));
         checkContainerDataCount(this.data, DATA_COUNT);
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -220,6 +227,10 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
     public void broadcastChanges() {
         if (this.target != null && this.serverPlayer != null && !this.closed) {
             syncContents();
+            if (this.crafting != null && NeroLogisticsConfig.enableStorageTerminal()
+                    && NeroLogisticsConfig.enableStorageNetwork()) {
+                this.crafting.tick();
+            }
         }
         super.broadcastChanges();
     }
@@ -309,6 +320,13 @@ public class StorageTerminalMenu extends AbstractContainerMenu {
             case INSERT_CARRIED_ONE -> insertCarried(level, 1);
             case FILL_BUCKET -> fillBucket(level, player, payload.fluidId());
             case DRAIN_BUCKET -> drainBucket(level);
+        }
+    }
+
+    /** Something done on the Craft tab, already checked against this open menu. */
+    public void handleCrafting(CraftingRequestPayload payload) {
+        if (this.crafting != null && !this.closed) {
+            this.crafting.handle(payload);
         }
     }
 

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "nerologistics:blank_pattern_card",
+    "nerologistics:pattern_card",
     "nerologistics:drone",
     "nerologistics:item_cell_1k",
     "nerologistics:item_cell_8k",

@@ -74,9 +74,14 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
     private static final int BUTTON_Y = GRID_Y + ROWS * 18 + 4;
     private static final int BUTTON_H = 12;
     private static final int SORT_X = GRID_X;
-    private static final int SORT_W = 78;
-    private static final int TAB_X = GRID_X + 84;
-    private static final int TAB_W = 60;
+    private static final int SORT_W = 70;
+    private static final int TAB_X = GRID_X + 74;
+    private static final int TAB_W = 44;
+    private static final int CRAFT_X = GRID_X + 122;
+    private static final int CRAFT_W = 40;
+    /** The two buttons of the strip while the Craft tab is open. */
+    private static final int WIDE_W = 60;
+    private static final int RIGHT_X = GRID_X + COLS * 18 - WIDE_W;
     /** The player "Inventory" label sits under the button strip, never on it. */
     static final int INVENTORY_LABEL_Y = BUTTON_Y + BUTTON_H + 4;
 
@@ -92,6 +97,7 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
         }
     }
 
+    private CraftPane craft;
     private EditBox searchBox;
     private String searchText = "";
     private SortMode sortMode = SortMode.COUNT;
@@ -141,6 +147,9 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
     @Override
     protected void init() {
         super.init();
+        if (this.craft == null) {
+            this.craft = new CraftPane(this.menu.containerId, this.font);
+        }
         this.searchBox = new EditBox(this.font, this.leftPos + 96, this.topPos + 4, SEARCH_W, 12,
                 Component.translatable("gui.nerologistics.storage_terminal.search"));
         this.searchBox.setMaxLength(64);
@@ -164,7 +173,7 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
         if (payload != null) {
             this.menu.applyContents(payload);
         }
-        if (this.lastAppliedRevision != viewRevision()) {
+        if (this.craft.poll() || this.lastAppliedRevision != viewRevision()) {
             rebuildView();
         }
         if (this.fluidTab && !this.menu.hasFluidNetwork()) {
@@ -184,6 +193,7 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
     private void rebuildView() {
         this.lastAppliedRevision = viewRevision();
         String query = this.searchText.trim().toLowerCase(Locale.ROOT);
+        this.craft.filter(stack -> matches(query, stack));
         this.itemView.clear();
         for (StorageTerminalContentsPayload.ItemLine line : this.menu.clientItems()) {
             if (matches(query, line.prototype())) {
@@ -294,7 +304,29 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
             extractor.fill(sx - 1, sy - 1, sx + 17, sy + 17, WELL_EDGE);
             extractor.fill(sx, sy, sx + 16, sy + 16, WELL);
         }
-        // Network grid wells.
+        if (craftOpen()) {
+            List<Component> tooltip = this.craft.draw(extractor, x + GRID_X, y + GRID_Y, mouseX, mouseY);
+            if (!tooltip.isEmpty()) {
+                extractor.setComponentTooltipForNextFrame(this.font, tooltip, mouseX, mouseY);
+            }
+        } else {
+            extractGrid(extractor, x, y);
+            extractGridEntries(extractor, mouseX, mouseY);
+        }
+        extractScrollbar(extractor);
+        extractButtons(extractor);
+        //? if >=26.4 {
+        super.extractContents(extractor);
+        //?} else if >=26.1 {
+        /*super.extractContents(extractor, mouseX, mouseY, partialTick);
+        *///?}
+    }
+
+    private boolean craftOpen() {
+        return this.craft != null && this.craft.view() != CraftPane.View.CLOSED;
+    }
+
+    private static void extractGrid(GuiGraphicsExtractor extractor, int x, int y) {
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
                 int gx = x + GRID_X + col * 18;
@@ -303,14 +335,6 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
                 extractor.fill(gx, gy, gx + 16, gy + 16, GRID);
             }
         }
-        extractGridEntries(extractor, mouseX, mouseY);
-        extractScrollbar(extractor);
-        extractButtons(extractor, mouseX, mouseY);
-        //? if >=26.4 {
-        super.extractContents(extractor);
-        //?} else if >=26.1 {
-        /*super.extractContents(extractor, mouseX, mouseY, partialTick);
-        *///?}
     }
 
     private void extractGridEntries(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
@@ -406,14 +430,29 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
         int top = this.topPos + GRID_Y;
         int height = ROWS * 18;
         extractor.fill(x, top, x + SCROLL_W, top + height, SCROLL_TRACK);
-        int totalRows = Math.max(1, (activeSize() + COLS - 1) / COLS);
-        int thumbH = Math.max(8, Math.min(height, height * ROWS / totalRows));
-        int maxRow = Math.max(0, totalRows - ROWS);
-        int thumbY = maxRow == 0 ? top : top + (height - thumbH) * this.scrollRow / maxRow;
+        int totalRows = Math.max(1, craftOpen() ? this.craft.rows() : (activeSize() + COLS - 1) / COLS);
+        int visible = craftOpen() ? this.craft.visibleRows() : ROWS;
+        int thumbH = Math.max(8, Math.min(height, height * visible / totalRows));
+        int maxRow = Math.max(0, totalRows - visible);
+        int thumbY = maxRow == 0 ? top
+                : top + (height - thumbH) * (craftOpen() ? this.craft.scroll() : this.scrollRow) / maxRow;
         extractor.fill(x + 1, thumbY, x + SCROLL_W - 1, thumbY + thumbH, SCROLL_THUMB);
     }
 
-    private void extractButtons(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
+    private void extractButtons(GuiGraphicsExtractor extractor) {
+        if (craftOpen()) {
+            drawButton(extractor, SORT_X, WIDE_W, Component.translatable(
+                    this.craft.view() == CraftPane.View.ITEMS ? "gui.nerologistics.craft.storage"
+                            : "gui.nerologistics.craft.back"), true);
+            if (this.craft.view() == CraftPane.View.ITEMS) {
+                drawButton(extractor, RIGHT_X, WIDE_W,
+                        Component.translatable("gui.nerologistics.craft.jobs", this.craft.jobCount()), true);
+            } else if (this.craft.view() == CraftPane.View.ORDER) {
+                drawButton(extractor, RIGHT_X, WIDE_W, Component.translatable("gui.nerologistics.craft.start"),
+                        this.craft.canStart());
+            }
+            return;
+        }
         drawButton(extractor, SORT_X, SORT_W,
                 Component.translatable(this.sortMode.key), !this.fluidTab);
         if (this.menu.hasFluidNetwork()) {
@@ -421,6 +460,7 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
                     ? "gui.nerologistics.storage_terminal.tab.fluids"
                     : "gui.nerologistics.storage_terminal.tab.items"), true);
         }
+        drawButton(extractor, CRAFT_X, CRAFT_W, Component.translatable("gui.nerologistics.craft"), true);
     }
 
     private void drawButton(GuiGraphicsExtractor extractor, int bx, int bw, Component label, boolean lit) {
@@ -451,7 +491,7 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
                             ? "gui.nerologistics.storage_terminal.disabled"
                             : "gui.nerologistics.storage_terminal.no_network"),
                     GRID_X, GRID_Y + 2, WARN, false);
-        } else if (activeSize() == 0) {
+        } else if (activeSize() == 0 && !craftOpen()) {
             extractor.text(this.font, Component.translatable("gui.nerologistics.storage_terminal.empty"),
                     GRID_X, GRID_Y + 2, SUBTLE, false);
         }
@@ -502,14 +542,37 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
                 stopSearching();
             }
         }
+        if (craftOpen()) {
+            if (hitButton(mx, my, SORT_X, WIDE_W)) {
+                this.craft.back();
+                return true;
+            }
+            if (hitButton(mx, my, RIGHT_X, WIDE_W)) {
+                if (this.craft.view() == CraftPane.View.ITEMS) {
+                    this.craft.show(CraftPane.View.JOBS);
+                } else {
+                    this.craft.start();
+                }
+                return true;
+            }
+            if (inGrid(mx, my)) {
+                if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+                    this.craft.click(mx - this.leftPos - GRID_X, my - this.topPos - GRID_Y);
+                }
+                return true;
+            }
+        } else if (hitButton(mx, my, CRAFT_X, CRAFT_W)) {
+            this.craft.show(CraftPane.View.ITEMS);
+            return true;
+        }
         // Sort button.
-        if (hitButton(mx, my, SORT_X, SORT_W)) {
+        if (!craftOpen() && hitButton(mx, my, SORT_X, SORT_W)) {
             this.sortMode = SortMode.values()[(this.sortMode.ordinal() + 1) % SortMode.values().length];
             rebuildView();
             return true;
         }
         // Items/Fluids tab.
-        if (this.menu.hasFluidNetwork() && hitButton(mx, my, TAB_X, TAB_W)) {
+        if (!craftOpen() && this.menu.hasFluidNetwork() && hitButton(mx, my, TAB_X, TAB_W)) {
             this.fluidTab = !this.fluidTab;
             this.scrollRow = 0;
             rebuildView();
@@ -581,6 +644,10 @@ public class StorageTerminalScreen extends AbstractContainerScreen<StorageTermin
         if (inGrid(mouseX, mouseY) || (mouseX >= this.leftPos + SCROLL_X
                 && mouseX < this.leftPos + SCROLL_X + SCROLL_W
                 && mouseY >= this.topPos + GRID_Y && mouseY < this.topPos + GRID_Y + ROWS * 18)) {
+            if (craftOpen()) {
+                this.craft.scroll(-(int) Math.signum(scrollY));
+                return true;
+            }
             int maxRow = Math.max(0, (activeSize() + COLS - 1) / COLS - ROWS);
             this.scrollRow = Math.max(0, Math.min(maxRow, this.scrollRow - (int) Math.signum(scrollY)));
             return true;

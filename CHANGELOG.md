@@ -5,6 +5,27 @@ All notable changes to **NeroLogistics** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.18.0] - 2026-12-25
+
+### Added
+
+- Crafting on request. The Storage Terminal and the Wireless Terminal have a Craft tab: pick an item, see the whole plan
+  and what is missing, press Start, and the network makes it, parts included. Needs a Network Controller, which keeps
+  up to 8 orders.
+- Pattern Cards and the Pattern Encoder, which writes a recipe onto a card.
+- The Machine Link: clamp it on a furnace or any machine with an inventory and orders can use that machine.
+- Nine card slots in the Pattern Crafter. Its pattern stays as a standing order, and existing crafters keep working as
+  they did.
+- Server settings `enableCraftingRequests`, `craftingMaxJobs` and `craftingJobTimeoutTicks`.
+- The NeroLink module shows what nearby networks can make and their running orders, and lets you place an order while you are
+  in the game and near the network (schema 2).
+- A crafting stop in the demo world, and the new blocks and items in `/nerologistics gallery`.
+
+### Changed
+
+- Requires Neroland Core 1.37.4.
+- Builds against Nerospace 2.21.1 and NeroEconomy 0.15.0.
+
 ## [0.17.0] - 2026-12-24
 
 ### Added

@@ -88,8 +88,12 @@ index aggregates — cells, chests, warehouses — in one scrollable 9×4 grid.
   lists every stored fluid with its mB total. Click a fluid with an **empty bucket** on the
   cursor to fill it (exactly 1 000 mB); click with a **full bucket** to drain it into the
   network. Fluids with no bucket item are display-only.
+- **Craft tab:** order anything the Pattern Cards on this network can make, see the plan first and follow the running
+  orders. It needs a [Network Controller](Controller.md). See [Auto-Crafting](Auto-Crafting.md#ordering-something).
 - Contents refresh live while the screen is open (default at most every 10 ticks, and only when
   something actually changed — an idle terminal costs nothing).
+
+![The Storage Terminal with its Craft button](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_terminal.png)
 
 The terminal itself is passive: no power, no buffer. Cutting the duct while the screen is open
 simply drops it to "no network".

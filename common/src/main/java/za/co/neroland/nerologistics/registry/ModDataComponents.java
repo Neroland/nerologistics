@@ -5,6 +5,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerologistics.craft.CraftPattern;
 import za.co.neroland.nerologistics.storage.CellSettings;
 import za.co.neroland.nerologistics.storage.FluidCellContents;
 import za.co.neroland.nerologistics.storage.ItemCellContents;
@@ -17,7 +18,7 @@ import za.co.neroland.nerologistics.NeroLogisticsCommon;
 /*import net.minecraft.nbt.NbtOps;
 *///?}
 
-/** Persistent item data for storage cells and wireless terminal bindings. */
+/** Persistent item data for storage cells, wireless terminal bindings and Pattern Cards. */
 public final class ModDataComponents {
 
     //? if >=1.20.5 {
@@ -29,6 +30,8 @@ public final class ModDataComponents {
     public static final StackData<FluidCellContents> FLUID_CELL_CONTENTS = register("fluid_cell_contents", FluidCellContents.CODEC);
     public static final StackData<CellSettings> CELL_SETTINGS = register("cell_settings", CellSettings.CODEC);
     public static final StackData<GlobalPos> WIRELESS_TARGET = register("wireless_target", GlobalPos.CODEC);
+    /** The recipe punched into a Pattern Card. */
+    public static final StackData<CraftPattern> CRAFTING_PATTERN = register("crafting_pattern", CraftPattern.CODEC);
 
     private static <T> StackData<T> register(String key, Codec<T> codec) {
         //? if >=1.20.5 {
