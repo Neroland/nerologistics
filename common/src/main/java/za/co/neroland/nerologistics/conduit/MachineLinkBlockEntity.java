@@ -125,20 +125,30 @@ public class MachineLinkBlockEntity extends BlockEntity implements MenuProvider,
             inputs.addAll(card.inputs().keySet());
             outputs.add(card.output());
         }
+        // What an input leaves behind, like the bucket of burnt lava, would block its slot for the next run.
+        Set<ItemKey> leftovers = MachineFeeder.leftovers(inputs);
+        leftovers.removeAll(outputs);
+        for (ItemKey leftover : leftovers) {
+            fetch(level, network, machine, leftover, inputs.contains(leftover));
+        }
         boolean booked = false;
         for (ItemKey output : outputs) {
-            int max = output.prototype().getMaxStackSize();
-            int room = (int) network.storageIndex().insertItem(level, output.prototype(), max, true);
-            int got = room <= 0 ? 0 : MachineFeeder.collect(machine, output, room, inputs.contains(output));
-            if (got > 0) {
-                CraftNetwork.store(level, network, output, got, this::drop);
-                if (queue != null) {
-                    queue.machineReturned(output, got);
-                    booked = true;
-                }
+            int got = fetch(level, network, machine, output, inputs.contains(output));
+            if (got > 0 && queue != null) {
+                queue.machineReturned(output, got);
+                booked = true;
             }
         }
         return booked;
+    }
+
+    /** Moves up to a stack of {@code item} from the machine into storage. @return how many moved */
+    private int fetch(Level level, ConduitNetwork network, Container machine, ItemKey item, boolean alsoInput) {
+        int room = (int) network.storageIndex().insertItem(level, item.prototype(),
+                item.prototype().getMaxStackSize(), true);
+        int got = room <= 0 ? 0 : MachineFeeder.collect(machine, item, room, alsoInput);
+        CraftNetwork.store(level, network, item, got, this::drop);
+        return got;
     }
 
     private boolean feed(Level level, ConduitNetwork network, Container machine, CraftQueue<CraftPattern> queue) {
@@ -151,7 +161,12 @@ public class MachineLinkBlockEntity extends BlockEntity implements MenuProvider,
                         || !CraftNetwork.takeInputs(level, network, card.inputs(), this::drop)) {
                     break;
                 }
-                MachineFeeder.feed(machine, card.inputs(), true);
+                if (!MachineFeeder.feed(machine, card.inputs(), true)) {
+                    // Taking the inputs changed the machine, which may be storage of this network itself.
+                    card.inputs().forEach((key, count) ->
+                            CraftNetwork.store(level, network, key, count, this::drop));
+                    break;
+                }
                 queue.sentToMachine(job, card);
                 fed = true;
                 left--;

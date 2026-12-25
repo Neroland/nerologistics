@@ -2,8 +2,10 @@ package za.co.neroland.nerologistics.craft;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -145,5 +147,22 @@ class CraftPlannerTest {
         }
         CraftPlan<String, Recipe> plan = CraftPlanner.plan("l0", 1, Map.of(), recipes);
         assertFalse(plan.complete());
+        assertTrue(plan.tooLarge());
+    }
+
+    @Test
+    @DisplayName("hundreds of recipes for one item count towards the work limit one by one")
+    void boundedWorkAcrossAlternatives() {
+        List<Recipe> recipes = new ArrayList<>();
+        for (int level = 0; level < 3; level++) {
+            for (int variant = 0; variant < 300; variant++) {
+                recipes.add(Recipe.of("l" + level, 1,
+                        Map.of("l" + (level + 1), 1, "gone" + level + "x" + variant, 1)));
+            }
+        }
+        // Without the limit this is 27 million tries.
+        CraftPlan<String, Recipe> plan = assertTimeoutPreemptively(Duration.ofSeconds(5),
+                () -> CraftPlanner.plan("l0", 1, Map.of(), recipes));
+        assertTrue(plan.tooLarge());
     }
 }

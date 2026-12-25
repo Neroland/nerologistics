@@ -38,4 +38,16 @@ public abstract class OrientedDeviceBlock extends BaseEntityBlock {
     protected BlockState mirror(BlockState state, Mirror mirror) {
         return rotate(state, mirror.getRotation(state.getValue(FACING)));
     }
+
+    //? if <1.21.5 {
+    /*// Before 1.21.5 a block entity does not drop what it holds by itself when its block goes.
+    @Override
+    protected void onRemove(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
+            BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof AbstractTerminalBlockEntity device) {
+            net.minecraft.world.Containers.dropContents(level, pos, device);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+    *///?}
 }

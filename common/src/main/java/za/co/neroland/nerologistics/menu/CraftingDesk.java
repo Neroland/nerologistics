@@ -16,7 +16,6 @@ import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
 import za.co.neroland.nerologistics.craft.CraftJob;
 import za.co.neroland.nerologistics.craft.CraftNetwork;
 import za.co.neroland.nerologistics.craft.CraftPattern;
-import za.co.neroland.nerologistics.craft.CraftQueue;
 import za.co.neroland.nerologistics.network.ConduitNetwork;
 import za.co.neroland.nerologistics.network.CraftingPlanPayload;
 import za.co.neroland.nerologistics.network.CraftingRequestPayload;
@@ -64,8 +63,7 @@ final class CraftingDesk {
 
     private void cancel(int job) {
         ConduitNetwork network = this.network.get();
-        CraftQueue<CraftPattern> queue = network == null ? null : CraftNetwork.queue(this.level.get(), network);
-        if (queue != null && queue.cancel(job)) {
+        if (network != null && CraftNetwork.cancel(this.level.get(), network, job)) {
             this.stateCooldown = 0;
         }
     }

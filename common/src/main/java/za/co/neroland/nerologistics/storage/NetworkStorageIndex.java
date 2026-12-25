@@ -91,6 +91,8 @@ public final class NetworkStorageIndex {
     /** Aggregated totals; rebuilt from per-source contributions when any contribution changed. */
     private final Map<ItemKey, Long> itemTotals = new HashMap<>();
     private final Map<Fluid, Long> fluidTotals = new HashMap<>();
+    /** The part of {@link #itemTotals} the network can see but not take, such as a furnace's ingredients. */
+    private final Map<ItemKey, Long> itemLocked = new HashMap<>();
     private boolean totalsDirty = true;
     private long lastSourceScanTick = Long.MIN_VALUE;
 
@@ -122,6 +124,8 @@ public final class NetworkStorageIndex {
         boolean shared;
         boolean dirty = true;
         final Map<ItemKey, Long> items = new HashMap<>();
+        /** The part of {@link #items} this side may not take out. */
+        final Map<ItemKey, Long> locked = new HashMap<>();
         final Map<Fluid, Long> fluids = new HashMap<>();
 
         SourceRef(BlockPos pos, Direction side, int index) {
@@ -175,6 +179,19 @@ public final class NetworkStorageIndex {
         }
         refresh(level);
         return Collections.unmodifiableMap(this.itemTotals);
+    }
+
+    /**
+     * Like {@link #itemSnapshot}, but only what the network can take out: a machine's ingredients are listed as
+     * stock, yet its faces may refuse to give them back. A copy, safe to keep.
+     */
+    public Map<ItemKey, Long> extractableSnapshot(Level level) {
+        Map<ItemKey, Long> extractable = new HashMap<>(itemSnapshot(level));
+        if (!extractable.isEmpty()) {
+            this.itemLocked.forEach((key, count) ->
+                    extractable.computeIfPresent(key, (item, total) -> total > count ? total - count : null));
+        }
+        return extractable;
     }
 
     /**
@@ -453,11 +470,13 @@ public final class NetworkStorageIndex {
             this.totalsDirty = false;
             this.itemTotals.clear();
             this.fluidTotals.clear();
+            this.itemLocked.clear();
             for (NodeRef ref : this.nodes) {
                 mergeCapped(ref.items, ref.fluids);
             }
             for (SourceRef ref : this.sources) {
                 mergeCapped(ref.items, ref.fluids);
+                ref.locked.forEach((key, count) -> this.itemLocked.merge(key, count, Long::sum));
             }
         }
     }
@@ -473,10 +492,15 @@ public final class NetworkStorageIndex {
         for (SourceRef ref : refs) {
             ref.dirty = false;
             ref.items.clear();
+            ref.locked.clear();
             ref.fluids.clear();
             List<ItemStack> mine = new ArrayList<>();
             Container container = InventoryTransfer.containerAt(level, ref.pos);
             if (container != null) {
+                Set<Integer> reachable = new HashSet<>();
+                for (int slot : InventoryTransfer.slotsForFace(container, ref.side)) {
+                    reachable.add(slot);
+                }
                 for (int slot = 0; slot < container.getContainerSize(); slot++) {
                     ItemStack stack = container.getItem(slot);
                     if (stack.isEmpty()) {
@@ -484,7 +508,12 @@ public final class NetworkStorageIndex {
                     }
                     mine.add(stack);
                     if (counted.add(stack)) {
-                        ref.items.merge(ItemKey.of(stack), (long) stack.getCount(), Long::sum);
+                        ItemKey key = ItemKey.of(stack);
+                        ref.items.merge(key, (long) stack.getCount(), Long::sum);
+                        if (!reachable.contains(slot)
+                                || !InventoryTransfer.canTake(container, slot, stack, ref.side)) {
+                            ref.locked.merge(key, (long) stack.getCount(), Long::sum);
+                        }
                     }
                 }
             }

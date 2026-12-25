@@ -16,7 +16,7 @@ import java.util.Set;
  * is planned so the player sees what it lacks. A recipe that would need its own product, and an item with no
  * recipe, end their branch as missing items.
  *
- * <p>Pure and bounded: at most {@link #MAX_STEPS} steps and {@link #MAX_VISITS} looked-up items per plan,
+ * <p>Pure and bounded: at most {@link #MAX_STEPS} steps and {@link #MAX_VISITS} tried recipes per plan,
  * whatever the recipes look like. It changes nothing it is given.
  */
 public final class CraftPlanner {
@@ -27,8 +27,8 @@ public final class CraftPlanner {
     /** How many different steps one plan may hold. */
     public static final int MAX_STEPS = 256;
 
-    /** How many items one plan may look up, which bounds the work when many recipes make the same item. */
-    static final int MAX_VISITS = 8_192;
+    /** How many recipes one plan may try, which bounds the work when many recipes make the same item. */
+    static final int MAX_VISITS = 4_096;
 
     /** The largest amount of one item a plan works with, far below where the arithmetic could overflow. */
     static final long MAX_AMOUNT = 1_000_000_000L;
@@ -118,18 +118,23 @@ public final class CraftPlanner {
                 miss(key, amount);
                 return;
             }
-            if (depth >= MAX_DEPTH || ++this.visits > MAX_VISITS || amount > MAX_AMOUNT) {
+            if (depth >= MAX_DEPTH || this.visits >= MAX_VISITS || amount > MAX_AMOUNT) {
                 this.state.tooLarge = true;
                 miss(key, amount);
                 return;
             }
             this.path.add(key);
             if (makers.size() == 1) {
+                this.visits++;
                 run(makers.get(0), amount, depth);
             } else {
                 State<K, R> before = this.state;
                 State<K, R> first = null;
                 for (R maker : makers) {
+                    if (this.visits++ >= MAX_VISITS && first != null) {
+                        first.tooLarge = true;
+                        break;
+                    }
                     this.state = new State<>(before);
                     run(maker, amount, depth);
                     if (first == null) {

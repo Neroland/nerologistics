@@ -13,12 +13,13 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerologistics.conduit.AutoCrafterBlockEntity;
 import za.co.neroland.nerologistics.craft.CardContainer;
+import za.co.neroland.nerologistics.craft.PatternItems;
 import za.co.neroland.nerologistics.registry.ModMenuTypes;
 
 /**
- * Auto-crafter menu. Slots: {@code 0–9} ghost pattern (3×3 inputs + 1 output) — click a ghost slot with
- * a held item to stamp a count-1 copy, click with an empty hand to clear (the held item is never
- * consumed); {@code 10–18} the real output buffer (crafted items, takeable); {@code 19–27} the Pattern
+ * Auto-crafter menu. Slots: {@code 0–9} ghost pattern (3×3 inputs + the recipe's result) — click an
+ * input with a held item to stamp a count-1 copy, click with an empty hand to clear (the held item is never
+ * consumed); the server fills in the result; {@code 10–18} the real output buffer (crafted items, takeable); {@code 19–27} the Pattern
  * Cards it runs for orders; then the player inventory.
  */
 public class AutoCrafterMenu extends AbstractContainerMenu {
@@ -82,9 +83,13 @@ public class AutoCrafterMenu extends AbstractContainerMenu {
     public void clicked(int slotId, int button, ContainerInput clickType, Player player) {
         if (slotId >= 0 && slotId < PATTERN) {
             ItemStack carried = getCarried();
+            if (slotId == AutoCrafterBlockEntity.OUTPUT_INDEX
+                    || !PatternItems.allowed(player.level().registryAccess(), carried)) {
+                return; // the crafting recipe decides the output
+            }
             this.pattern.setItem(slotId, carried.isEmpty() ? ItemStack.EMPTY : carried.copyWithCount(1));
             if (this.blockEntity != null) {
-                this.blockEntity.setChanged();
+                this.blockEntity.gridChanged();
             }
             return;
         }

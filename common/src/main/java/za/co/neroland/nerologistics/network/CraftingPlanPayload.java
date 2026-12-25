@@ -73,11 +73,10 @@ public record CraftingPlanPayload(int containerId, ItemKey target, int amount, C
         buf.writeByte(payload.result.ordinal());
         buf.writeBoolean(payload.started);
         buf.writeVarInt(payload.totalSteps);
-        buf.writeVarInt(payload.steps.size());
-        for (StepLine step : payload.steps) {
+        CraftingStatePayload.writeBounded(buf, payload.steps, step -> {
             Amount.write(buf, step.output);
             Amount.writeAll(buf, step.inputs);
-        }
+        });
         Amount.writeAll(buf, payload.missing);
     }
 
@@ -88,7 +87,7 @@ public record CraftingPlanPayload(int containerId, ItemKey target, int amount, C
         CraftNetwork.Result result = RESULTS[Math.min(buf.readUnsignedByte(), RESULTS.length - 1)];
         boolean started = buf.readBoolean();
         int total = buf.readVarInt();
-        int count = buf.readVarInt();
+        int count = buf.readInt();
         List<StepLine> steps = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             steps.add(new StepLine(Amount.read(buf), Amount.readAll(buf)));

@@ -2,6 +2,7 @@ package za.co.neroland.nerologistics.network;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -21,6 +22,8 @@ public record CraftingStatePayload(int containerId, List<ItemKey> craftables, Li
 
     /** The most craftable items one terminal lists. */
     public static final int MAX_CRAFTABLES = 1_024;
+    /** Past this many bytes a long list ends early, so a packet never gets too large to arrive. */
+    private static final int MAX_LIST_BYTES = 512 * 1_024;
     /** The most missing items listed per job. */
     public static final int MAX_MISSING = 6;
 
@@ -76,10 +79,24 @@ public record CraftingStatePayload(int containerId, List<ItemKey> craftables, Li
         return ItemKey.of(ItemStack.OPTIONAL_STREAM_CODEC.decode(buf));
     }
 
+    /** Writes how many entries follow, as an int, and as many of {@code entries} as the byte limit allows. */
+    static <T> void writeBounded(RegistryFriendlyByteBuf buf, List<T> entries, Consumer<T> writer) {
+        int countAt = buf.writerIndex();
+        buf.writeInt(0);
+        int written = 0;
+        for (T entry : entries) {
+            if (buf.writerIndex() - countAt > MAX_LIST_BYTES) {
+                break;
+            }
+            writer.accept(entry);
+            written++;
+        }
+        buf.setInt(countAt, written);
+    }
+
     private static void write(RegistryFriendlyByteBuf buf, CraftingStatePayload payload) {
         buf.writeVarInt(payload.containerId);
-        buf.writeVarInt(payload.craftables.size());
-        payload.craftables.forEach(item -> writeItem(buf, item));
+        writeBounded(buf, payload.craftables, item -> writeItem(buf, item));
         buf.writeVarInt(payload.jobs.size());
         for (JobLine job : payload.jobs) {
             buf.writeVarInt(job.id);
@@ -94,7 +111,7 @@ public record CraftingStatePayload(int containerId, List<ItemKey> craftables, Li
 
     private static CraftingStatePayload read(RegistryFriendlyByteBuf buf) {
         int containerId = buf.readVarInt();
-        int craftableCount = buf.readVarInt();
+        int craftableCount = buf.readInt();
         List<ItemKey> craftables = new ArrayList<>();
         for (int i = 0; i < craftableCount; i++) {
             craftables.add(readItem(buf));

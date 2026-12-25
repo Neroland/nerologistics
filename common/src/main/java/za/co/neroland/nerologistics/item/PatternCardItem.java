@@ -32,7 +32,12 @@ public final class PatternCardItem extends Item {
         if (stack.isEmpty() || !(stack.getItem() instanceof PatternCardItem)) {
             return null;
         }
-        CraftPattern pattern = ModDataComponents.CRAFTING_PATTERN.get(stack);
+        CraftPattern pattern;
+        try {
+            pattern = ModDataComponents.CRAFTING_PATTERN.get(stack);
+        } catch (IllegalStateException e) {
+            return null; // before 1.20.5: the card names an item that is no longer installed
+        }
         return pattern != null && pattern.valid() ? pattern : null;
     }
 

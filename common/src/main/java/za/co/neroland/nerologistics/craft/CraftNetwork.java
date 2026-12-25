@@ -102,7 +102,7 @@ public final class CraftNetwork {
         if (patterns.stream().noneMatch(pattern -> pattern.output().equals(target))) {
             return new Request(Result.NO_PATTERN, null);
         }
-        Map<ItemKey, Long> stock = new HashMap<>(network.storageIndex().itemSnapshot(level));
+        Map<ItemKey, Long> stock = network.storageIndex().extractableSnapshot(level);
         CraftPlan<ItemKey, CraftPattern> plan = CraftPlanner.plan(target, clamp(amount), stock, patterns);
         if (plan.tooLarge()) {
             return new Request(Result.TOO_LARGE, plan);
@@ -147,7 +147,7 @@ public final class CraftNetwork {
             });
             pattern.returned().forEach((key, count) -> made.merge(key, count * step.toStart(), Long::sum));
         }
-        Map<ItemKey, Long> stock = network.storageIndex().itemSnapshot(level);
+        Map<ItemKey, Long> stock = network.storageIndex().extractableSnapshot(level);
         Map<ItemKey, Long> missing = new LinkedHashMap<>();
         needed.forEach((key, count) -> {
             long lack = count - made.getOrDefault(key, 0L) - stock.getOrDefault(key, 0L);
@@ -156,6 +156,16 @@ public final class CraftNetwork {
             }
         });
         return missing;
+    }
+
+    /** Drops the order numbered {@code job}; what it already made stays in storage. @return whether there was one */
+    public static boolean cancel(Level level, ConduitNetwork network, int job) {
+        NetworkControllerBlockEntity controller = controller(level, network);
+        if (controller == null || !controller.craftQueue().cancel(job)) {
+            return false;
+        }
+        controller.setChanged();
+        return true;
     }
 
     private static int clamp(int amount) {

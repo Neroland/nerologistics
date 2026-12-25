@@ -31,6 +31,8 @@ Your storage network can make things for you in two ways:
      Machine Link.
 4. Press **Write card** and take the finished card.
 
+A Pattern Card or a container full of items cannot be part of a recipe.
+
 Hover a card to read its recipe. Put a written card alone in a crafting grid to get a blank one back.
 
 A Pattern Crafter only takes crafting table recipes, so a card can never make something from nothing. For a machine
@@ -42,12 +44,14 @@ Place it against a [duct](Universal-Duct-and-Storage.md) line and power it with 
 
 - The **card slots** take up to nine Pattern Cards. They run only when an order needs them. Ingredients come out of
   storage and results go back in.
-- The **pattern grid** is the standing order. Click its slots with items to set nine inputs and an output, and the
-  crafter keeps making it into its output row, from where ducts and hoppers carry it away. Click with an empty
+- The **pattern grid** is the standing order. Click its nine slots with items to lay out a crafting
+  table recipe. The crafter shows the result by itself and keeps making it into its output row, from where ducts and
+  hoppers carry it away. It uses exactly the items you laid out, and gives back what the recipe leaves, such as
+  empty buckets. Click with an empty
   cursor to clear a slot. Leave the grid empty if you only want orders.
 
-Orders go first; the standing order gets what is left of each pass. Crafters from older versions keep their pattern and
-work as before.
+Orders go first; the standing order gets what is left of each pass. Crafters from older versions keep
+their pattern as long as it is a real crafting recipe. If a crafter stands still after the update, lay out its recipe again.
 
 The crafter runs `autoCraftsPerInterval` crafts per pass, multiplied by the managing
 [Network Controller](Controller.md)'s capacity, so network modules speed up crafting as well as transport. Each craft
@@ -62,6 +66,7 @@ with a duct, and put machine cards in it.
 
 - While an order needs one of its cards, the link puts the ingredients of whole runs into the machine.
 - When the machine holds something one of the cards makes, the link brings it into storage.
+- What an ingredient leaves behind, such as the bucket of a lava bucket, comes back to storage too.
 - Its screen names the machine and says whether it is ready.
 
 A furnace needs its fuel on the card as well. One coal smelts eight items, so a good iron card is 8 Raw Iron and

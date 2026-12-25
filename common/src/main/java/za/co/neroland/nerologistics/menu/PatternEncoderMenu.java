@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerologistics.conduit.PatternEncoderBlockEntity;
+import za.co.neroland.nerologistics.craft.PatternItems;
 import za.co.neroland.nerologistics.registry.ModMenuTypes;
 
 /**
@@ -97,6 +98,9 @@ public class PatternEncoderMenu extends AbstractContainerMenu {
             return; // the crafting recipe decides
         }
         ItemStack carried = getCarried();
+        if (!PatternItems.allowed(player.level().registryAccess(), carried)) {
+            return;
+        }
         ItemStack shown = this.grid.getItem(slotId);
         boolean one = button == 1;
         ItemStack next;

@@ -10,7 +10,11 @@ import java.util.Set;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+//? if >=26.1 {
+import net.minecraft.world.item.ItemStackTemplate;
+//?}
 
 import za.co.neroland.nerologistics.storage.ItemKey;
 import za.co.neroland.nerologistics.transport.InventoryTransfer;
@@ -107,6 +111,30 @@ public final class MachineFeeder {
             }
         }
         return slots;
+    }
+
+    /** What {@code inputs} leave behind when they are used up, such as the bucket of a lava bucket. */
+    public static Set<ItemKey> leftovers(Set<ItemKey> inputs) {
+        Set<ItemKey> leftovers = new HashSet<>();
+        for (ItemKey input : inputs) {
+            ItemStack left = leftover(input.prototype().getItem());
+            if (!left.isEmpty()) {
+                leftovers.add(ItemKey.of(left));
+            }
+        }
+        return leftovers;
+    }
+
+    private static ItemStack leftover(Item item) {
+        //? if >=26.1 {
+        ItemStackTemplate left = item.getCraftingRemainder();
+        return left == null ? ItemStack.EMPTY : left.create();
+        //?} else if >=1.21.2 {
+        /*return item.getCraftingRemainder();
+        *///?} else {
+        /*Item left = item.getCraftingRemainingItem();
+        return left == null ? ItemStack.EMPTY : new ItemStack(left);
+        *///?}
     }
 
     /**

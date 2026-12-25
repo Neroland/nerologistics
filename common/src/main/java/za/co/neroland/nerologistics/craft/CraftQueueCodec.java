@@ -23,7 +23,8 @@ public final class CraftQueueCodec {
             Codec.INT.optionalFieldOf("waited", 0).forGetter(CraftJob::waited)
     ).apply(inst, CraftJob::new));
 
-    public static final Codec<List<CraftJob<CraftPattern>>> JOBS = JOB.listOf();
+    /** An order that no longer reads, such as one for an item of a removed mod, is left out; the others stay. */
+    public static final Codec<List<CraftJob<CraftPattern>>> JOBS = LenientListCodec.of(JOB);
 
     private CraftQueueCodec() {
     }
