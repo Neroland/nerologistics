@@ -13,5 +13,5 @@ A **local**, opt-in task: it opens a Minecraft window, picks the demo world from
 released jar), and crash reporting is off for the run.
 
 The shots are data, in `fabric/src/gametest/resources/demo_shots.json`: `camera` and `target` are positions inside the plot,
-counted from its north-west corner, `open` right-clicks a block first, and `commands` run before the frame. The images
-contain no player names, chat or other player data.
+counted from its north-west corner, `open` right-clicks a block first, `until` waits for a train to reach that point, and
+`commands` run before the frame. The images contain no player names, chat or other player data.

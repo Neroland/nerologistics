@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 
 import za.co.neroland.nerologistics.NeroLogisticsCommon;
 import za.co.neroland.nerologistics.item.PatternCardItem;
+import za.co.neroland.nerologistics.item.TrackGaugeItem;
 import za.co.neroland.nerologistics.item.WirelessTerminalItem;
 import za.co.neroland.nerologistics.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.nerologistics.storage.StorageCellItem;
@@ -87,6 +88,12 @@ public final class ModItems {
     // --- Stage 12: native trains --------------------------------------------
     public static final RegistryEntry<BlockItem> TRAIN_STATION_ITEM =
             blockItem("train_station", ModBlocks.TRAIN_STATION);
+    public static final RegistryEntry<BlockItem> FREIGHT_TRACK_ITEM =
+            blockItem("freight_track", ModBlocks.FREIGHT_TRACK);
+    public static final RegistryEntry<BlockItem> TRACK_JUNCTION_ITEM =
+            blockItem("track_junction", ModBlocks.TRACK_JUNCTION);
+    public static final RegistryEntry<TrackGaugeItem> TRACK_GAUGE =
+            ITEMS.register("track_gauge", key -> new TrackGaugeItem(new Item.Properties().setId(key).stacksTo(1)));
 
     public static final RegistryEntry<BlockItem> ITEM_DUCT_ITEM = conduitItem("item_duct", ModBlocks.ITEM_DUCT);
     public static final RegistryEntry<BlockItem> FLUID_DUCT_ITEM = conduitItem("fluid_duct", ModBlocks.FLUID_DUCT);
@@ -143,7 +150,8 @@ public final class ModItems {
                 STORAGE_TERMINAL_ITEM, WIRELESS_TERMINAL,
                 ITEM_DUCT_ITEM, FLUID_DUCT_ITEM, ENERGY_CABLE_ITEM,
                 WIRELESS_CARGO_TERMINAL_ITEM, STORAGE_REQUEST_TERMINAL_ITEM,
-                TRAIN_CARGO_INTERFACE_ITEM, TRAIN_STATION_ITEM, DRONE_HUB_ITEM, ROCKET_CARGO_PORT_ITEM,
+                TRAIN_CARGO_INTERFACE_ITEM, TRAIN_STATION_ITEM, FREIGHT_TRACK_ITEM,
+                TRACK_JUNCTION_ITEM, TRACK_GAUGE, DRONE_HUB_ITEM, ROCKET_CARGO_PORT_ITEM,
                 DRONE_PORT_ITEM, DRONE, HYPERSPEED_CARD,
                 LOGISTICS_DASHBOARD_ITEM);
     }

@@ -35,6 +35,7 @@ neroland {
     coreRenames = false
     rename("1.20.5", """\bprotected ([\w.]+ (?:getRenderShape|getShape|rotate|mirror|neighborChanged|isSignalSource|getSignal|getDirectSignal|hasAnalogOutputSignal|getAnalogOutputSignal|onRemove|updateShape|attack|onProjectileHit|tick|entityInside)\()""", "public \$1")
     rename("1.20.5", """\bgetAnalogOutputSignal\(BlockState state, Level level,""", "getAnalogOutputSignal(BlockState state, net.minecraft.world.level.Level level,")
+    rename("1.20.5", """\bprotected (\S+ (?:onPlace|canSurvive|getFluidState)\()""", "public \$1")
     rename("1.20.5", """\bprotected InteractionResult useWithoutItem\(BlockState state, Level level, BlockPos pos, Player player,\s*BlockHitResult hit\)""", "public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit)")
     rename("1.20.5", """ItemStack\.OPTIONAL_STREAM_CODEC\.encode\(buf, ([^;]+)\)""", "buf.writeItem(\$1)")
     rename("1.20.5", """ItemStack\.OPTIONAL_STREAM_CODEC\.decode\(buf\)""", "buf.readItem()")
@@ -114,6 +115,10 @@ neroland {
     rename("1.21.2", """\.recipeAccess\(\)""", ".getRecipeManager()")
     // 26.1 renamed the container click kind ClickType -> ContainerInput (same constants).
     rename("26.1", """\bContainerInput\b""", "ClickType")
+    // 1.21.9 renamed BlockBehaviour.Properties.noCollission() -> noCollision().
+    rename("1.21.9", """\.noCollision\(\)""", ".noCollission()")
+    // 1.21.5 added vanilla's InterpolationHandler; older lines use this mod's look-alike.
+    rename("1.21.5", """import net\.minecraft\.world\.entity\.InterpolationHandler;""", "import za.co.neroland.nerologistics.compat.mc.InterpolationHandler;")
     // 1.21.11 renamed FriendlyByteBuf's (read|write)ResourceLocation to (read|write)Identifier.
     rename("1.21.11", """\.writeIdentifier\(""", ".writeResourceLocation(")
     rename("1.21.11", """\.readIdentifier\(\)""", ".readResourceLocation()")

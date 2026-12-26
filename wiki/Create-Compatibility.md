@@ -29,6 +29,7 @@ that is now empty. These blocks are in `create:non_movable`, so Create will not 
 | Drive Bay | The storage index caches each drive bay by position; a moved bay could be counted at the wrong place. |
 | Drone Port, Wireless Cargo Terminal | Listed by position for drones and wireless channels; drones would fly to the old spot. |
 | Train Station | Listed by position for its line; hauls in transit are delivered to the station's recorded position. |
+| Freight Track, Track Junction | Part of the saved track map, which is keyed by position; a train would run towards track that is gone. |
 | Rocket Cargo Port | Shipments record the port's position as their origin, and the port keeps its dispatcher and schedule for that place. |
 
 Everything else moves with a contraption as normal: terminals, buffers, item storage, the Pattern Crafter, the Pattern Encoder, the Machine Link, the logistics

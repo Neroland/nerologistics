@@ -120,6 +120,8 @@ flag that its next launch is already paid. The charge itself is a row in NeroEco
 NeroLogistics also remembers which Nerospace flights it requested (flight, pad and port ids, dimensions,
 positions and ticks — no player data) so its dashboard stays right across restarts, and, since 0.6.0, the
 dashboard's per-dimension throughput totals themselves (keyed by dimension id only — no player data).
+Since 0.19.0 it also keeps a map of placed Freight Track per dimension (block positions and shapes only, never who
+laid a piece), and a haul on track remembers its route and timetable.
 
 ### Quest perks (NeroQuests or any quest pack, optional)
 

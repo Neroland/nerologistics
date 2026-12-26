@@ -78,6 +78,19 @@ in game. And the **shipping class lives on the port, not the shipment**, which i
 `ports` rows. A port's dispatcher and opt-in owner are never read out; a port row only says whether
 *you* are its opt-in owner (`is_owner`).
 
+### `trains`
+
+Hauls under way on [Freight Track](Trains.md), when the station they left or the one they are going to is in range.
+`trains` holds up to 64 rows:
+
+- `id` (made up for each trip), `track_blocks` (the length of the route) and `progress` (0 to 1);
+- `stacks` and `items`: how much it carries, never what;
+- `state`: `RUNNING`, `WAITING` (stopped at broken track) or `BY_TIMER` (it waited long enough and the cargo is finishing
+  the trip on its own);
+- `eta_ticks` and `eta_seconds`.
+
+A row never has a position in it.
+
 ### `drones`
 
 The drone fleet around you — the section the companion app's drones screen is built on.

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nerologistics:block/track_junction"
+    }
+  }
+}

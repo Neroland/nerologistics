@@ -30,6 +30,7 @@ if (node.mc == "1.20.2") {
     tasks.named<Test>("test") {
         filter {
             excludeTestsMatching("za.co.neroland.nerologistics.link.LogisticsMapParityTest")
+            excludeTestsMatching("za.co.neroland.nerologistics.link.LegacyTrackedHaulTest")
             excludeTestsMatching("za.co.neroland.nerologistics.map.NeroLogisticsMapLayersTest")
             excludeTestsMatching("za.co.neroland.nerologistics.storage.LegacyStorageCellTest")
         }

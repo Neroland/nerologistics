@@ -8,6 +8,8 @@ import za.co.neroland.nerologistics.network.NetworkManager;
 import za.co.neroland.nerologistics.network.TrainStationRegistry;
 import za.co.neroland.nerologistics.network.WirelessRegistry;
 import za.co.neroland.nerologistics.quest.QuestHooks;
+import za.co.neroland.nerologistics.rail.RailData;
+import za.co.neroland.nerologistics.rail.TrainHauls;
 import za.co.neroland.nerologistics.ship.RouteProviders;
 import za.co.neroland.nerologistics.ship.ShipmentManager;
 
@@ -35,6 +37,8 @@ public final class ServerStateReset {
         DronePortRegistry.clearAll();
         TrainStationRegistry.clearAll();
         ShipmentManager.clearAll();
+        TrainHauls.clearAll();
+        RailData.clearCache();
         RouteProviders.resetAll(); // origin-pad id cache + queued Nerospace flight events
         LogisticsMetrics.clearAll();
         RocketCargoPortBlockEntity.clearAll();

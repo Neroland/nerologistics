@@ -1,6 +1,7 @@
 package za.co.neroland.nerologistics.map;
 
 import java.util.Collection;
+import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -17,8 +18,17 @@ import net.minecraft.world.level.Level;
  */
 public interface NeroLogisticsMapSource {
 
-    /** One route under way: from its origin block to its destination block, in the same dimension. */
-    record Route(BlockPos from, BlockPos to) {
+    /**
+     * One route under way: from its origin block to its destination block, in the same dimension.
+     *
+     * @param corners the corners of the track it follows, in order; empty for a straight route
+     * @param stalled whether it stands at broken track
+     */
+    record Route(BlockPos from, BlockPos to, List<BlockPos> corners, boolean stalled) {
+
+        public Route(BlockPos from, BlockPos to) {
+            this(from, to, List.of(), false);
+        }
     }
 
     /** Drone-port positions registered in {@code dimension}. */

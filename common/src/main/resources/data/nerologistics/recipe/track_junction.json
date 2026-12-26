@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "nerologistics:freight_track",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    " T ",
+    "TCT",
+    " T "
+  ],
+  "result": {
+    "id": "nerologistics:track_junction",
+    "count": 4
+  }
+}

@@ -77,6 +77,11 @@ See [Drone Ports](Drone-Ports.md).
 - **`trainMinTransitTicks`** (default `40`) — minimum transit time for a haul.
 - **`trainMaxRange`** (default `2048`) — max distance a load station ships to an unload station.
 - **`trainBulkPerTrip`** (default `27`) — max buffer slots hauled per trip.
+- **`trackedTicksPerBlock`** (default `1`) — ticks a Freight Train takes per block of track.
+- **`trackedBulkPerTrip`** (default `54`) — max buffer slots hauled per trip when track joins the two stations.
+- **`trainWaitTicks`** (default `2400`) — ticks a train waits at broken track before its cargo goes on by timer.
+- **`showTrains`** (default `true`) — draw Freight Trains near players; hauls run the same without them.
+- **`maxVisibleTrains`** (default `16`) — most Freight Trains drawn at once in one dimension.
 
 See [Trains](Trains.md).
 
