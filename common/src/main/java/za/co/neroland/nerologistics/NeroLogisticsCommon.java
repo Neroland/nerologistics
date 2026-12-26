@@ -31,7 +31,7 @@ public final class NeroLogisticsCommon {
      * checklist: every {@code mod_version} bump must update this constant too</b>; it is not
      * build-injected.
      */
-    public static final String MOD_VERSION = "0.19.0";
+    public static final String MOD_VERSION = "0.19.1";
 
     public static final Logger LOGGER = LoggerFactory.getLogger("NeroLogistics");
 
@@ -44,6 +44,7 @@ public final class NeroLogisticsCommon {
         // Register the config schema with Core's manager, then build all content registries.
         NeroLogisticsConfig.load();
         ModRegistries.init();
+        preloadSeams();
         // Declare NeroLogistics' own payloads before each loader wires them to its channel
         // (Core's channel is sealed during Core's earlier bootstrap — see NeroLogisticsNetwork).
         NeroLogisticsNetwork.init();
@@ -79,5 +80,19 @@ public final class NeroLogisticsCommon {
         // Nero Mods Demo: NeroLogistics' exhibit in Core's demo world. Core's demo worlds exist on Minecraft 26.3 and newer.
         //? if >=26.3
         za.co.neroland.nerologistics.demo.NeroLogisticsDemoModule.register();
+    }
+
+    /**
+     * Resolves the item, fluid and network seams now instead of on first use. Each keeps its instance on its own
+     * interface, and {@link java.util.ServiceLoader} reads the mod jar when it is first touched: if the jar was
+     * replaced while the server was running, that read failed inside a duct's tick and stopped the server.
+     */
+    private static void preloadSeams() {
+        Object[] seams = {
+            za.co.neroland.nerologistics.platform.IItemLookup.INSTANCE,
+            za.co.neroland.nerologistics.platform.IFluidLookup.INSTANCE,
+            za.co.neroland.nerologistics.platform.INetworkHelper.INSTANCE,
+        };
+        LOGGER.debug("[NeroLogistics] {} platform seams resolved during init", seams.length);
     }
 }
