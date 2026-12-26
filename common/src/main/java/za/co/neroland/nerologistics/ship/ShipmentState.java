@@ -104,6 +104,18 @@ public final class ShipmentState extends SavedData {
         setDirty();
     }
 
+    /** Puts {@code next} in the place of {@code old}. False when {@code old} has already landed. */
+    public boolean replace(CargoManifest old, CargoManifest next) {
+        for (int i = 0; i < this.shipments.size(); i++) {
+            if (this.shipments.get(i) == old) {
+                this.shipments.set(i, next);
+                setDirty();
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Remove and return every shipment matching {@code due}, oldest first. */
     public List<CargoManifest> drainDue(Predicate<CargoManifest> due) {
         List<CargoManifest> out = new ArrayList<>();

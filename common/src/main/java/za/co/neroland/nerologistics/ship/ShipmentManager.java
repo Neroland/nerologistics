@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import net.minecraft.core.BlockPos;
@@ -18,10 +19,15 @@ import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerologistics.conduit.TrainStationBlock;
 import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
 import za.co.neroland.nerologistics.dashboard.LogisticsMetrics;
 import za.co.neroland.nerologistics.quest.QuestHooks;
 import za.co.neroland.nerologistics.link.NeroLogisticsLinkEvents;
+import za.co.neroland.nerologistics.rail.RailNetwork;
+import za.co.neroland.nerologistics.rail.TrackRoute;
+import za.co.neroland.nerologistics.rail.TrainHauls;
+import za.co.neroland.nerologistics.rail.TrainRun;
 import za.co.neroland.nerologistics.transport.InventoryTransfer;
 
 /**
@@ -107,7 +113,17 @@ public final class ShipmentManager {
             BlockPos fromPos, ResourceKey<Level> destDim, BlockPos destPos, int transitTicks) {
         long now = server.overworld().getGameTime();
         ShipmentState.get(server).add(new CargoManifest(items, fromDim, fromPos.immutable(), destDim,
-                destPos.immutable(), now, now + Math.max(1, transitTicks)));
+                destPos.immutable(), now, now + Math.max(1, transitTicks), Optional.empty()));
+    }
+
+    /** Queue a haul that a Freight Train carries along {@code route}, taking {@code ticks}. */
+    public static void shipByTrack(ServerLevel level, List<ItemStack> items, BlockPos fromPos, BlockPos destPos,
+            TrackRoute route, long ticks) {
+        MinecraftServer server = level.getServer();
+        long now = server.overworld().getGameTime();
+        TrainRun run = TrainRun.depart(level.getRandom().nextLong(), route, now, ticks);
+        ShipmentState.get(server).add(new CargoManifest(items, level.dimension(), fromPos.immutable(),
+                level.dimension(), destPos.immutable(), now, run.endTick(), Optional.of(run)));
     }
 
     /** Number of shipments currently in transit (for the dashboard). */
@@ -125,6 +141,8 @@ public final class ShipmentManager {
         LogisticsMetrics.tick(server); // daily attribution retention prune
         QuestHooks.tick(server); // server handle for hook-gate perks + drain of early opens
         RouteProviders.tickAll(server); // Nerospace flight-event drain + reconciliation (no-op when idle)
+        RailNetwork.tick(server);
+        TrainHauls.tick(server);
         long now = server.overworld().getGameTime();
         // The per-tick path reads the instance cached for this server; the full guarded accessor (which
         // also keeps the recovery backup fresh) runs once a second. Empty queue = no further work.
@@ -167,6 +185,7 @@ public final class ShipmentManager {
             // Companion clients: "cargo landed". A manifest carries no owner, so this can only ever be
             // a broadcast — see NeroLogisticsLinkEvents for what that payload is allowed to contain.
             NeroLogisticsLinkEvents.shipmentArrived(manifest);
+            TrainStationBlock.lowerArm(level, pos);
         } finally {
             if (forcedHere) {
                 level.setChunkForced(cx, cz, false);

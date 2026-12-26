@@ -1,5 +1,6 @@
 package za.co.neroland.nerologistics.map;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -32,12 +33,11 @@ import za.co.neroland.nerologistics.NeroLogisticsCommon;
  *
  * <p>Flow lines (Core 1.27.0): a train haul in transit is a directed line on the train-station layer, from its
  * load station to its unload station; a drone run under way is a directed line on the drone-port layer, from
- * the drone's home port or hub to its target. Both are {@link MapFlow#FLOWING}: NeroLogistics only holds a
- * route while something moves along it (a station or port picks its destination afresh for every haul or
- * dispatch), so it has no idle or stalled route to draw. A line is drawn only when BOTH ends are within
+ * the drone's home port or hub to its target. Both are {@link MapFlow#FLOWING}, because NeroLogistics only holds a
+ * route while something moves along it; a Freight Train standing at broken track is {@link MapFlow#STALLED}. A line is drawn only when BOTH ends are within
  * {@link #NEAR} blocks of the online viewer, so it never points at anything farther away than a marker would
- * show. Hauls and runs are straight point-to-point routes (two points each; there are no rail blocks or drone
- * paths to follow).
+ * show. A haul on Freight Track follows the corners of its track, as long as all of them are in reach; every other
+ * haul and every drone run is a straight line.
  */
 public final class NeroLogisticsMapLayers implements MapLayerProvider {
 
@@ -116,7 +116,10 @@ public final class NeroLogisticsMapLayers implements MapLayerProvider {
             }
             String id = lineId(prefix, route);
             if (drawn.add(id)) {
-                sink.line(line(id, layer, dimension, route, labelKey));
+                boolean near = route.corners().stream().allMatch(at -> inReach(viewer, dimension, at));
+                sink.line(line(id, layer, dimension, near ? route
+                        : new NeroLogisticsMapSource.Route(route.from(), route.to(), List.of(), route.stalled()),
+                        labelKey));
             }
         }
     }
@@ -137,15 +140,34 @@ public final class NeroLogisticsMapLayers implements MapLayerProvider {
         return prefix + f.getX() + "." + f.getY() + "." + f.getZ() + "/" + t.getX() + "." + t.getY() + "." + t.getZ();
     }
 
+    /** The points of a route's line: its ends and, evenly thinned to what a line can hold, its corners. Pure. */
+    static List<BlockPos> points(NeroLogisticsMapSource.Route route) {
+        List<BlockPos> corners = route.corners();
+        int room = MapLine.MAX_POINTS - 2;
+        int kept = Math.min(room, corners.size());
+        List<BlockPos> out = new ArrayList<>(kept + 2);
+        out.add(route.from());
+        for (int i = 0; i < kept; i++) {
+            BlockPos corner = corners.get(kept < 2 ? 0 : (int) ((long) i * (corners.size() - 1) / (kept - 1)));
+            BlockPos last = out.get(out.size() - 1);
+            if (corner.getX() != last.getX() || corner.getZ() != last.getZ()) {
+                out.add(corner);
+            }
+        }
+        out.add(route.to());
+        return out;
+    }
+
     static MapLine line(String id, Identifier layer, ResourceKey<Level> dimension,
             NeroLogisticsMapSource.Route route, String labelKey) {
-        return MapLine.builder(id, layer, dimension)
-                .point(route.from().getX(), route.from().getZ())
-                .point(route.to().getX(), route.to().getZ())
+        MapLine.Builder line = MapLine.builder(id, layer, dimension)
                 .directed(true)
-                .flow(MapFlow.FLOWING)
-                .label(MapLabel.translatable(labelKey))
-                .build();
+                .flow(route.stalled() ? MapFlow.STALLED : MapFlow.FLOWING)
+                .label(MapLabel.translatable(labelKey));
+        for (BlockPos point : points(route)) {
+            line.point(point.getX(), point.getZ());
+        }
+        return line.build();
     }
 
     private static void emit(MapViewer viewer, ResourceKey<Level> dimension, Collection<BlockPos> positions,

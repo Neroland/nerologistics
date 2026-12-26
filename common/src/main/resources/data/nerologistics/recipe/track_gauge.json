@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "minecraft:compass",
+    "T": "nerologistics:freight_track"
+  },
+  "pattern": [
+    " C ",
+    "CPC",
+    " T "
+  ],
+  "result": {
+    "id": "nerologistics:track_gauge"
+  }
+}

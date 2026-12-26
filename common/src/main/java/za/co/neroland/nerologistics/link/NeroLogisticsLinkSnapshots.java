@@ -62,7 +62,9 @@ import za.co.neroland.nerologistics.storage.StorageCellItem;
  *       buffer, energy) and the delivery drones currently in the air around the requester;</li>
  *   <li>{@code crafting} — what each item network with a controller in reach can craft from its Pattern
  *       Cards, and its running orders with progress and missing items. Accepts {@code q} and
- *       {@code limit} (1–1000, default 200) for the craftable list.</li>
+ *       {@code limit} (1–1000, default 200) for the craftable list;</li>
+ *   <li>{@code trains} — the hauls under way from or to a train station in reach: length of the track, how far
+ *       along it is, cargo, state and ETA. No positions.</li>
  * </ul>
  *
  * <p>Any other section name yields an empty object, as Core's contract prescribes.
@@ -88,7 +90,8 @@ public final class NeroLogisticsLinkSnapshots implements LinkSnapshotProvider {
             NeroLogisticsLinkModule.SECTION_NETWORK,
             NeroLogisticsLinkModule.SECTION_SHIPMENTS,
             NeroLogisticsLinkModule.SECTION_DRONES,
-            NeroLogisticsLinkModule.SECTION_CRAFTING);
+            NeroLogisticsLinkModule.SECTION_CRAFTING,
+            NeroLogisticsLinkModule.SECTION_TRAINS);
 
     /** Default number of aggregated storage lines returned when the client asks for no {@code limit}. */
     private static final int DEFAULT_LINES = 250;
@@ -136,6 +139,11 @@ public final class NeroLogisticsLinkSnapshots implements LinkSnapshotProvider {
                 case NeroLogisticsLinkModule.SECTION_CRAFTING -> {
                     JsonObject root = envelope(server, playerId, reach);
                     NeroLogisticsLinkCrafting.snapshot(root, reach, params);
+                    yield root;
+                }
+                case NeroLogisticsLinkModule.SECTION_TRAINS -> {
+                    JsonObject root = envelope(server, playerId, reach);
+                    NeroLogisticsLinkTrains.snapshot(root, server, reach);
                     yield root;
                 }
                 // Unknown section: nothing to say.

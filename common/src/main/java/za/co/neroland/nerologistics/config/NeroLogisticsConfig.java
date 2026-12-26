@@ -64,6 +64,21 @@ public final class NeroLogisticsConfig {
     private static final ConfigValue<Integer> TRAIN_BULK_PER_TRIP = SCHEMA.intRange("trainBulkPerTrip",
             27, 1, 54, true, "max buffer slots a station hauls per trip (bulk)");
 
+    private static final ConfigValue<Integer> TRACKED_TICKS_PER_BLOCK = SCHEMA.intRange("trackedTicksPerBlock",
+            1, 1, 1_200, true, "ticks a Freight Train takes per block of track");
+
+    private static final ConfigValue<Integer> TRACKED_BULK_PER_TRIP = SCHEMA.intRange("trackedBulkPerTrip",
+            54, 1, 54, true, "max buffer slots a station hauls per trip when track joins the two stations");
+
+    private static final ConfigValue<Integer> TRAIN_WAIT_TICKS = SCHEMA.intRange("trainWaitTicks",
+            2_400, 0, 72_000, true, "ticks a train waits at broken track before its cargo goes on by timer");
+
+    private static final ConfigValue<Boolean> SHOW_TRAINS = SCHEMA.bool("showTrains",
+            true, true, "draw Freight Trains near players; hauls run the same without them");
+
+    private static final ConfigValue<Integer> MAX_VISIBLE_TRAINS = SCHEMA.intRange("maxVisibleTrains",
+            16, 0, 256, true, "most Freight Trains drawn at once in one dimension");
+
     // --- Stage 11: drone ports ---------------------------------------------
     private static final ConfigValue<Integer> MAX_DRONES_PER_PORT = SCHEMA.intRange("maxDronesPerPort",
             8, 1, 256, true, "hard cap on drones (parallel lanes) a single drone port counts");
@@ -321,6 +336,26 @@ public final class NeroLogisticsConfig {
 
     public static int trainBulkPerTrip() {
         return TRAIN_BULK_PER_TRIP.get();
+    }
+
+    public static int trackedTicksPerBlock() {
+        return TRACKED_TICKS_PER_BLOCK.get();
+    }
+
+    public static int trackedBulkPerTrip() {
+        return TRACKED_BULK_PER_TRIP.get();
+    }
+
+    public static int trainWaitTicks() {
+        return TRAIN_WAIT_TICKS.get();
+    }
+
+    public static boolean showTrains() {
+        return SHOW_TRAINS.get();
+    }
+
+    public static int maxVisibleTrains() {
+        return MAX_VISIBLE_TRAINS.get();
     }
 
     public static int maxDronesPerPort() {

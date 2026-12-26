@@ -152,4 +152,40 @@ class NeroLogisticsMapLayersTest {
         assertFalse(NeroLogisticsMapLayers.lineShown(viewer, OVERWORLD, null));
         assertEquals("haul.0.64.-50/10.64.-30", NeroLogisticsMapLayers.lineId("haul.", route(0, -50, 10, -30)));
     }
+
+    @Test
+    void aTrainOnTrackIsDrawnAlongItsCornersAndStallsAtABreak() {
+        BlockPos from = new BlockPos(0, 64, -50);
+        BlockPos to = new BlockPos(10, 64, -30);
+        List<BlockPos> corners = List.of(new BlockPos(1, 64, -50), new BlockPos(10, 64, -50), new BlockPos(10, 64, -31));
+        assertEquals(List.of(from, corners.get(0), corners.get(1), corners.get(2), to),
+                NeroLogisticsMapLayers.points(new Route(from, to, corners, false)));
+        assertEquals(List.of(from, to), NeroLogisticsMapLayers.points(new Route(from, to)));
+        List<BlockPos> many = new ArrayList<>();
+        for (int i = 0; i < 3 * MapLine.MAX_POINTS; i++) {
+            many.add(new BlockPos(i / 2, 64, (i + 1) / 2));
+        }
+        List<BlockPos> thinned = NeroLogisticsMapLayers.points(new Route(from, to, many, false));
+        assertEquals(MapLine.MAX_POINTS, thinned.size());
+        assertEquals(many.get(many.size() - 1), thinned.get(thinned.size() - 2), "both ends are kept");
+
+        assertEquals(MapFlow.FLOWING, NeroLogisticsMapLayers.line("a", NeroLogisticsMapLayers.TRAIN_STATIONS, OVERWORLD,
+                new Route(from, to, corners, false), "x").flow());
+        assertEquals(MapFlow.STALLED, NeroLogisticsMapLayers.line("a", NeroLogisticsMapLayers.TRAIN_STATIONS, OVERWORLD,
+                new Route(from, to, corners, true), "x").flow());
+    }
+
+    @Test
+    void trackThatLeavesTheReachIsDrawnStraight() {
+        Seeded s = new Seeded();
+        s.hauls.add(new Route(new BlockPos(0, 64, -50), new BlockPos(10, 64, -30),
+                List.of(new BlockPos(0, 64, -40), new BlockPos(500, 64, -40)), false));
+        List<MapLine> lines = new ArrayList<>();
+        NeroLogisticsMapLayers layers = new NeroLogisticsMapLayers(s);
+        MapLayerRegistry.register(layers);
+        lines.addAll(MapLayerRegistry.query("nerologistics", at(VIEWER, 0, 0), OVERWORLD,
+                MapBounds.around(0, 0, 4_096)).lines());
+        assertEquals(1, lines.size());
+        assertEquals(2, lines.get(0).points(), "no corner past the proximity radius is given away");
+    }
 }

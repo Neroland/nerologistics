@@ -33,6 +33,9 @@ public final class ModDataComponents {
     /** The recipe punched into a Pattern Card. */
     public static final StackData<CraftPattern> CRAFTING_PATTERN = register("crafting_pattern", CraftPattern.CODEC);
 
+    /** The piece of track a Track Gauge measures from. */
+    public static final StackData<GlobalPos> TRACK_MARK = register("track_mark", GlobalPos.CODEC);
+
     private static <T> StackData<T> register(String key, Codec<T> codec) {
         //? if >=1.20.5 {
         var entry = COMPONENTS.register(key, ignored -> DataComponentType.<T>builder().persistent(codec).build());

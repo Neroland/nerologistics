@@ -15,7 +15,7 @@ stand. Panning the map elsewhere does not show more, and nothing is shown while 
 | Layer | Markers | Lines |
 | --- | --- | --- |
 | **Drone ports nearby** | [Drone Ports](Drone-Ports.md) within 64 blocks of you | **Drone runs**: a delivery drone in the air, from its home port or [drone hub](Drones.md) to its target |
-| **Train stations nearby** | [Train Stations](Trains.md) within 64 blocks of you | **Train hauls**: a haul in transit, from its load station to its unload station |
+| **Train stations nearby** | [Train Stations](Trains.md) within 64 blocks of you | **Train hauls**: a haul in transit, from its load station to its unload station, along the track when a [Freight Train](Trains.md) carries it |
 
 ### Flow lines
 
@@ -23,9 +23,11 @@ Since 0.12.0 a route that is under way is drawn as a line pointing the way the g
 only when **both** of its ends are within 64 blocks of you, so it never points at a station or port farther
 away than the markers would show. Several drones flying the same run draw one line.
 
-Every line is **flowing**: NeroLogistics only knows a route while something moves along it. A load station
+A line is **flowing** while something moves along it, and **stalled** while a Freight Train waits at broken track.
+NeroLogistics only knows a route while it is in use. A load station
 or an export port picks its destination afresh for each haul or dispatch, so there is no idle or stalled
-route to show. A haul or a run is a straight line from one end to the other.
+route to show. A drone run and a haul without track are straight lines; a Freight Train's line follows the curves of its
+track.
 
 Not on the map: port names and line names (free text a player typed), modes, drone counts, storage, conduit
 networks, Drive Bays and rocket cargo flights (a flight points at a distant destination pad).

@@ -29,8 +29,10 @@ import za.co.neroland.nerologistics.conduit.ItemStorageBlockEntity;
 import za.co.neroland.nerologistics.conduit.MachineLinkBlock;
 import za.co.neroland.nerologistics.conduit.MachineLinkBlockEntity;
 import za.co.neroland.nerologistics.conduit.PatternEncoderBlockEntity;
+import za.co.neroland.nerologistics.conduit.TrainStationBlockEntity;
 import za.co.neroland.nerologistics.conduit.UniversalDuctBlockEntity;
 import za.co.neroland.nerologistics.craft.ShowcaseCards;
+import za.co.neroland.nerologistics.rail.FreightTrackBlock;
 import za.co.neroland.nerologistics.registry.ModBlocks;
 import za.co.neroland.nerologistics.registry.ModItems;
 import za.co.neroland.nerologistics.storage.DriveBayBlockEntity;
@@ -39,10 +41,10 @@ import za.co.neroland.nerologistics.storage.StorageCellItem;
 // NeroLogistics' exhibit in a Neroland Core Nero Mods Demo world: one small supply chain around the path. South west:
 // three drone pads, each fed by an endless item store. North west: the storage network that takes in what the drones
 // bring. North east: a workshop that crafts delivered ingots into blocks and flies them to storage. South east: ducts
-// that sort mixed goods into chests. Fixed offsets only, and nothing about a player is read or stored.
+// that sort mixed goods into chests. East: a railway around the path with two lines. Fixed offsets only, and nothing about a player is read or stored.
 public final class NeroLogisticsDemoModule implements DemoModule {
 
-    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(25, 17);
+    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(47, 17);
 
     // The north stops face south across the path (z 7 to 9), the south stops face north.
     private static final int NORTH_WALL = 1;
@@ -53,6 +55,11 @@ public final class NeroLogisticsDemoModule implements DemoModule {
     // Export ports only fly to an import port of the same name.
     private static final String TO_STORAGE = "Storage";
     private static final String TO_WORKSHOP = "Workshop";
+
+    private static final int RAIL_NORTH = 3;
+    private static final int RAIL_SOUTH = 14;
+    private static final int RAIL_EAST = 43;
+    private static final int JUNCTION = 34;
 
     private static final Item[] STOCK = {
             Items.RAW_IRON, Items.GOLD_INGOT, Items.DIAMOND, Items.EMERALD, Items.LAPIS_LAZULI, Items.QUARTZ,
@@ -102,6 +109,7 @@ public final class NeroLogisticsDemoModule implements DemoModule {
         workshop(ctx);
         dronePads(ctx);
         sorting(ctx);
+        railway(ctx);
     }
 
     // A wall of drive bays, a powered controller with its modules, and a terminal, on one duct network. The port on
@@ -238,6 +246,78 @@ public final class NeroLogisticsDemoModule implements DemoModule {
         }
         ctx.set(ctx.at(x, 2, SOUTH_FRONT), duct());
         ductFace(ctx, x, 2, SOUTH_FRONT, Direction.DOWN, SideMode.OUTPUT, allowed);
+    }
+
+    // Two lines on one railway. Ore leaves the north west station, climbs a hill, crosses the path and ends south west.
+    // Timber joins on the east side and leaves the main track at a junction for its own station beside the path.
+    private static void railway(DemoBuildContext ctx) {
+        BlockState bed = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+        fill(ctx, 26, 0, NORTH_WALL, 45, 0, RAIL_NORTH + 1, bed);
+        fill(ctx, 26, 0, RAIL_SOUTH - 1, 45, 0, RAIL_SOUTH + 1, bed);
+
+        for (int x = 28; x < RAIL_EAST; x++) {
+            int height = Math.max(0, 3 - Math.abs(x - 35) / 2);
+            fill(ctx, x, 1, RAIL_NORTH, x, height, RAIL_NORTH, Blocks.DEEPSLATE_TILES.defaultBlockState());
+            track(ctx, x, 1 + height, RAIL_NORTH, Direction.EAST);
+        }
+        for (int z = RAIL_NORTH; z < RAIL_SOUTH; z++) {
+            track(ctx, RAIL_EAST, 1, z, Direction.SOUTH);
+        }
+        for (int x = RAIL_EAST; x >= 28; x--) {
+            if (x == JUNCTION) {
+                ctx.set(ctx.at(x, 1, RAIL_SOUTH), ModBlocks.TRACK_JUNCTION.get().defaultBlockState());
+            } else {
+                track(ctx, x, 1, RAIL_SOUTH, Direction.WEST);
+            }
+        }
+        track(ctx, JUNCTION, 1, RAIL_SOUTH - 1, Direction.NORTH);
+        track(ctx, JUNCTION, 1, RAIL_SOUTH - 2, Direction.NORTH);
+
+        loadStation(ctx, 27, RAIL_NORTH, Direction.NORTH, "Ore", Items.RAW_GOLD);
+        unloadStation(ctx, 27, RAIL_SOUTH, Direction.SOUTH, "Ore");
+        loadStation(ctx, RAIL_EAST + 1, RAIL_NORTH + 1, Direction.NORTH, "Timber", Items.SPRUCE_LOG);
+        unloadStation(ctx, JUNCTION, RAIL_SOUTH - 3, Direction.NORTH, "Timber");
+        sign(ctx, "trains", 30, 5, RAIL_NORTH + 1);
+        sign(ctx, "junction", JUNCTION, 4, RAIL_SOUTH - 1);
+    }
+
+    private static void track(DemoBuildContext ctx, int x, int y, int z, Direction facing) {
+        BlockPos pos = ctx.at(x, y, z);
+        ctx.set(pos, FreightTrackBlock.shaped(ctx.level(), pos, facing));
+    }
+
+    private static TrainStationBlockEntity station(DemoBuildContext ctx, int x, int z, String line) {
+        BlockPos pos = ctx.at(x, 1, z);
+        ctx.set(pos, facing(ModBlocks.TRAIN_STATION.get(), Direction.SOUTH));
+        if (ctx.level().getBlockEntity(pos) instanceof TrainStationBlockEntity station) {
+            station.setLine(line);
+            return station;
+        }
+        return null;
+    }
+
+    // A station fed from behind by a duct and an endless item store.
+    private static void loadStation(DemoBuildContext ctx, int x, int z, Direction behind, String line, Item cargo) {
+        station(ctx, x, z, line);
+        int ductZ = z + behind.getStepZ();
+        ctx.set(ctx.at(x, 1, ductZ), duct());
+        source(ctx, x, 1, ductZ + behind.getStepZ(), cargo);
+        ductFace(ctx, x, 1, ductZ, behind, SideMode.INPUT);
+        ductFace(ctx, x, 1, ductZ, behind.getOpposite(), SideMode.OUTPUT);
+    }
+
+    // A station that a duct under the floor empties into a Trash Can, so trains keep coming for as long as you watch.
+    private static void unloadStation(DemoBuildContext ctx, int x, int z, Direction away, String line) {
+        TrainStationBlockEntity station = station(ctx, x, z, line);
+        if (station != null) {
+            station.cycleMode();
+        }
+        ctx.set(ctx.at(x, 0, z), duct());
+        int canZ = z + away.getStepZ();
+        ctx.set(ctx.at(x, 0, canZ), za.co.neroland.nerolandcore.registry.ModBlocks.TRASH_CAN.get().defaultBlockState());
+        ductFace(ctx, x, 0, z, Direction.UP, SideMode.INPUT);
+        ductFace(ctx, x, 0, z, away, SideMode.OUTPUT);
+        ctx.set(ctx.at(x, 1, canZ), Blocks.DEEPSLATE_TILES.defaultBlockState());
     }
 
     // --- Parts -------------------------------------------------------------------------------------------------------

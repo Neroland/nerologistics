@@ -20,5 +20,7 @@
   "nerologistics:train_cargo_interface",
   "nerologistics:drone_hub",
   "nerologistics:rocket_cargo_port",
-  "nerologistics:logistics_dashboard"
+  "nerologistics:logistics_dashboard",
+  "nerologistics:freight_track",
+  "nerologistics:track_junction"
 ] }
