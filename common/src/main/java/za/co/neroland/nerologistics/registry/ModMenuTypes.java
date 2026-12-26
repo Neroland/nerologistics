@@ -12,6 +12,8 @@ import za.co.neroland.nerologistics.menu.DriveBayMenu;
 import za.co.neroland.nerologistics.menu.DronePortMenu;
 import za.co.neroland.nerologistics.menu.FilterMenu;
 import za.co.neroland.nerologistics.menu.LogisticsProcessorMenu;
+import za.co.neroland.nerologistics.menu.MachineLinkMenu;
+import za.co.neroland.nerologistics.menu.PatternEncoderMenu;
 import za.co.neroland.nerologistics.menu.StorageRequestMenu;
 import za.co.neroland.nerologistics.menu.StorageTerminalMenu;
 import za.co.neroland.nerologistics.registry.RegistrationProvider.RegistryEntry;
@@ -51,6 +53,13 @@ public final class ModMenuTypes {
     public static final RegistryEntry<MenuType<LogisticsProcessorMenu>> LOGISTICS_PROCESSOR =
             MENUS.register("logistics_processor",
                     key -> new MenuType<>(LogisticsProcessorMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final RegistryEntry<MenuType<MachineLinkMenu>> MACHINE_LINK =
+            MENUS.register("machine_link", key -> new MenuType<>(MachineLinkMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final RegistryEntry<MenuType<PatternEncoderMenu>> PATTERN_ENCODER =
+            MENUS.register("pattern_encoder",
+                    key -> new MenuType<>(PatternEncoderMenu::new, FeatureFlags.VANILLA_SET));
 
     private ModMenuTypes() {
     }

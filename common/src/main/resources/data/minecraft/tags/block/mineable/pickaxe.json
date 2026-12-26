@@ -4,6 +4,8 @@
   "nerologistics:universal_duct",
   "nerologistics:item_storage",
   "nerologistics:auto_crafter",
+  "nerologistics:pattern_encoder",
+  "nerologistics:machine_link",
   "nerologistics:buffer",
   "nerologistics:logistics_processor",
   "nerologistics:drive_bay",

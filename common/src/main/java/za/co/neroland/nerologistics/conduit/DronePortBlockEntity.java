@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -216,6 +217,20 @@ public class DronePortBlockEntity extends AbstractTerminalBlockEntity implements
         }
         for (int i = 0; i < UPGRADE_SLOTS; i++) {
             this.upgradeSlots.setItem(i, input.read("Upg" + i, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
+        }
+    }
+
+    /** The parked drones and the upgrades drop with the block; the goods in the buffer already do. */
+    //? if >=1.21.5 {
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+    //?} else {
+    /*public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+    *///?}
+        if (this.level != null && !this.level.isClientSide()) {
+            Containers.dropContents(this.level, pos, this.droneSlots);
+            Containers.dropContents(this.level, pos, this.upgradeSlots);
         }
     }
 

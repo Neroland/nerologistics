@@ -100,4 +100,16 @@ public class DronePortBlock extends OrientedDeviceBlock {
         return createTickerHelper(type, ModBlockEntities.DRONE_PORT.get(),
                 (lvl, pos, st, be) -> DronePortBlockEntity.serverTick(lvl, pos, st, be));
     }
+
+    //? if <1.21.5 {
+    /*// Before 1.21.5 removal side effects run from the block.
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos,
+            BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof DronePortBlockEntity port) {
+            port.preRemoveSideEffects(pos, state);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+    *///?}
 }

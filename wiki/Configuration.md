@@ -25,7 +25,12 @@ See [Buffers](Buffers.md).
 
 ## Auto-crafting
 
-- **`enableAutoCrafting`** (default `true`) — master toggle for the Pattern Crafter.
+- **`enableAutoCrafting`** (default `true`) — master toggle for the Pattern Crafter and for crafting orders.
+- **`enableCraftingRequests`** (default `true`) — whether networks take orders from the terminal's Craft tab and the
+  NeroLink app.
+- **`craftingMaxJobs`** (default `8`) — orders one network runs at once (1 to 64).
+- **`craftingJobTimeoutTicks`** (default `6000`) — how long an order may wait without progress before it is dropped (200 to
+  72000).
 - **`craftIntervalTicks`** (default `20`) — ticks between a Pattern Crafter's crafting passes.
 - **`autoCraftEnergyPerCraft`** (default `200`) — NE charged per item crafted.
 - **`autoCraftsPerInterval`** (default `4`) — base crafts per pass, scaled by the managing controller's
@@ -170,7 +175,7 @@ See [Dashboard & Privacy](Dashboard-and-Privacy.md) for the data posture.
 ## Companion link module
 
 - **`enableLinkModule`** (default `true`) — expose a proximity-scoped view of storage, networks,
-  shipments and drones (plus two safe actions) to NeroLink companion clients through Neroland Core's
+  shipments, drones and crafting orders (plus three actions) to NeroLink companion clients through Neroland Core's
   link API. Off = the module is never registered, no events are published, every action is refused and
   a companion client reports NeroLogistics as absent. Nothing in the mod behaves differently either way.
 

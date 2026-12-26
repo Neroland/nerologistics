@@ -66,7 +66,7 @@ public final class NeroLogisticsLinkModule {
     public static final String MODULE_ID = NeroLogisticsCommon.MOD_ID;
 
     /** The snapshot schema revision. Bump on any change to a section's shape. */
-    public static final int SCHEMA_VERSION = 1;
+    public static final int SCHEMA_VERSION = 2;
 
     /** Section: what the storage network holds — drive bays, cell tiers and fill, aggregated totals. */
     public static final String SECTION_STORAGE = "storage";
@@ -80,11 +80,20 @@ public final class NeroLogisticsLinkModule {
     /** Section: drone ports and the couriers currently in the air around the requester. */
     public static final String SECTION_DRONES = "drones";
 
+    /** Section (schema 2): what the networks in reach can craft, and the orders they are working on. */
+    public static final String SECTION_CRAFTING = "crafting";
+
     /**
      * Action: set (or cycle) a rocket cargo port's shipping class. Online-required and reach-gated;
      * it moves no items, cancels nothing in flight and is reversible with the same tap.
      */
     public static final String ACTION_SET_SHIPPING_CLASS = "set_shipping_class";
+
+    /**
+     * Action (schema 2): order a craft on a network in reach, or only preview the plan. Online-required and
+     * reach-gated; the goods stay in that network's storage.
+     */
+    public static final String ACTION_REQUEST_CRAFT = "request_craft";
 
     /** Action: acknowledge one of your own NeroLogistics alerts in Core's per-player alert store. */
     public static final String ACTION_ACKNOWLEDGE_ALERT = "acknowledge_alert";
@@ -130,8 +139,9 @@ public final class NeroLogisticsLinkModule {
             }
             LinkModuleInfo info = new LinkModuleInfo(MODULE_ID, NeroLogisticsCommon.MOD_VERSION,
                     SCHEMA_VERSION,
-                    List.of(SECTION_STORAGE, SECTION_NETWORK, SECTION_SHIPMENTS, SECTION_DRONES),
-                    List.of(ACTION_SET_SHIPPING_CLASS, ACTION_ACKNOWLEDGE_ALERT));
+                    List.of(SECTION_STORAGE, SECTION_NETWORK, SECTION_SHIPMENTS, SECTION_DRONES,
+                            SECTION_CRAFTING),
+                    List.of(ACTION_SET_SHIPPING_CLASS, ACTION_REQUEST_CRAFT, ACTION_ACKNOWLEDGE_ALERT));
             // One provider and one handler cover the whole module; Core keys both on the module id.
             NeroLinkRegistry.registerSnapshotProvider(new NeroLogisticsLinkSnapshots(), info);
             NeroLinkRegistry.registerActionHandler(new NeroLogisticsLinkActions(), info);

@@ -21,7 +21,9 @@ import za.co.neroland.nerologistics.conduit.TrainStationBlockEntity;
 import za.co.neroland.nerologistics.conduit.ItemDuctBlockEntity;
 import za.co.neroland.nerologistics.conduit.ItemStorageBlockEntity;
 import za.co.neroland.nerologistics.conduit.LogisticsProcessorBlockEntity;
+import za.co.neroland.nerologistics.conduit.MachineLinkBlockEntity;
 import za.co.neroland.nerologistics.conduit.NetworkControllerBlockEntity;
+import za.co.neroland.nerologistics.conduit.PatternEncoderBlockEntity;
 import za.co.neroland.nerologistics.conduit.RocketCargoPortBlockEntity;
 import za.co.neroland.nerologistics.conduit.UniversalDuctBlockEntity;
 import za.co.neroland.nerologistics.conduit.StorageRequestTerminalBlockEntity;
@@ -118,6 +120,14 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("storage_terminal",
                     key -> type(StorageTerminalBlockEntity::new,
                             Set.of(ModBlocks.STORAGE_TERMINAL.get())));
+
+    public static final RegistryEntry<BlockEntityType<MachineLinkBlockEntity>> MACHINE_LINK =
+            BLOCK_ENTITIES.register("machine_link",
+                    key -> type(MachineLinkBlockEntity::new, Set.of(ModBlocks.MACHINE_LINK.get())));
+
+    public static final RegistryEntry<BlockEntityType<PatternEncoderBlockEntity>> PATTERN_ENCODER =
+            BLOCK_ENTITIES.register("pattern_encoder",
+                    key -> type(PatternEncoderBlockEntity::new, Set.of(ModBlocks.PATTERN_ENCODER.get())));
 
     /**
      * A block-entity type created by {@code factory}, valid on {@code blocks}. Minecraft 1.21.x builds go

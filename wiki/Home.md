@@ -4,7 +4,7 @@ Player- and contributor-facing documentation for **NeroLogistics**, part of the 
 sci-fi Minecraft mod ecosystem. Built on **Neroland Core**.
 
 NeroLogistics moves items, fluids, energy and cargo within a base, wirelessly, by drone and between
-dimensions. Use the matching Neroland Core build at version 1.37.3 or newer (below 2.0).
+dimensions. Use the matching Neroland Core build at version 1.37.4 or newer (below 2.0).
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
 All three loaders also support Minecraft 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1,
@@ -19,8 +19,8 @@ All three loaders also support Minecraft 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7�
   the native item storage block the network indexes.
 - [Storage Network](Storage-Network.md) — portable storage cells, the six-bay Drive Bay, and the
   per-network storage index that aggregates cells, chests and tanks.
-- [Auto-Crafting](Auto-Crafting.md) — the Pattern Crafter that builds items from network stock using a
-  pattern.
+- [Auto-Crafting](Auto-Crafting.md) — order items on the terminal and let Pattern Cards, Pattern
+  Crafters and Machine Links make them, or keep one recipe running all the time.
 - [Buffers](Buffers.md) — keep-stocked and passive-cache reservoir blocks.
 - [Drone Ports](Drone-Ports.md) — standalone RF ports that move items point-to-point and between
   networks; drones-as-lanes and the unrendered Hyperspeed upgrade.
@@ -34,8 +34,8 @@ All three loaders also support Minecraft 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7�
   real Nerospace cargo flights, launch schedules, and the express/bulk shipping classes.
 - [Logistics Programming](Logistics-Programming.md) — the logistics processor's rule-based supply
   policies (keep stocked, export excess, auto-ship), rocket-port conditions and redstone alarms.
-- [Companion Link Module](Link-Module.md) — the read-only storage/network/shipment/drone view a
-  NeroLink companion client sees, the two safe actions, and why it is scoped by proximity.
+- [Companion Link Module](Link-Module.md) — the storage, network, shipment, drone and crafting view a
+  NeroLink companion client sees, its three actions, and why it is scoped by proximity.
 - [Maps](Maps.md) — with a Neroland map mod installed, drone ports, train stations and the drone runs and
   train hauls under way near you.
 - [Dashboard & Privacy](Dashboard-and-Privacy.md) — the logistics dashboard, the shipping report and

@@ -22,7 +22,9 @@ import za.co.neroland.nerologistics.conduit.DronePortBlock;
 import za.co.neroland.nerologistics.conduit.ItemDuctBlock;
 import za.co.neroland.nerologistics.conduit.ItemStorageBlock;
 import za.co.neroland.nerologistics.conduit.LogisticsProcessorBlock;
+import za.co.neroland.nerologistics.conduit.MachineLinkBlock;
 import za.co.neroland.nerologistics.conduit.NetworkControllerBlock;
+import za.co.neroland.nerologistics.conduit.PatternEncoderBlock;
 import za.co.neroland.nerologistics.conduit.NetworkModuleBlock;
 import za.co.neroland.nerologistics.conduit.RocketCargoPortBlock;
 import za.co.neroland.nerologistics.conduit.UniversalDuctBlock;
@@ -64,6 +66,10 @@ public final class ModBlocks {
     // --- Stage 9: native auto-crafting -------------------------------------
     public static final RegistryEntry<AutoCrafterBlock> AUTO_CRAFTER =
             register("auto_crafter", AutoCrafterBlock::new);
+    public static final RegistryEntry<PatternEncoderBlock> PATTERN_ENCODER =
+            registerTube("pattern_encoder", PatternEncoderBlock::new);
+    public static final RegistryEntry<MachineLinkBlock> MACHINE_LINK =
+            registerTube("machine_link", MachineLinkBlock::new);
 
     // --- Stage 10: buffer block --------------------------------------------
     public static final RegistryEntry<BufferBlock> BUFFER =

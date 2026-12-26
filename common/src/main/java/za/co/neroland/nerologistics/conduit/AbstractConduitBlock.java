@@ -38,6 +38,7 @@ import za.co.neroland.nerolandcore.sideconfig.SideMode;
 import za.co.neroland.nerologistics.network.NetworkManager;
 import za.co.neroland.nerologistics.network.NetworkMedium;
 import za.co.neroland.nerologistics.compat.NerospaceCompat;
+import za.co.neroland.nerologistics.craft.PatternHost;
 import za.co.neroland.nerologistics.storage.StorageNode;
 
 /**
@@ -228,7 +229,8 @@ public abstract class AbstractConduitBlock extends BaseEntityBlock {
         }
         for (NetworkMedium m : media) {
             boolean ok = switch (m) {
-                case ITEM -> neighbour instanceof Container || neighbour instanceof StorageNode;
+                case ITEM -> neighbour instanceof Container || neighbour instanceof StorageNode
+                        || neighbour instanceof PatternHost;
                 case FLUID -> neighbour instanceof StorageNode || FluidLookup.INSTANCE.find(level, np, side) != null;
                 case ENERGY -> EnergyLookup.INSTANCE.find(level, np, side) != null;
             };

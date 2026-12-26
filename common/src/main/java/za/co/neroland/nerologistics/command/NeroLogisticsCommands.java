@@ -31,6 +31,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 
 import za.co.neroland.nerolandcore.sideconfig.SideMode;
@@ -39,14 +40,19 @@ import za.co.neroland.nerolandcore.storage.CreativeItemStoreBlockEntity;
 import za.co.neroland.nerologistics.NeroLogisticsCommon;
 import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
 import za.co.neroland.nerologistics.conduit.AbstractConduitBlockEntity;
+import za.co.neroland.nerologistics.conduit.AutoCrafterBlockEntity;
 import za.co.neroland.nerologistics.conduit.LogisticsProcessorBlockEntity;
+import za.co.neroland.nerologistics.conduit.MachineLinkBlock;
+import za.co.neroland.nerologistics.conduit.MachineLinkBlockEntity;
 import za.co.neroland.nerologistics.conduit.RocketCargoPortBlockEntity;
+import za.co.neroland.nerologistics.craft.ShowcaseCards;
 import za.co.neroland.nerologistics.dashboard.LogisticsMetrics;
 import za.co.neroland.nerologistics.dashboard.ShippingReport;
 import za.co.neroland.nerologistics.entity.DeliveryDroneEntity;
 import za.co.neroland.nerologistics.registry.ModBlocks;
 import za.co.neroland.nerologistics.registry.ModItems;
 import za.co.neroland.nerologistics.storage.DriveBayBlockEntity;
+import za.co.neroland.nerologistics.storage.StorageCellItem;
 import za.co.neroland.nerologistics.world.AttributionOptOutState;
 
 /**
@@ -72,7 +78,9 @@ public final class NeroLogisticsCommands {
             // Legacy (Stage 1–5)
             "item_duct", "fluid_duct", "energy_cable",
             "wireless_cargo_terminal", "storage_request_terminal", "train_cargo_interface",
-            "drone_hub", "rocket_cargo_port", "logistics_dashboard"
+            "drone_hub", "rocket_cargo_port", "logistics_dashboard",
+            // Crafting on request
+            "pattern_encoder", "machine_link"
     };
 
     /** One-line "how to use it" hint per {@link #SHOWCASE} entry (same order). */
@@ -96,7 +104,9 @@ public final class NeroLogisticsCommands {
             "Passive chest bridge for Create-style trains",
             "Links docked drones to wireless channels",
             "Click: destination + status · Configurator: lane, sneak: schedule",
-            "Live stats + shipping report (also /nerologistics shipping)"
+            "Live stats + shipping report (also /nerologistics shipping)",
+            "Lay out a recipe, write it on a Blank Pattern Card",
+            "Clamp it on any machine, add cards — orders run the machine"
     };
 
     /**
@@ -105,7 +115,8 @@ public final class NeroLogisticsCommands {
      */
     private static final String[] ITEM_SHOWCASE = {
             "nerologistics:drone", "nerologistics:hyperspeed_card", "nerolandcore:configurator",
-            "nerologistics:wireless_terminal", "nerologistics:item_cell_64k", "nerologistics:fluid_cell_128b"
+            "nerologistics:wireless_terminal", "nerologistics:item_cell_64k", "nerologistics:fluid_cell_128b",
+            "nerologistics:blank_pattern_card", "nerologistics:pattern_card"
     };
 
     /** One-line usage hint per {@link #ITEM_SHOWCASE} entry (same order). */
@@ -115,14 +126,16 @@ public final class NeroLogisticsCommands {
             "Core's wrench: duct face modes · cargo port lane (sneak: schedule)",
             "Sneak-click a Controller to bind, then use anywhere in range",
             "Item storage for the Drive Bay — sneak-use to partition/prioritise",
-            "Fluid storage for the Drive Bay"
+            "Fluid storage for the Drive Bay",
+            "Goes into a Pattern Encoder",
+            "One recipe for a Pattern Crafter or a Machine Link"
     };
 
     /** Blocks between adjacent displays (5 empty blocks of breathing room → a 6-block stride). */
     private static final int SPACING = 6;
 
     /** Depth (+Z) of the gallery floor/clear region — covers all demo rows. */
-    private static final int DEPTH = 37;
+    private static final int DEPTH = 42;
 
     private NeroLogisticsCommands() {
     }
@@ -308,12 +321,16 @@ public final class NeroLogisticsCommands {
         // shows the shipping report.)
         buildShippingDemo(level, bx, fy, bz + 34);
 
+        // CRAFTING ON REQUEST (open the Storage Terminal's Craft tab and order a hopper).
+        buildCraftingDemo(level, bx, fy, bz + 39);
+
         source.sendSuccess(() -> Component.literal(
                 "Built the NeroLogistics gallery: every block with a usage hint under its name, the item "
                 + "components, and live lines for each network — Energy, Items, Fluid (right-click the "
                 + "source with a water bucket), the legacy Request Terminal, the Storage network "
-                + "(Drive Bay + Storage Terminal), the Logistics Processor, and Rocket shipping (a stalled "
-                + "cargo port with a processor stall alarm — right-click the port to pick a destination). "
+                + "(Drive Bay + Storage Terminal), the Logistics Processor, Rocket shipping (a stalled "
+                + "cargo port with a processor stall alarm — right-click the port to pick a destination) and "
+                + "Crafting on request (order a hopper on the terminal's Craft tab). "
                 + "Try /nerologistics shipping and /nerologistics privacy."), false);
         return 1;
     }
@@ -356,6 +373,52 @@ public final class NeroLogisticsCommands {
                 "Dashboard: stats + shipping report"));
         label(level, new BlockPos(bx + 3, fy + 3, z + 2), Component.literal(
                 "With Nerospace: put the port beside a Cargo Pad with a docked, fuelled Cargo Rocket"));
+    }
+
+    /**
+     * The crafting row at {@code z}: eight item ducts with a stocked Drive Bay at the end, and behind them a
+     * powered Network Controller, a Storage Terminal, a powered Pattern Crafter with cards, and a Machine Link
+     * holding a furnace.
+     */
+    private static void buildCraftingDemo(ServerLevel level, int bx, int fy, int z) {
+        int y = fy + 1;
+        for (int x = 0; x < 8; x++) {
+            level.setBlockAndUpdate(new BlockPos(bx + x, y, z), ModBlocks.ITEM_DUCT.get().defaultBlockState());
+        }
+        BlockPos bay = new BlockPos(bx + 8, y, z);
+        level.setBlockAndUpdate(bay, ModBlocks.DRIVE_BAY.get().defaultBlockState());
+        if (level.getBlockEntity(bay) instanceof DriveBayBlockEntity drive) {
+            ItemStack cell = new ItemStack(ModItems.ITEM_CELL_64K.get());
+            StorageCellItem.insertItem(cell, new ItemStack(Items.OAK_LOG), 2_048L, false);
+            StorageCellItem.insertItem(cell, new ItemStack(Items.RAW_IRON), 2_048L, false);
+            StorageCellItem.insertItem(cell, new ItemStack(Items.COAL), 512L, false);
+            drive.bays().setItem(0, cell);
+        }
+        level.setBlockAndUpdate(new BlockPos(bx, y, z + 1), ModBlocks.NETWORK_CONTROLLER.get().defaultBlockState());
+        level.setBlockAndUpdate(new BlockPos(bx, y, z + 2), coreBlock("creative_battery").defaultBlockState());
+        level.setBlockAndUpdate(new BlockPos(bx + 2, y, z + 1),
+                ModBlocks.STORAGE_TERMINAL.get().defaultBlockState());
+
+        BlockPos crafterPos = new BlockPos(bx + 4, y, z + 1);
+        level.setBlockAndUpdate(crafterPos, ModBlocks.AUTO_CRAFTER.get().defaultBlockState());
+        level.setBlockAndUpdate(crafterPos.south(), coreBlock("creative_battery").defaultBlockState());
+        if (level.getBlockEntity(crafterPos) instanceof AutoCrafterBlockEntity crafter) {
+            ShowcaseCards.load(level, crafter);
+        }
+        if (level.getBlockEntity(crafterPos.north()) instanceof AbstractConduitBlockEntity duct) {
+            duct.setFaceMode(Direction.SOUTH, SideMode.INPUT);
+        }
+
+        BlockPos linkPos = new BlockPos(bx + 6, y, z + 1);
+        level.setBlockAndUpdate(linkPos.south(), Blocks.FURNACE.defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+        level.setBlockAndUpdate(linkPos, ModBlocks.MACHINE_LINK.get().defaultBlockState()
+                .setValue(MachineLinkBlock.FACING, Direction.SOUTH));
+        if (level.getBlockEntity(linkPos) instanceof MachineLinkBlockEntity link) {
+            ShowcaseCards.load(link);
+        }
+        label(level, new BlockPos(bx, fy + 3, z), Component.literal(
+                "Crafting on request — open the Storage Terminal, pick the Craft tab and order a hopper"));
     }
 
     /** A source → conduit ×3 → sink line at y+1 starting at (x, z), returning the source position. */

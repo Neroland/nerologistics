@@ -5,6 +5,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -27,6 +29,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -139,6 +143,9 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
                 if (!context.computeOnClient(mc -> mc.gui.screen() != null)) {
                     System.out.println(LOG + "no screen opened for " + name);
                 }
+                if (s.has("clicks")) {
+                    click(context, s.getAsJsonArray("panel"), s.getAsJsonArray("clicks"));
+                }
             }
             shot(context, out, name);
             if (context.computeOnClient(mc -> mc.gui.screen() != null)) {
@@ -150,6 +157,22 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
                 });
                 context.waitTicks(5);
             }
+        }
+    }
+
+    /** Left clicks at places inside the open screen's centred {@code panel} (width, height), one after another. */
+    private static void click(ClientGameTestContext context, JsonArray panel, JsonArray clicks) {
+        for (JsonElement element : clicks) {
+            JsonArray at = element.getAsJsonArray();
+            context.runOnClient(mc -> {
+                Screen screen = mc.gui.screen();
+                if (screen != null) {
+                    double x = (screen.width - panel.get(0).getAsInt()) / 2 + at.get(0).getAsInt();
+                    double y = (screen.height - panel.get(1).getAsInt()) / 2 + at.get(1).getAsInt();
+                    screen.mouseClicked(new MouseButtonEvent(x, y, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false);
+                }
+            });
+            context.waitTicks(20);
         }
     }
 

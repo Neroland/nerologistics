@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:paper",
+    "R": "minecraft:redstone",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "PRP",
+    "PCP"
+  ],
+  "result": {
+    "id": "nerologistics:blank_pattern_card",
+    "count": 4
+  }
+}

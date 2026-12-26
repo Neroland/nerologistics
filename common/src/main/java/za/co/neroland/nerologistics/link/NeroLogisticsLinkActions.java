@@ -20,13 +20,13 @@ import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
 import za.co.neroland.nerologistics.ship.ShippingClass;
 
 /**
- * The write half of the link module, and a deliberately small one: two actions,
- * {@code set_shipping_class} and {@code acknowledge_alert}.
+ * The write half of the link module, and a deliberately small one: three actions,
+ * {@code set_shipping_class}, {@code request_craft} and {@code acknowledge_alert}.
  *
- * <h2>Why these two and no others</h2>
+ * <h2>Why these three and no others</h2>
  *
  * <p>Almost everything a companion client might want to do to a logistics network moves items.
- * Extracting from the storage index, pushing a stack into a buffer, running the auto-crafter, firing a
+ * Extracting from the storage index, pushing a stack into a buffer, firing a
  * cargo port early, retargeting a drone port mid-delivery — all of them change quantities of things in
  * a world the player is not standing in, and several of them would let a phone empty a drive bay
  * remotely. None of that is here, and none of it should be.
@@ -35,10 +35,15 @@ import za.co.neroland.nerologistics.ship.ShippingClass;
  * its payload for the duration of transit; "cancel" would have to either destroy that payload or
  * materialise it somewhere, and both are item movement dressed up as a status toggle.
  *
- * <p>What is left is a port's <b>quality-of-service lane</b>. Flipping STANDARD / EXPRESS / BULK
+ * <p><b>Ordering a craft is the one exception</b>, and it stays inside the network: it does what the Craft tab
+ * of a Storage Terminal does, uses only recipes someone put on a Pattern Card there, and leaves the result in
+ * the same storage. Nothing reaches the requester or leaves the base. It needs them online and within reach of
+ * the network's controller.
+ *
+ * <p>The other write is a port's <b>quality-of-service lane</b>. Flipping STANDARD / EXPRESS / BULK
  * changes no quantity of anything: on the built-in route it re-prices the <em>next</em> launch's fuel
  * and re-times its transit; under Nerospace routing (where travel time and fuel are Nerospace's) it
- * re-prices the port's launch energy and makes BULK wait for a full load. The same tap flips it back. It is the one genuinely safe write this mod has, and it is
+ * re-prices the port's launch energy and makes BULK wait for a full load. The same tap flips it back. It is safe, and it is
  * the one a player actually wants away from the keyboard ("get that batch here fast, I'll pay the
  * fuel"). Acknowledging your own alert touches nothing but your own notification list.
  *
@@ -77,6 +82,7 @@ public final class NeroLogisticsLinkActions implements LinkActionHandler {
 
     private static final List<String> ACTIONS = List.of(
             NeroLogisticsLinkModule.ACTION_SET_SHIPPING_CLASS,
+            NeroLogisticsLinkModule.ACTION_REQUEST_CRAFT,
             NeroLogisticsLinkModule.ACTION_ACKNOWLEDGE_ALERT);
 
     @Override
@@ -92,7 +98,7 @@ public final class NeroLogisticsLinkActions implements LinkActionHandler {
     /**
      * Honestly, per action. Acknowledging your own alert is a notification-list operation and works
      * perfectly well while you are away — that is rather the point of an alert. Retuning a cargo port
-     * is a change to the world, and this module's only permission model is "you are standing near it",
+     * or ordering a craft is a change to the world, and this module's only permission model is "you are standing near it",
      * which cannot be evaluated for a player who is not standing anywhere.
      */
     @Override
@@ -117,6 +123,9 @@ public final class NeroLogisticsLinkActions implements LinkActionHandler {
         try {
             if (NeroLogisticsLinkModule.ACTION_SET_SHIPPING_CLASS.equals(actionId)) {
                 return setShippingClass(server, playerId, params);
+            }
+            if (NeroLogisticsLinkModule.ACTION_REQUEST_CRAFT.equals(actionId)) {
+                return NeroLogisticsLinkCrafting.request(NeroLogisticsLinkAccess.reach(server, playerId), params);
             }
             if (NeroLogisticsLinkModule.ACTION_ACKNOWLEDGE_ALERT.equals(actionId)) {
                 return acknowledgeAlert(server, playerId, params);

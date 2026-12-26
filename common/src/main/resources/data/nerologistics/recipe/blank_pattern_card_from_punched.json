@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "nerologistics:pattern_card"
+  ],
+  "result": {
+    "id": "nerologistics:blank_pattern_card"
+  }
+}

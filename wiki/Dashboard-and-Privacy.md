@@ -43,6 +43,7 @@ NeroLogistics is built to store as little personal data as possible:
 
 - Networks, terminals, drones, dashboards and in-transit shipments are keyed by **block position /
   dimension**, never by player identity.
+- **Crafting orders** hold items and counts only. Who placed an order is never stored, shown or logged.
 - **Per-player attribution is opt-in and off by default** (`perPlayerThroughputAttribution`). With it
   off, no analytics data about a player is stored.
 - When turned on, it records only the placing player's **UUID** (never a name) against their cargo

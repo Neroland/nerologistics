@@ -12,7 +12,7 @@ You know the wall of chests where nothing is where you left it? This is the cure
 - 💾 **Swap a wall of chests for one block.** Storage cells hold from 1,000 up to 512,000 items, and a Drive Bay holds six. Cells keep their contents when you move them.
 - 🚁 **Send in the drones.** Give a Drone Port some drones and watch them carry goods across your base, no pipes needed.
 - 🧠 **Your base restocks itself.** Tell a Logistics Processor "keep 64 torches in this chest" and stop thinking about it.
-- 🛠️ **Crafting on tap.** Show a Pattern Crafter what to make once, and it keeps building from your stored items.
+- 🛠️ **Order it, and your base makes it.** Punch recipes onto Pattern Cards, then ask for a hopper at the terminal. The network makes the planks, the chest and the ingots first, and can run your furnaces too.
 - 🚂 **Haul in bulk for free.** Train Stations move big loads between bases with no power and no track to lay.
 - 🌋 **Ship between dimensions.** Launch cargo from the Overworld to the Nether, or to another planet if you play with Nerospace.
 

@@ -16,6 +16,8 @@ import za.co.neroland.nerologistics.client.DriveBayScreen;
 import za.co.neroland.nerologistics.client.DronePortScreen;
 import za.co.neroland.nerologistics.client.FilterScreen;
 import za.co.neroland.nerologistics.client.LogisticsProcessorScreen;
+import za.co.neroland.nerologistics.client.MachineLinkScreen;
+import za.co.neroland.nerologistics.client.PatternEncoderScreen;
 import za.co.neroland.nerologistics.client.StorageRequestScreen;
 import za.co.neroland.nerologistics.client.StorageTerminalScreen;
 import za.co.neroland.nerologistics.registry.ModEntities;
@@ -49,6 +51,8 @@ public final class NeoForgeClientSetup {
             screen(helper, ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
             screen(helper, ModMenuTypes.FILTER.get(), FilterScreen::new);
             screen(helper, ModMenuTypes.AUTO_CRAFTER.get(), AutoCrafterScreen::new);
+            screen(helper, ModMenuTypes.MACHINE_LINK.get(), MachineLinkScreen::new);
+            screen(helper, ModMenuTypes.PATTERN_ENCODER.get(), PatternEncoderScreen::new);
             screen(helper, ModMenuTypes.BUFFER.get(), BufferScreen::new);
             screen(helper, ModMenuTypes.DRONE_PORT.get(), DronePortScreen::new);
             screen(helper, ModMenuTypes.DRIVE_BAY.get(), DriveBayScreen::new);
@@ -78,6 +82,8 @@ public final class NeoForgeClientSetup {
         event.register(ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
         event.register(ModMenuTypes.FILTER.get(), FilterScreen::new);
         event.register(ModMenuTypes.AUTO_CRAFTER.get(), AutoCrafterScreen::new);
+        event.register(ModMenuTypes.MACHINE_LINK.get(), MachineLinkScreen::new);
+        event.register(ModMenuTypes.PATTERN_ENCODER.get(), PatternEncoderScreen::new);
         event.register(ModMenuTypes.BUFFER.get(), BufferScreen::new);
         event.register(ModMenuTypes.DRONE_PORT.get(), DronePortScreen::new);
         event.register(ModMenuTypes.DRIVE_BAY.get(), DriveBayScreen::new);
@@ -90,6 +96,8 @@ public final class NeoForgeClientSetup {
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.FILTER.get(), FilterScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.AUTO_CRAFTER.get(), AutoCrafterScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.MACHINE_LINK.get(), MachineLinkScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.PATTERN_ENCODER.get(), PatternEncoderScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.BUFFER.get(), BufferScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.DRONE_PORT.get(), DronePortScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.DRIVE_BAY.get(), DriveBayScreen::new);

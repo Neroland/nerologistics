@@ -9,6 +9,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
 import za.co.neroland.nerologistics.NeroLogisticsCommon;
+import za.co.neroland.nerologistics.item.PatternCardItem;
 import za.co.neroland.nerologistics.item.WirelessTerminalItem;
 import za.co.neroland.nerologistics.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.nerologistics.storage.StorageCellItem;
@@ -32,6 +33,15 @@ public final class ModItems {
             blockItem("item_storage", ModBlocks.ITEM_STORAGE);
     public static final RegistryEntry<BlockItem> AUTO_CRAFTER_ITEM =
             blockItem("auto_crafter", ModBlocks.AUTO_CRAFTER);
+    public static final RegistryEntry<BlockItem> PATTERN_ENCODER_ITEM =
+            blockItem("pattern_encoder", ModBlocks.PATTERN_ENCODER);
+    public static final RegistryEntry<BlockItem> MACHINE_LINK_ITEM =
+            blockItem("machine_link", ModBlocks.MACHINE_LINK);
+    public static final RegistryEntry<Item> BLANK_PATTERN_CARD =
+            ITEMS.register("blank_pattern_card", key -> new Item(new Item.Properties().setId(key)));
+    /** Only a Pattern Encoder makes one; an empty one would be useless, so it is not in the creative tab. */
+    public static final RegistryEntry<PatternCardItem> PATTERN_CARD =
+            ITEMS.register("pattern_card", key -> new PatternCardItem(new Item.Properties().setId(key)));
     public static final RegistryEntry<BlockItem> BUFFER_ITEM =
             blockItem("buffer", ModBlocks.BUFFER);
 
@@ -125,7 +135,8 @@ public final class ModItems {
      */
     public static List<RegistryEntry<? extends ItemLike>> creativeContents() {
         return List.of(NETWORK_CONTROLLER_ITEM, NETWORK_MODULE_ITEM,
-                UNIVERSAL_DUCT_ITEM, ITEM_STORAGE_ITEM, AUTO_CRAFTER_ITEM, BUFFER_ITEM,
+                UNIVERSAL_DUCT_ITEM, ITEM_STORAGE_ITEM, AUTO_CRAFTER_ITEM, PATTERN_ENCODER_ITEM,
+                MACHINE_LINK_ITEM, BLANK_PATTERN_CARD, BUFFER_ITEM,
                 LOGISTICS_PROCESSOR_ITEM,
                 DRIVE_BAY_ITEM, ITEM_CELL_1K, ITEM_CELL_8K, ITEM_CELL_64K, ITEM_CELL_512K,
                 FLUID_CELL_16B, FLUID_CELL_128B, FLUID_CELL_1024B, FLUID_CELL_8192B,

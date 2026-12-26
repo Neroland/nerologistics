@@ -17,6 +17,8 @@ import za.co.neroland.nerologistics.client.DriveBayScreen;
 import za.co.neroland.nerologistics.client.DronePortScreen;
 import za.co.neroland.nerologistics.client.FilterScreen;
 import za.co.neroland.nerologistics.client.LogisticsProcessorScreen;
+import za.co.neroland.nerologistics.client.MachineLinkScreen;
+import za.co.neroland.nerologistics.client.PatternEncoderScreen;
 import za.co.neroland.nerologistics.client.StorageRequestScreen;
 import za.co.neroland.nerologistics.client.StorageTerminalScreen;
 import za.co.neroland.nerologistics.registry.ModEntities;
@@ -62,6 +64,8 @@ public final class ForgeClientSetup {
         screen(ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
         screen(ModMenuTypes.FILTER.get(), FilterScreen::new);
         screen(ModMenuTypes.AUTO_CRAFTER.get(), AutoCrafterScreen::new);
+        screen(ModMenuTypes.MACHINE_LINK.get(), MachineLinkScreen::new);
+        screen(ModMenuTypes.PATTERN_ENCODER.get(), PatternEncoderScreen::new);
         screen(ModMenuTypes.BUFFER.get(), BufferScreen::new);
         screen(ModMenuTypes.DRONE_PORT.get(), DronePortScreen::new);
         screen(ModMenuTypes.DRIVE_BAY.get(), DriveBayScreen::new);
@@ -77,6 +81,8 @@ public final class ForgeClientSetup {
         /*MenuScreens.register(ModMenuTypes.STORAGE_REQUEST.get(), StorageRequestScreen::new);
         MenuScreens.register(ModMenuTypes.FILTER.get(), FilterScreen::new);
         MenuScreens.register(ModMenuTypes.AUTO_CRAFTER.get(), AutoCrafterScreen::new);
+        MenuScreens.register(ModMenuTypes.MACHINE_LINK.get(), MachineLinkScreen::new);
+        MenuScreens.register(ModMenuTypes.PATTERN_ENCODER.get(), PatternEncoderScreen::new);
         MenuScreens.register(ModMenuTypes.BUFFER.get(), BufferScreen::new);
         MenuScreens.register(ModMenuTypes.DRONE_PORT.get(), DronePortScreen::new);
         MenuScreens.register(ModMenuTypes.DRIVE_BAY.get(), DriveBayScreen::new);

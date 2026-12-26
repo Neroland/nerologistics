@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "nerologistics:block/pattern_encoder"
+    },
+    "facing=east": {
+      "model": "nerologistics:block/pattern_encoder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "nerologistics:block/pattern_encoder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nerologistics:block/pattern_encoder",
+      "y": 270
+    }
+  }
+}

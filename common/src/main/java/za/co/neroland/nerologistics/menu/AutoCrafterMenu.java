@@ -12,12 +12,15 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerologistics.conduit.AutoCrafterBlockEntity;
+import za.co.neroland.nerologistics.craft.CardContainer;
+import za.co.neroland.nerologistics.craft.PatternItems;
 import za.co.neroland.nerologistics.registry.ModMenuTypes;
 
 /**
- * Auto-crafter menu. Slots: {@code 0–9} ghost pattern (3×3 inputs + 1 output) — click a ghost slot with
- * a held item to stamp a count-1 copy, click with an empty hand to clear (the held item is never
- * consumed); {@code 10–18} the real output buffer (crafted items, takeable); then the player inventory.
+ * Auto-crafter menu. Slots: {@code 0–9} ghost pattern (3×3 inputs + the recipe's result) — click an
+ * input with a held item to stamp a count-1 copy, click with an empty hand to clear (the held item is never
+ * consumed); the server fills in the result; {@code 10–18} the real output buffer (crafted items, takeable); {@code 19–27} the Pattern
+ * Cards it runs for orders; then the player inventory.
  */
 public class AutoCrafterMenu extends AbstractContainerMenu {
 
@@ -25,7 +28,9 @@ public class AutoCrafterMenu extends AbstractContainerMenu {
     private static final int OUTPUT = AutoCrafterBlockEntity.BUFFER_SIZE;   // 9 real output slots (10..18)
     private static final int OUTPUT_START = PATTERN;
     private static final int OUTPUT_END = PATTERN + OUTPUT;
-    private static final int PLAYER_START = OUTPUT_END;
+    private static final int CARDS = AutoCrafterBlockEntity.CARD_SLOTS;     // 9 Pattern Card slots (19..27)
+    private static final int CARDS_END = OUTPUT_END + CARDS;
+    private static final int PLAYER_START = CARDS_END;
     private static final int PLAYER_END = PLAYER_START + 36;
 
     private final Container pattern;
@@ -34,15 +39,16 @@ public class AutoCrafterMenu extends AbstractContainerMenu {
     private final AutoCrafterBlockEntity blockEntity;
 
     public AutoCrafterMenu(int id, Inventory playerInventory) {
-        this(id, playerInventory, new SimpleContainer(PATTERN), new SimpleContainer(OUTPUT), null);
+        this(id, playerInventory, new SimpleContainer(PATTERN), new SimpleContainer(OUTPUT),
+                new CardContainer(CARDS, true, () -> { }), null);
     }
 
     public AutoCrafterMenu(int id, Inventory playerInventory, AutoCrafterBlockEntity be) {
-        this(id, playerInventory, be.pattern(), be.buffer(), be);
+        this(id, playerInventory, be.pattern(), be.buffer(), be.cards(), be);
     }
 
     private AutoCrafterMenu(int id, Inventory playerInventory, Container pattern, Container output,
-            @Nullable AutoCrafterBlockEntity be) {
+            CardContainer cards, @Nullable AutoCrafterBlockEntity be) {
         super(ModMenuTypes.AUTO_CRAFTER.get(), id);
         this.pattern = pattern;
         this.output = output;
@@ -65,34 +71,25 @@ public class AutoCrafterMenu extends AbstractContainerMenu {
             *///?}
         }
 
-        // Player inventory + hotbar.
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) {
-                //? if >=26.4 {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 114 + row * 18,
-                        net.minecraft.world.inventory.Slot.Section.INVENTORY));
-                //?} else {
-                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 114 + row * 18));
-                *///?}
-            }
+        // Pattern Cards for orders.
+        for (int col = 0; col < CARDS; col++) {
+            this.addSlot(new CardSlot(cards, col, 8 + col * 18, 110));
         }
-        for (int col = 0; col < 9; col++) {
-            //? if >=26.4 {
-            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 172,
-                    net.minecraft.world.inventory.Slot.Section.HOTBAR));
-            //?} else {
-            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 172));
-            *///?}
-        }
+
+        MenuParts.addPlayerSlots(playerInventory, 8, 141, this::addSlot);
     }
 
     @Override
     public void clicked(int slotId, int button, ContainerInput clickType, Player player) {
         if (slotId >= 0 && slotId < PATTERN) {
             ItemStack carried = getCarried();
+            if (slotId == AutoCrafterBlockEntity.OUTPUT_INDEX
+                    || !PatternItems.allowed(player.level().registryAccess(), carried)) {
+                return; // the crafting recipe decides the output
+            }
             this.pattern.setItem(slotId, carried.isEmpty() ? ItemStack.EMPTY : carried.copyWithCount(1));
             if (this.blockEntity != null) {
-                this.blockEntity.setChanged();
+                this.blockEntity.gridChanged();
             }
             return;
         }
@@ -114,8 +111,12 @@ public class AutoCrafterMenu extends AbstractContainerMenu {
         if (slot != null && slot.hasItem()) {
             ItemStack stack = slot.getItem();
             result = stack.copy();
-            if (index < OUTPUT_END) {
+            if (index < CARDS_END) {
                 if (!this.moveItemStackTo(stack, PLAYER_START, PLAYER_END, true)) {
+                    return ItemStack.EMPTY;
+                }
+            } else if (this.slots.get(OUTPUT_END).mayPlace(stack)) {
+                if (!this.moveItemStackTo(stack, OUTPUT_END, CARDS_END, false)) {
                     return ItemStack.EMPTY;
                 }
             } else if (!this.moveItemStackTo(stack, OUTPUT_START, OUTPUT_END, false)) {
@@ -130,29 +131,4 @@ public class AutoCrafterMenu extends AbstractContainerMenu {
         return result;
     }
 
-    /** Display-only pattern slot: set/cleared via {@link #clicked}, never picked up or placed into. */
-    private static final class GhostSlot extends Slot {
-        GhostSlot(Container container, int index, int x, int y) {
-            //? if >=26.4 {
-            super(container, index, x, y, Slot.Section.CONTAINER);
-            //?} else {
-            /*super(container, index, x, y);
-            *///?}
-        }
-
-        @Override
-        public boolean mayPickup(Player player) {
-            return false;
-        }
-
-        @Override
-        public boolean mayPlace(ItemStack stack) {
-            return false;
-        }
-
-        @Override
-        public int getMaxStackSize() {
-            return 1;
-        }
-    }
 }

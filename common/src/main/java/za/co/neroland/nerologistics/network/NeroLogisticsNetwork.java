@@ -30,6 +30,8 @@ import za.co.neroland.nerologistics.platform.INetworkHelper;
  * container id into the {@link ClientStorageTerminal} mailbox) and the serverbound
  * {@link StorageTerminalActionPayload} (grid-interaction intents, fully re-validated server-side
  * against the sender's open menu — never trusted indices, always exact item prototypes).
+ * The Craft tab adds {@link CraftingStatePayload}, {@link CraftingPlanPayload} and the serverbound
+ * {@link CraftingRequestPayload}.
  */
 public final class NeroLogisticsNetwork {
 
@@ -79,6 +81,9 @@ public final class NeroLogisticsNetwork {
                 ClientStorageTerminal::accept);
         serverbound(StorageTerminalActionPayload.TYPE, StorageTerminalActionPayload.STREAM_CODEC,
                 StorageTerminalActionPayload::handle);
+        clientbound(CraftingStatePayload.TYPE, CraftingStatePayload.STREAM_CODEC, ClientCrafting::accept);
+        clientbound(CraftingPlanPayload.TYPE, CraftingPlanPayload.STREAM_CODEC, ClientCrafting::accept);
+        serverbound(CraftingRequestPayload.TYPE, CraftingRequestPayload.STREAM_CODEC, CraftingRequestPayload::handle);
     }
 
     /** Server → one client, through the loader's send seam. */

@@ -40,7 +40,8 @@ public final class InventoryTransfer {
         return !stack.isEmpty() && slot >= 0 && slot < other.getContainerSize() && other.getItem(slot) == stack;
     }
 
-    private static int[] slotsForFace(Container container, Direction side) {
+    /** The slots {@code side} may touch. */
+    public static int[] slotsForFace(Container container, Direction side) {
         if (container instanceof WorldlyContainer worldly) {
             return worldly.getSlotsForFace(side);
         }
@@ -51,7 +52,8 @@ public final class InventoryTransfer {
         return all;
     }
 
-    private static boolean canTake(Container container, int slot, ItemStack stack, Direction side) {
+    /** Whether {@code side} may take {@code stack} out of {@code slot}. */
+    public static boolean canTake(Container container, int slot, ItemStack stack, Direction side) {
         if (!NerospaceCompat.allowsItem(container, side, stack, false)) {
             return false;
         }
@@ -61,7 +63,8 @@ public final class InventoryTransfer {
         return true;
     }
 
-    private static boolean canPlace(Container container, int slot, ItemStack stack, Direction side) {
+    /** Whether {@code side} may put {@code stack} into {@code slot}, room aside. */
+    public static boolean canPlace(Container container, int slot, ItemStack stack, Direction side) {
         if (!container.canPlaceItem(slot, stack) || !NerospaceCompat.allowsItem(container, side, stack, true)) {
             return false;
         }
