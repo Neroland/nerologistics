@@ -15,6 +15,7 @@ import za.co.neroland.nerologistics.client.DeliveryDroneRenderer;
 import za.co.neroland.nerologistics.client.DriveBayScreen;
 import za.co.neroland.nerologistics.client.DronePortScreen;
 import za.co.neroland.nerologistics.client.FilterScreen;
+import za.co.neroland.nerologistics.client.FreightTrainRenderer;
 import za.co.neroland.nerologistics.client.LogisticsProcessorScreen;
 import za.co.neroland.nerologistics.client.MachineLinkScreen;
 import za.co.neroland.nerologistics.client.PatternEncoderScreen;
@@ -65,6 +66,10 @@ public final class NeoForgeClientSetup {
                     za.co.neroland.nerologistics.entity.DeliveryDroneEntity> drone = DeliveryDroneRenderer::new;
             helper.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(
                     ModEntities.DELIVERY_DRONE.get()), drone);
+            net.minecraft.client.renderer.entity.EntityRendererProvider<
+                    za.co.neroland.nerologistics.entity.FreightTrainEntity> train = FreightTrainRenderer::new;
+            helper.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(
+                    ModEntities.FREIGHT_TRAIN.get()), train);
         });
     }
 
@@ -110,6 +115,7 @@ public final class NeoForgeClientSetup {
     //? if <26.4 {
     /*private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.DELIVERY_DRONE.get(), DeliveryDroneRenderer::new);
+        event.registerEntityRenderer(ModEntities.FREIGHT_TRAIN.get(), FreightTrainRenderer::new);
     }
     *///?}
 }

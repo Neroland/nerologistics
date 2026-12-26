@@ -1,61 +1,97 @@
 # Trains
 
-The **Train Station** is the native, **cheap, early-game bulk hauler** — it moves large batches of items
-between stations over long distances, with no other mods required and **no power**.
+A **Train Station** hauls big loads between two places in the same dimension. It is cheap, it needs no power, and it works
+without a single piece of track. Lay **Freight Track** between two stations and a **Freight Train** carries the load
+instead: twice the cargo, twice as fast, and you can watch it go.
 
-## How it works
+![A Freight Train on its track](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_trains.png)
 
-1. Craft **Train Stations** (cheap: rails + chest + iron) and place them where you want to send and
-   receive bulk cargo.
-2. **Sneak-right-click** a station to toggle it between **load (send)** and **unload (receive)**.
-3. Put stations on the same **line** by renaming the station item in an **anvil** before placing it (for
-   example "Ore Line"). A **load** station hauls to **unload** stations with the same line name; with no
-   name it ships to the nearest unload station (Auto).
-4. Fill a load station's 54-slot bulk buffer (hopper, duct, or by hand). On its interval it packs the
-   buffer and hauls it to the destination station; after a **travel time** (longer for longer distances)
-   the cargo arrives in the unload station's buffer, where a duct/hopper drains it.
+## Your first haul
 
-Right-click a station to open its bulk chest GUI.
+1. Craft two **Train Stations** (two iron ingots, a chest and three rails each). To pair them, give both station items the
+   same name in an **anvil** before you place them, for example "Ore Line".
+2. Place one where the goods are and one where you want them.
+3. **Sneak and right-click** the second station to set it to **unload**. A new station is set to **load**.
+4. Fill the load station's 54 slots by hand, hopper or duct. Every 5 seconds it sends what it holds to the unload station.
+5. Empty the unload station with a duct or a hopper.
 
-## When to use trains
+A load station without a name ships to any unload station. Right-click a station to open its buffer.
 
-Trains are **slow but big and free** — they trade latency for cheap, high-volume overland transport.
-Use ducts for instant local moves, drones for point-to-point and cross-network hops, and trains for
-hauling lots of material across a base or between bases before you have rockets.
+## Lay track
+
+1. Craft **Freight Track**: four iron ingots, two copper ingots and one redstone give 16 pieces.
+2. Start at one of the four sides of a station, at the station's own height, and place track as you walk. It shapes its own
+   curves and slopes.
+3. Finish at a side of the other station. The next load leaves by train.
+
+![Track running over a hill and around a curve](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/gallery/nerologistics_gallery_09_freight_train.png)
+
+| | Without track | With track |
+| --- | --- | --- |
+| Cargo per trip | 27 stacks | 54 stacks |
+| Speed | 10 blocks a second | 20 blocks a second |
+| Reach | 2,048 blocks in a straight line | 8,192 blocks of track |
+
+If track reaches more than one unload station on the line, the train goes to the one with the shortest way there.
+
+**Slopes and curves.** Track climbs one block at a time. A slope runs straight, so a curve and a climb cannot share a
+block. Track needs a solid top to lie on, and it pops off as an item when you take the ground away.
+
+**Track Junctions** let lines branch and cross. Track joins all four sides of a junction, and each train takes the
+shortest way through. Four pieces of Freight Track and a copper ingot make four junctions.
+
+![A junction where two lines meet](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_junction.png)
+
+## Freight Trains
+
+A train is a locomotive and up to three cargo cars. The crates on the cars show how full it is.
+
+- The train is a picture of the haul. The cargo is saved by itself, so a train can never lose or copy an item.
+- Trains appear while a player is within 96 blocks. When nobody is near, the haul runs on a timer and arrives at the same
+  moment. Trains load no chunks.
+- Trains pass through each other, and you cannot ride one.
+
+## When the track is broken
+
+A train stops at the gap and waits for up to 2 minutes. Lay the missing piece and it goes on. If nobody does, the train
+leaves the track and its cargo finishes the trip by timer, at the slower speed. Until the track is whole again, the
+station sends its loads the way it does without track.
+
+## Track Gauge
+
+The **Track Gauge** (three copper ingots, a compass and a piece of Freight Track) tells you what a line is doing.
+
+- **Use it on a station** to read the way to its partner. It gives the length and the travel time and lights up the route,
+  or it gives the spot where the track ends.
+- **Use it on two pieces of track** to measure between them.
 
 ## Create trains
 
-If you run **Create**, the [Train Cargo Interface](Terminals.md) still lets a NeroLogistics network load
-and unload Create trains — native stations are the default, Create trains are a bonus.
+If you run **Create**, the [Train Cargo Interface](Terminals.md) lets a NeroLogistics network load and unload Create
+trains. Freight Track and Create track do not join.
 
 ## On the map
 
-With a Neroland map mod installed, a haul in transit is drawn as a line from its load station to its unload
-station while both are within 64 blocks of you. See [Maps](Maps.md).
+With a Neroland map mod installed, a train near you is drawn along its track, and a waiting train shows as stalled. See
+[Maps](Maps.md).
 
 ## Configuration
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `enableTrains` | `true` | Master toggle for native train stations. |
-| `trainStationIntervalTicks` | `100` | Ticks between a load station's haul attempts. |
-| `trainTicksPerBlock` | `2` | Transit ticks added per block of distance (more = more travel feel). |
-| `trainMinTransitTicks` | `40` | Minimum transit time for a haul. |
-| `trainMaxRange` | `2048` | Max distance a load station ships to an unload station. |
-| `trainBulkPerTrip` | `27` | Max buffer slots hauled per trip. |
+| `enableTrains` | `true` | Turns train stations on or off. |
+| `trainStationIntervalTicks` | `100` | Ticks between a load station's departures. |
+| `trainMinTransitTicks` | `40` | Shortest travel time for a haul. |
+| `trainTicksPerBlock` | `2` | Ticks per block without track. |
+| `trainMaxRange` | `2048` | Longest distance without track. |
+| `trainBulkPerTrip` | `27` | Most stacks per trip without track. |
+| `trackedTicksPerBlock` | `1` | Ticks per block of track. |
+| `trackedBulkPerTrip` | `54` | Most stacks per trip by train. |
+| `trainWaitTicks` | `2400` | How long a train waits at broken track. |
+| `showTrains` | `true` | Draws trains near players. Hauls run the same without them. |
+| `maxVisibleTrains` | `16` | Most trains drawn at once in one dimension. |
 
-## Roadmap (Stage 12 visual follow-up)
-
-The train **gameplay** is in; these visuals are a dedicated art pass:
-
-- **Physical rail blocks** to lay between stations, and a **visible train entity** riding them (currently
-  the haul is an abstracted travel timer — cargo arrives after the transit time).
-- The **sophisticated animated 3D models** from `MODELS.md` for every NeroLogistics block (connection-
-  aware ducts, rotating controller core, drone-port bays + flying drones, station loading arms, etc.),
-  with custom block-entity renderers and an animation-quality config.
-
-> Note: like cross-dimension shipping, an in-flight haul is **persisted** in the shared durable
-> shipment store — a haul in transit survives a server restart and resumes its timer.
+A dimension holds up to 65,536 pieces of track.
 
 ## See also
 

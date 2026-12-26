@@ -53,7 +53,7 @@ import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
  *   <li>Broadcast events carry dimensions and counts. Never a position, never an identity.</li>
  * </ul>
  *
- * <p><b>Schema version 1.</b> Bump {@link #SCHEMA_VERSION} whenever the shape of a section changes,
+ * <p><b>Schema version 3.</b> Bump {@link #SCHEMA_VERSION} whenever the shape of a section changes,
  * so a companion client can tell what it is parsing.
  *
  * @see NeroLogisticsLinkSnapshots
@@ -66,7 +66,7 @@ public final class NeroLogisticsLinkModule {
     public static final String MODULE_ID = NeroLogisticsCommon.MOD_ID;
 
     /** The snapshot schema revision. Bump on any change to a section's shape. */
-    public static final int SCHEMA_VERSION = 2;
+    public static final int SCHEMA_VERSION = 3;
 
     /** Section: what the storage network holds — drive bays, cell tiers and fill, aggregated totals. */
     public static final String SECTION_STORAGE = "storage";
@@ -82,6 +82,9 @@ public final class NeroLogisticsLinkModule {
 
     /** Section (schema 2): what the networks in reach can craft, and the orders they are working on. */
     public static final String SECTION_CRAFTING = "crafting";
+
+    /** Section (schema 3): Freight Trains under way from or to the train stations in reach. */
+    public static final String SECTION_TRAINS = "trains";
 
     /**
      * Action: set (or cycle) a rocket cargo port's shipping class. Online-required and reach-gated;
@@ -140,7 +143,7 @@ public final class NeroLogisticsLinkModule {
             LinkModuleInfo info = new LinkModuleInfo(MODULE_ID, NeroLogisticsCommon.MOD_VERSION,
                     SCHEMA_VERSION,
                     List.of(SECTION_STORAGE, SECTION_NETWORK, SECTION_SHIPMENTS, SECTION_DRONES,
-                            SECTION_CRAFTING),
+                            SECTION_CRAFTING, SECTION_TRAINS),
                     List.of(ACTION_SET_SHIPPING_CLASS, ACTION_REQUEST_CRAFT, ACTION_ACKNOWLEDGE_ALERT));
             // One provider and one handler cover the whole module; Core keys both on the module id.
             NeroLinkRegistry.registerSnapshotProvider(new NeroLogisticsLinkSnapshots(), info);

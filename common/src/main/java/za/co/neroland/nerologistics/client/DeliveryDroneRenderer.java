@@ -63,7 +63,8 @@ public class DeliveryDroneRenderer extends EntityRenderer<DeliveryDroneEntity, D
         poseStack.rotate(Axis.YP.rotationDegrees(state.ticks * 12.0F));
 
         RenderType renderType = this.model.renderType(TEXTURE);
-        collector.order(0).submitModel(this.model, state, poseStack, renderType, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+        collector.order(0).submitModel(this.model, state, poseStack, renderType, FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
+                state.outlineColor);
 
         poseStack.popPose();
         super.submit(state, poseStack, collector, cameraState);

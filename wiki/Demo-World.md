@@ -23,6 +23,8 @@ make a new one whenever you want a fresh copy.
 | Crafting on Request | A Pattern Encoder, a Pattern Crafter and a Machine Link on a furnace, all on the storage network | Open the terminal, press Craft and order a hopper |
 | Pattern Crafter | Iron arrives by drone, becomes iron blocks and flies on to storage | Open the crafter to see its pattern |
 | Sorting Ducts | Six goods on one duct line, let down into three chests by filters | Take a stack from a chest and it refills |
+| Freight Trains | Raw gold rides over a hill and across the path; logs run on a second line | Break the track ahead of a train, then lay it again |
+| Track Junction | Two lines share a track and part ways here | Use a Track Gauge on a station to read its route |
 
 ![Drones leaving their ports](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_drones.png)
 
@@ -34,5 +36,9 @@ make a new one whenever you want a fresh copy.
 
 ![The sorting ducts](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_sorting.png)
 
-See [Drone Ports](Drone-Ports.md), [Storage Network](Storage-Network.md), [Auto-Crafting](Auto-Crafting.md) and
+![A Freight Train on the hill](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_trains.png)
+
+![The Track Junction](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/demo/nerologistics_demo_junction.png)
+
+See [Trains](Trains.md), [Drone Ports](Drone-Ports.md), [Storage Network](Storage-Network.md), [Auto-Crafting](Auto-Crafting.md) and
 [Universal Duct & Native Storage](Universal-Duct-and-Storage.md) for how each part works.

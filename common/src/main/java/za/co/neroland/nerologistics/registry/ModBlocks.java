@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
 *///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 import za.co.neroland.nerologistics.NeroLogisticsCommon;
 import za.co.neroland.nerologistics.conduit.DroneHubBlock;
@@ -33,6 +34,8 @@ import za.co.neroland.nerologistics.conduit.TrainCargoInterfaceBlock;
 import za.co.neroland.nerologistics.conduit.TrainStationBlock;
 import za.co.neroland.nerologistics.conduit.WirelessCargoTerminalBlock;
 import za.co.neroland.nerologistics.dashboard.LogisticsDashboardBlock;
+import za.co.neroland.nerologistics.rail.FreightTrackBlock;
+import za.co.neroland.nerologistics.rail.TrackJunctionBlock;
 import za.co.neroland.nerologistics.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.nerologistics.storage.DriveBayBlock;
 import za.co.neroland.nerologistics.storage.StorageTerminalBlock;
@@ -85,7 +88,11 @@ public final class ModBlocks {
 
     // --- Stage 12: native trains -------------------------------------------
     public static final RegistryEntry<TrainStationBlock> TRAIN_STATION =
-            register("train_station", TrainStationBlock::new);
+            registerTube("train_station", TrainStationBlock::new);
+    public static final RegistryEntry<FreightTrackBlock> FREIGHT_TRACK =
+            registerTrack("freight_track", FreightTrackBlock::new);
+    public static final RegistryEntry<TrackJunctionBlock> TRACK_JUNCTION =
+            registerTrack("track_junction", TrackJunctionBlock::new);
 
     public static final RegistryEntry<ItemDuctBlock> ITEM_DUCT =
             registerTube("item_duct", ItemDuctBlock::new);
@@ -125,6 +132,27 @@ public final class ModBlocks {
     private static <B extends Block> RegistryEntry<B> registerTube(String name,
             Function<BlockBehaviour.Properties, B> factory) {
         return BLOCKS.register(name, key -> factory.apply(conduitProperties().noOcclusion().setId(key)));
+    }
+
+    /** Track: thin, walked through, quick to lift by hand, and popped off by a piston. */
+    private static <B extends Block> RegistryEntry<B> registerTrack(String name,
+            Function<BlockBehaviour.Properties, B> factory) {
+        return BLOCKS.register(name, key -> factory.apply(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(0.5F)
+                .noOcclusion()
+                .noCollision()
+                //? if >=26.3 {
+                .pushReaction(PushReaction.POPPED)
+                //?} else {
+                /*.pushReaction(PushReaction.DESTROY)
+                *///?}
+                //? if >=26.4 {
+                .sound(BlockSoundSets.METAL)
+                //?} else {
+                /*.sound(SoundType.METAL)
+                *///?}
+                .setId(key)));
     }
 
     private static BlockBehaviour.Properties conduitProperties() {

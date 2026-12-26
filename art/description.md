@@ -13,7 +13,7 @@ You know the wall of chests where nothing is where you left it? This is the cure
 - 🚁 **Send in the drones.** Give a Drone Port some drones and watch them carry goods across your base, no pipes needed.
 - 🧠 **Your base restocks itself.** Tell a Logistics Processor "keep 64 torches in this chest" and stop thinking about it.
 - 🛠️ **Order it, and your base makes it.** Punch recipes onto Pattern Cards, then ask for a hopper at the terminal. The network makes the planks, the chest and the ingots first, and can run your furnaces too.
-- 🚂 **Haul in bulk for free.** Train Stations move big loads between bases with no power and no track to lay.
+- 🚂 **Run a railway.** Train Stations move big loads between bases with no power. Lay Freight Track between them and a Freight Train carries twice as much, twice as fast, right past your window.
 - 🌋 **Ship between dimensions.** Launch cargo from the Overworld to the Nether, or to another planet if you play with Nerospace.
 
 ![Delivery drones carrying crates above a row of Drone Ports](https://raw.githubusercontent.com/Neroland/nerologistics/main/art/gallery/nerologistics_gallery_04_drone_courier_run.png)
@@ -24,7 +24,7 @@ You know the wall of chests where nothing is where you left it? This is the cure
 2. Run the ducts past your chests.
 3. Make two **1k Item Cells** and an **Item Duct**. One cell and the duct go into a **Storage Terminal**. Place it against your ducts, open it and search. It needs no power.
 4. Craft a **Drive Bay**, connect it to the ducts and slot in your second cell for extra room.
-5. Need to supply a far-off mine? Craft two **Train Stations**, sneak and right-click to set one to load and one to unload, and fill the first.
+5. Need to supply a far-off mine? Craft two **Train Stations**, sneak and right-click to set one to load and one to unload, and fill the first. Lay **Freight Track** between them when you want it faster.
 
 ## Even better together
 

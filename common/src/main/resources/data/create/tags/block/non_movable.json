@@ -10,6 +10,8 @@
     "nerologistics:drone_port",
     "nerologistics:wireless_cargo_terminal",
     "nerologistics:train_station",
-    "nerologistics:rocket_cargo_port"
+    "nerologistics:rocket_cargo_port",
+    "nerologistics:freight_track",
+    "nerologistics:track_junction"
   ]
 }

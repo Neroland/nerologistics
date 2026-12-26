@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.nerolandcore.sideconfig.SideMode;
 import za.co.neroland.nerolandcore.storage.CreativeItemStoreBlockEntity;
@@ -45,11 +46,16 @@ import za.co.neroland.nerologistics.conduit.LogisticsProcessorBlockEntity;
 import za.co.neroland.nerologistics.conduit.MachineLinkBlock;
 import za.co.neroland.nerologistics.conduit.MachineLinkBlockEntity;
 import za.co.neroland.nerologistics.conduit.RocketCargoPortBlockEntity;
+import za.co.neroland.nerologistics.conduit.TrainStationBlockEntity;
 import za.co.neroland.nerologistics.craft.ShowcaseCards;
 import za.co.neroland.nerologistics.dashboard.LogisticsMetrics;
 import za.co.neroland.nerologistics.dashboard.ShippingReport;
 import za.co.neroland.nerologistics.entity.DeliveryDroneEntity;
+import za.co.neroland.nerologistics.entity.FreightTrainEntity;
+import za.co.neroland.nerologistics.rail.FreightTrackBlock;
+import za.co.neroland.nerologistics.rail.TrackRoute;
 import za.co.neroland.nerologistics.registry.ModBlocks;
+import za.co.neroland.nerologistics.registry.ModEntities;
 import za.co.neroland.nerologistics.registry.ModItems;
 import za.co.neroland.nerologistics.storage.DriveBayBlockEntity;
 import za.co.neroland.nerologistics.storage.StorageCellItem;
@@ -74,7 +80,7 @@ public final class NeroLogisticsCommands {
             "universal_duct", "item_storage",
             "drive_bay", "storage_terminal", "logistics_processor",
             "auto_crafter", "buffer",
-            "drone_port", "train_station",
+            "drone_port", "train_station", "freight_track", "track_junction",
             // Legacy (Stage 1–5)
             "item_duct", "fluid_duct", "energy_cable",
             "wireless_cargo_terminal", "storage_request_terminal", "train_cargo_interface",
@@ -95,7 +101,9 @@ public final class NeroLogisticsCommands {
             "Ghost a 3×3 recipe — crafts from network stock, needs energy",
             "Keep-stocked or passive cache — set a target level in its GUI",
             "Name it, add Drone items — flies cargo to the matching port",
-            "Bulk same-dimension haul between two named stations",
+            "Hauls in bulk to the nearest unload station — lay Freight Track between them for trains",
+            "Laid track turns and climbs by itself — touch a Train Station's side to join it",
+            "Joins track on all four sides — trains take the shortest way",
             "Item-only conduit (legacy) — 9-slot whitelist per duct",
             "Fluid-only conduit (legacy)",
             "Moves Neroland Energy between machines",
@@ -116,7 +124,7 @@ public final class NeroLogisticsCommands {
     private static final String[] ITEM_SHOWCASE = {
             "nerologistics:drone", "nerologistics:hyperspeed_card", "nerolandcore:configurator",
             "nerologistics:wireless_terminal", "nerologistics:item_cell_64k", "nerologistics:fluid_cell_128b",
-            "nerologistics:blank_pattern_card", "nerologistics:pattern_card"
+            "nerologistics:blank_pattern_card", "nerologistics:pattern_card", "nerologistics:track_gauge"
     };
 
     /** One-line usage hint per {@link #ITEM_SHOWCASE} entry (same order). */
@@ -128,14 +136,15 @@ public final class NeroLogisticsCommands {
             "Item storage for the Drive Bay — sneak-use to partition/prioritise",
             "Fluid storage for the Drive Bay",
             "Goes into a Pattern Encoder",
-            "One recipe for a Pattern Crafter or a Machine Link"
+            "One recipe for a Pattern Crafter or a Machine Link",
+            "Use it on a Train Station — shows the route's length, or where the track is broken"
     };
 
     /** Blocks between adjacent displays (5 empty blocks of breathing room → a 6-block stride). */
     private static final int SPACING = 6;
 
     /** Depth (+Z) of the gallery floor/clear region — covers all demo rows. */
-    private static final int DEPTH = 42;
+    private static final int DEPTH = 52;
 
     private NeroLogisticsCommands() {
     }
@@ -324,13 +333,17 @@ public final class NeroLogisticsCommands {
         // CRAFTING ON REQUEST (open the Storage Terminal's Craft tab and order a hopper).
         buildCraftingDemo(level, bx, fy, bz + 39);
 
+        // FREIGHT TRAINS (live — a loop of track with a hill and a junction between two stations).
+        buildTrainDemo(level, bx, fy, bz + 44);
+
         source.sendSuccess(() -> Component.literal(
                 "Built the NeroLogistics gallery: every block with a usage hint under its name, the item "
                 + "components, and live lines for each network — Energy, Items, Fluid (right-click the "
                 + "source with a water bucket), the legacy Request Terminal, the Storage network "
                 + "(Drive Bay + Storage Terminal), the Logistics Processor, Rocket shipping (a stalled "
-                + "cargo port with a processor stall alarm — right-click the port to pick a destination) and "
-                + "Crafting on request (order a hopper on the terminal's Craft tab). "
+                + "cargo port with a processor stall alarm — right-click the port to pick a destination), "
+                + "Crafting on request (order a hopper on the terminal's Craft tab) and Freight trains "
+                + "(break the track to see a train wait). "
                 + "Try /nerologistics shipping and /nerologistics privacy."), false);
         return 1;
     }
@@ -421,6 +434,88 @@ public final class NeroLogisticsCommands {
                 "Crafting on request — open the Storage Terminal, pick the Craft tab and order a hopper"));
     }
 
+    /**
+     * The train row at {@code z}: an endless store feeds a load station, and Freight Track leads over a hill, round two
+     * curves and back past a junction to an unload station that empties into a Trash Can.
+     */
+    private static void buildTrainDemo(ServerLevel level, int bx, int fy, int z) {
+        int y = fy + 1;
+        BlockPos store = new BlockPos(bx, y, z);
+        level.setBlockAndUpdate(store, coreBlock("creative_item_store").defaultBlockState());
+        preloadItemStore(level, store, new ItemStack(Items.RAW_COPPER));
+        level.setBlockAndUpdate(store.east(), ModBlocks.ITEM_DUCT.get().defaultBlockState());
+        station(level, store.east(2), false);
+        if (level.getBlockEntity(store.east()) instanceof AbstractConduitBlockEntity in) {
+            in.setFaceMode(Direction.WEST, SideMode.INPUT);
+            in.setFaceMode(Direction.EAST, SideMode.OUTPUT);
+        }
+
+        int far = bx + 28;
+        int back = z + 6;
+        for (int x = bx + 3; x < far; x++) {
+            int climb = Math.max(0, 3 - Math.abs(x - (bx + 14)) / 2);
+            for (int i = 0; i < climb; i++) {
+                level.setBlockAndUpdate(new BlockPos(x, y + i, z), Blocks.SMOOTH_STONE.defaultBlockState());
+            }
+        }
+        for (int x = bx + 3; x < far; x++) {
+            int climb = Math.max(0, 3 - Math.abs(x - (bx + 14)) / 2);
+            track(level, new BlockPos(x, y + climb, z), Direction.EAST);
+        }
+        for (int gz = z; gz < back; gz++) {
+            track(level, new BlockPos(far, y, gz), Direction.SOUTH);
+        }
+        for (int x = far; x > bx + 2; x--) {
+            if (x == bx + 20) {
+                level.setBlockAndUpdate(new BlockPos(x, y, back), ModBlocks.TRACK_JUNCTION.get().defaultBlockState());
+            } else {
+                track(level, new BlockPos(x, y, back), Direction.WEST);
+            }
+        }
+        // A siding with a train standing on it.
+        for (int gz = back - 1; gz > z + 1; gz--) {
+            track(level, new BlockPos(bx + 20, y, gz), Direction.NORTH);
+        }
+        for (int i = 0; i < 3; i++) {
+            FreightTrainEntity vehicle = new FreightTrainEntity(ModEntities.FREIGHT_TRAIN.get(), level);
+            if (i == 0) {
+                vehicle.asLocomotive();
+            } else {
+                vehicle.asCar(FreightTrainEntity.MAX_CRATES / i);
+            }
+            vehicle.follow(TrackRoute.onRail(new BlockPos(bx + 20, y, z + 2)).add(0.0D, 0.0D, i * 1.25D),
+                    new Vec3(0.0D, 0.0D, -1.0D), false);
+            vehicle.standStill();
+            level.addFreshEntity(vehicle);
+        }
+
+        BlockPos unload = new BlockPos(bx + 2, y, back);
+        station(level, unload, true);
+        level.setBlockAndUpdate(unload.west(), ModBlocks.ITEM_DUCT.get().defaultBlockState());
+        level.setBlockAndUpdate(unload.west(2), coreBlock("trash_can").defaultBlockState());
+        if (level.getBlockEntity(unload.west()) instanceof AbstractConduitBlockEntity out) {
+            out.setFaceMode(Direction.EAST, SideMode.INPUT);
+            out.setFaceMode(Direction.WEST, SideMode.OUTPUT);
+        }
+        label(level, new BlockPos(bx + 2, fy + 3, z), Component.literal(
+                "Freight trains — break the track ahead of one and lay it again: it waits, then goes on"));
+    }
+
+    private static void station(ServerLevel level, BlockPos pos, boolean unload) {
+        level.setBlockAndUpdate(pos, ModBlocks.TRAIN_STATION.get().defaultBlockState());
+        if (level.getBlockEntity(pos) instanceof TrainStationBlockEntity station) {
+            station.setLine("Gallery");
+            if (unload) {
+                station.cycleMode();
+            }
+        }
+    }
+
+    /** Lays one piece of track the way a player looking along {@code facing} would. */
+    private static void track(ServerLevel level, BlockPos pos, Direction facing) {
+        level.setBlockAndUpdate(pos, FreightTrackBlock.shaped(level, pos, facing));
+    }
+
     /** A source → conduit ×3 → sink line at y+1 starting at (x, z), returning the source position. */
     private static BlockPos demoLine(ServerLevel level, int x, int fy, int z, String source, String conduit,
             String sink) {
@@ -490,10 +585,13 @@ public final class NeroLogisticsCommands {
         for (DeliveryDroneEntity drone : level.getEntitiesOfClass(DeliveryDroneEntity.class, box.inflate(64))) {
             drone.discard();
         }
+        for (FreightTrainEntity vehicle : level.getEntitiesOfClass(FreightTrainEntity.class, box.inflate(4))) {
+            vehicle.discard();
+        }
         BlockState air = Blocks.AIR.defaultBlockState();
         int cleared = 0;
         for (int gx = -1; gx <= spanX + 1; gx++) {
-            for (int gy = 0; gy <= 4; gy++) {
+            for (int gy = 4; gy >= 0; gy--) { // from the top, so track is not left without its ground
                 for (int gz = -1; gz <= DEPTH; gz++) {
                     BlockPos pos = new BlockPos(bx + gx, fy + gy, bz + gz);
                     if (!level.getBlockState(pos).isAir()) {

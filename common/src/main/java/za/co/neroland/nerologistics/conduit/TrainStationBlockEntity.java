@@ -1,7 +1,10 @@
 package za.co.neroland.nerologistics.conduit;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -14,7 +17,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -23,6 +25,8 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
 import za.co.neroland.nerologistics.network.TrainStationRegistry;
+import za.co.neroland.nerologistics.rail.RailNetwork;
+import za.co.neroland.nerologistics.rail.TrackRoute;
 import za.co.neroland.nerologistics.registry.ModBlockEntities;
 import za.co.neroland.nerologistics.ship.ShipmentManager;
 
@@ -38,15 +42,21 @@ import za.co.neroland.nerologistics.ship.ShipmentManager;
  * on arrival — an in-flight haul survives a server restart. Sneak-click toggles load/unload. Right-click
  * opens a vanilla double-chest GUI (no custom menu/screen).
  *
- * <p><b>Visual follow-up:</b> physical rail blocks, a visible train entity riding them, and the animated
- * 3D models from MODELS.md are a separate Stage-12 art pass. <b>Create</b> trains remain supported via the
+ * <p><b>Track.</b> When Freight Track joins the station to an unload station on its line, a Freight Train carries the
+ * haul along it: the whole buffer instead of half of it, twice as fast, and as far as the track goes. Without track
+ * everything works as described above. <b>Create</b> trains remain supported via the
  * existing {@link TrainCargoInterfaceBlockEntity}.
  */
 public class TrainStationBlockEntity extends AbstractTerminalBlockEntity implements MenuProvider {
 
     public enum Mode {
         LOAD,
-        UNLOAD
+        UNLOAD;
+
+        /** What a station in this mode trades with. */
+        public Mode other() {
+            return this == LOAD ? UNLOAD : LOAD;
+        }
     }
 
     public static final int SLOTS = 54;
@@ -54,6 +64,13 @@ public class TrainStationBlockEntity extends AbstractTerminalBlockEntity impleme
     private Mode mode = Mode.LOAD;
     private String line = "";
     private boolean joined;
+
+    // The last route found, kept until the track or the stations around it change.
+    private int routeVersion = -1;
+    private List<BlockPos> routeStarts = List.of();
+    private Set<BlockPos> routeEnds = Set.of();
+    @Nullable
+    private TrackRoute route;
 
     public TrainStationBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.TRAIN_STATION.get(), pos, state, SLOTS, 0, 0);
@@ -154,11 +171,15 @@ public class TrainStationBlockEntity extends AbstractTerminalBlockEntity impleme
         if (server == null || ShipmentManager.atCapacity(server)) {
             return;
         }
-        BlockPos dest = findUnloadStation(level, pos);
+        List<TrainStationBlockEntity> stations = partners(level, Mode.UNLOAD);
+        if (stations.isEmpty() || haulByTrack(level, pos, stations)) {
+            return;
+        }
+        BlockPos dest = nearestInRange(pos, stations);
         if (dest == null) {
             return;
         }
-        List<ItemStack> payload = collectPayload();
+        List<ItemStack> payload = collectPayload(NeroLogisticsConfig.trainBulkPerTrip());
         if (payload.isEmpty()) {
             return;
         }
@@ -166,12 +187,53 @@ public class TrainStationBlockEntity extends AbstractTerminalBlockEntity impleme
         int transit = (int) Math.max(NeroLogisticsConfig.trainMinTransitTicks(),
                 Math.min((long) (distance * NeroLogisticsConfig.trainTicksPerBlock()), 1_728_000L));
         ShipmentManager.ship(server, payload, level.dimension(), pos, level.dimension(), dest, transit);
+        TrainStationBlock.lowerArm(level, pos);
         setChanged();
     }
 
+    /** Sends a Freight Train to the station with the shortest track, or answers false when no track joins one. */
+    private boolean haulByTrack(ServerLevel level, BlockPos pos, List<TrainStationBlockEntity> stations) {
+        List<BlockPos> starts = RailNetwork.beside(level, pos);
+        if (starts.isEmpty()) {
+            return false;
+        }
+        Map<BlockPos, BlockPos> ends = new HashMap<>();
+        for (TrainStationBlockEntity station : stations) {
+            for (BlockPos end : RailNetwork.beside(level, station.getBlockPos())) {
+                ends.putIfAbsent(end, station.getBlockPos());
+            }
+        }
+        if (ends.isEmpty()) {
+            return false;
+        }
+        int version = RailNetwork.graph(level).version();
+        if (version != this.routeVersion || !starts.equals(this.routeStarts) || !ends.keySet().equals(this.routeEnds)) {
+            this.route = RailNetwork.route(level, starts, ends.keySet());
+            this.routeVersion = RailNetwork.graph(level).version();
+            this.routeStarts = starts;
+            this.routeEnds = Set.copyOf(ends.keySet());
+        }
+        if (this.route == null) {
+            return false;
+        }
+        List<ItemStack> payload = collectPayload(NeroLogisticsConfig.trackedBulkPerTrip());
+        if (!payload.isEmpty()) {
+            ShipmentManager.shipByTrack(level, payload, pos, ends.get(this.route.block(this.route.end())), this.route,
+                    travelTicks(this.route));
+            TrainStationBlock.lowerArm(level, pos);
+            setChanged();
+        }
+        return true;
+    }
+
+    /** How long a Freight Train takes for {@code route}. */
+    public static long travelTicks(TrackRoute route) {
+        return Math.max(NeroLogisticsConfig.trainMinTransitTicks(),
+                (long) route.end() * NeroLogisticsConfig.trackedTicksPerBlock());
+    }
+
     /** Take up to the per-trip bulk limit of non-empty stacks out of the buffer. */
-    private List<ItemStack> collectPayload() {
-        int limit = NeroLogisticsConfig.trainBulkPerTrip();
+    private List<ItemStack> collectPayload(int limit) {
         List<ItemStack> payload = new ArrayList<>();
         for (int i = 0; i < getContainerSize() && payload.size() < limit; i++) {
             ItemStack stack = getItem(i);
@@ -183,30 +245,36 @@ public class TrainStationBlockEntity extends AbstractTerminalBlockEntity impleme
         return payload;
     }
 
-    @Nullable
-    private BlockPos findUnloadStation(ServerLevel level, BlockPos pos) {
-        boolean named = !this.line.isEmpty();
-        long rangeSq = (long) NeroLogisticsConfig.trainMaxRange() * NeroLogisticsConfig.trainMaxRange();
-        BlockPos best = null;
-        double bestDist = Double.MAX_VALUE;
+    /** The loaded stations this one trades with: those in {@code wanted} mode, on the same line when it has a name. */
+    public List<TrainStationBlockEntity> partners(ServerLevel level, Mode wanted) {
+        List<TrainStationBlockEntity> out = new ArrayList<>();
         for (BlockPos candidate : TrainStationRegistry.membersOf(level)) {
-            if (candidate.equals(pos)) {
+            if (candidate.equals(this.worldPosition)
+                    || !(level.getBlockEntity(candidate) instanceof TrainStationBlockEntity station)
+                    || station.mode != wanted) {
                 continue;
             }
-            double distSq = pos.distSqr(candidate);
-            if (distSq > rangeSq || distSq >= bestDist) {
-                continue;
+            // The load station decides: one without a name ships to any station.
+            String asked = wanted == Mode.UNLOAD ? this.line : station.line;
+            String offered = wanted == Mode.UNLOAD ? station.line : this.line;
+            if (asked.isEmpty() || asked.equalsIgnoreCase(offered)) {
+                out.add(station);
             }
-            BlockEntity be = level.getBlockEntity(candidate);
-            if (!(be instanceof TrainStationBlockEntity station) || station.mode != Mode.UNLOAD) {
-                continue;
-            }
-            if (named && !this.line.equalsIgnoreCase(station.line)) {
-                continue;
-            }
-            best = candidate;
-            bestDist = distSq;
         }
-        return best;
+        return out;
+    }
+
+    @Nullable
+    private static BlockPos nearestInRange(BlockPos pos, List<TrainStationBlockEntity> stations) {
+        double best = (double) NeroLogisticsConfig.trainMaxRange() * NeroLogisticsConfig.trainMaxRange();
+        BlockPos nearest = null;
+        for (TrainStationBlockEntity station : stations) {
+            double distance = pos.distSqr(station.getBlockPos());
+            if (distance <= best && (nearest == null || distance < best)) {
+                nearest = station.getBlockPos();
+                best = distance;
+            }
+        }
+        return nearest;
     }
 }

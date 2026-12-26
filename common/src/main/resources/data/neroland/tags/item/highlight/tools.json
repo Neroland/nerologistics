@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "nerologistics:track_gauge",
     "nerologistics:wireless_terminal"
   ]
 }

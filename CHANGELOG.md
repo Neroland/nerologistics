@@ -5,6 +5,35 @@ All notable changes to **NeroLogistics** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.0] - 2026-12-26
+
+### Added
+
+- Freight Track, which shapes its own curves and slopes as you lay it, and Track Junctions, where lines branch and cross.
+- Freight Trains. When track joins a load station to an unload station, a locomotive and its cargo cars carry the haul:
+  up to 54 stacks a trip instead of 27, twice as fast, over up to 8,192 blocks of track. The crates on the cars show how
+  full the train is.
+- A train stops at broken track and waits up to 2 minutes for a repair, then its cargo finishes the trip by timer.
+- The Track Gauge: use it on a station to read the length of its route or the spot where the track is broken, or on two
+  pieces of track to measure between them.
+- Server settings `trackedTicksPerBlock`, `trackedBulkPerTrip`, `trainWaitTicks`, `showTrains` and `maxVisibleTrains`.
+- Trains on the map follow their track, and a waiting train shows as stalled.
+- The NeroLink module shows the trains near you (schema 3).
+- A railway in the demo world, and a train line in `/nerologistics gallery`.
+
+### Changed
+
+- The Train Station has a new model, with a loading arm that moves when a haul leaves. Stations and hauls without track
+  work as before.
+- Create's contraptions leave Freight Track and Track Junctions where they are.
+- Requires Neroland Core 1.38.0.
+- Builds against Nerospace 2.22.0.
+
+### Fixed
+
+- Delivery drones no longer have a white outline on Minecraft 26.3 and newer.
+- Crash reports no longer blame NeroLogistics for another mod's broken mixin.
+
 ## [0.18.0] - 2026-12-25
 
 ### Added

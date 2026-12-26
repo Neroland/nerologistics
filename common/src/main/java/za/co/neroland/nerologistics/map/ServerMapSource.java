@@ -15,9 +15,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
+import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
 import za.co.neroland.nerologistics.entity.DeliveryDroneEntity;
 import za.co.neroland.nerologistics.network.DronePortRegistry;
 import za.co.neroland.nerologistics.network.TrainStationRegistry;
+import za.co.neroland.nerologistics.rail.TrainRun;
 import za.co.neroland.nerologistics.ship.CargoManifest;
 import za.co.neroland.nerologistics.ship.ShipmentState;
 
@@ -49,11 +51,15 @@ final class ServerMapSource implements NeroLogisticsMapSource {
         if (stations.isEmpty()) {
             return List.of();
         }
+        long now = server.overworld().getGameTime();
+        int wait = NeroLogisticsConfig.trainWaitTicks();
         List<Route> out = new ArrayList<>();
         for (CargoManifest manifest : ShipmentState.cached(server).snapshot()) {
             if (dimension.equals(manifest.fromDim()) && dimension.equals(manifest.destDim())
                     && stations.contains(manifest.fromPos())) {
-                out.add(new Route(manifest.fromPos(), manifest.destPos()));
+                out.add(manifest.run().map(run -> new Route(manifest.fromPos(), manifest.destPos(),
+                        run.route().corners(), run.phase(now, wait) == TrainRun.Phase.WAITING))
+                        .orElseGet(() -> new Route(manifest.fromPos(), manifest.destPos())));
             }
         }
         return out;

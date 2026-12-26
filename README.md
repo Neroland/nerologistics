@@ -2,21 +2,21 @@
 
 > Part of the **Neroland** sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
-**Status:** in development — version `0.18.0`. Ships the Network Controller, Universal Duct, energy cables, item storage (incl. 54-slot storage block), the digital storage network, auto-crafting and crafting on request (Pattern Cards, Machine Links and the terminal's Craft tab), buffers, the logistics processor, drone ports, logistics trains, rocket cargo ports — real Nerospace cargo flights when Nerospace 1.3.0+ is installed, standalone stub routes otherwise — and chat-report dashboards. Key follow-ups: Forge capability wiring, the live dashboard GUI.
+**Status:** in development — version `0.19.0`. Ships the Network Controller, Universal Duct, energy cables, item storage (incl. 54-slot storage block), the digital storage network, auto-crafting and crafting on request (Pattern Cards, Machine Links and the terminal's Craft tab), buffers, the logistics processor, drone ports, train stations with Freight Track and Freight Trains, rocket cargo ports — real Nerospace cargo flights when Nerospace 1.3.0+ is installed, standalone stub routes otherwise — and chat-report dashboards. Key follow-ups: Forge capability wiring, the live dashboard GUI.
 
 **Nerospace (optional):** built against Nerospace `1.3.0` (`compileOnly`). Until that tag publishes to GitHub Packages, run `./gradlew publishToMavenLocal` in `../nerospace` before building. See [docs/NEROSPACE-ROUTE-INTEGRATION.md](docs/NEROSPACE-ROUTE-INTEGRATION.md).
 
 **NeroQuests (optional):** the jar carries a quest pack — chapter "Supply Lines", 15 quests — that shows up in the quest book when NeroQuests is installed and is inert data otherwise (no dependency). Quest rewards can unlock a cosmetic dashboard badge and a saved cell-preset slot; see [`PRIVACY.md`](PRIVACY.md) for what that stores.
 
-**NeroLink (optional):** NeroLogistics registers a link module with Neroland Core's link API, so a NeroLink companion app can show the storage, conduit networks, rocket shipments and drone ports around the player — scoped to their own dimension within 128 blocks while they are online, never a server-wide roster — plus two safe actions (set a nearby cargo port's shipping class, acknowledge your own alert). Off with `enableLinkModule=false`; see [wiki/Link-Module.md](wiki/Link-Module.md).
+**NeroLink (optional):** NeroLogistics registers a link module with Neroland Core's link API, so a NeroLink companion app can show the storage, conduit networks, rocket shipments, Freight Trains and drone ports around the player — scoped to their own dimension within 128 blocks while they are online, never a server-wide roster — plus two safe actions (set a nearby cargo port's shipping class, acknowledge your own alert). Off with `enableLinkModule=false`; see [wiki/Link-Module.md](wiki/Link-Module.md).
 
 ## Build targets
 
 - **Minecraft 1.20.x.** Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
-  Use the matching Neroland Core build at version 1.37.4 or newer (below 2.0).
+  Use the matching Neroland Core build at version 1.38.0 or newer (below 2.0).
 - **Fabric, Forge and NeoForge** also support Minecraft 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8,
   1.21.9–1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1.
-- **Requires Neroland Core 1.37.4 or newer** (below 2.0).
+- **Requires Neroland Core 1.38.0 or newer** (below 2.0).
 - **Java:** 25
 - Mod id: `nerologistics` · package `za.co.neroland.nerologistics`
 

@@ -37,6 +37,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -45,6 +46,7 @@ import za.co.neroland.nerolandcore.demo.DemoClient;
 import za.co.neroland.nerolandcore.demo.DemoLayout;
 import za.co.neroland.nerolandcore.demo.DemoPickerScreen;
 import za.co.neroland.nerolandcore.demo.DemoRegistry;
+import za.co.neroland.nerologistics.entity.FreightTrainEntity;
 
 /**
  * DEV ONLY: opens the game, goes through Singleplayer, <b>Nero Mods Demo</b> and the picker with every exhibit ticked,
@@ -132,6 +134,12 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
                 }
             }
             hold(context, camera, target, s.has("settleTicks") ? s.get("settleTicks").getAsInt() : 60);
+            if (s.has("until")) {
+                Vec3 place = origin.add(vec(s.getAsJsonArray("until")));
+                for (int i = 0; i < 400 && !context.computeOnClient(mc -> trainNear(mc, place)); i++) {
+                    hold(context, camera, target, 1);
+                }
+            }
             if (s.has("open")) {
                 BlockPos pos = BlockPos.containing(origin.add(vec(s.getAsJsonArray("open"))));
                 context.runOnClient(mc -> mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND,
@@ -158,6 +166,17 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
                 context.waitTicks(5);
             }
         }
+    }
+
+    /** Whether a train's locomotive is passing {@code place}. */
+    private static boolean trainNear(Minecraft mc, Vec3 place) {
+        for (Entity entity : mc.level.entitiesForRendering()) {
+            if (entity instanceof FreightTrainEntity train && train.isLocomotive()
+                    && train.position().distanceTo(place) < 1.5D) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Left clicks at places inside the open screen's centred {@code panel} (width, height), one after another. */
