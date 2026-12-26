@@ -5,6 +5,20 @@ All notable changes to **NeroLogistics** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.1] - 2026-12-26
+
+### Changed
+
+- Requires Neroland Core 1.38.1.
+- Updated the Neroland build plugins to 0.6.2.
+- Builds against Nerospace 2.23.0 and NeoForge 26.4.1.7-beta.
+
+### Fixed
+
+- The hint on the Drone Port screen no longer runs over the slots and out of the panel.
+- The item, fluid and network hooks are looked up while the game starts. Before, the first lookup could happen in the
+  middle of play and stop a server whose mod files had been replaced while it was running.
+
 ## [0.19.0] - 2026-12-26
 
 ### Added

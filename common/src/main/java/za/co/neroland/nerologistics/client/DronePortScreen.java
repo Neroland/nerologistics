@@ -3,6 +3,7 @@ package za.co.neroland.nerologistics.client;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
@@ -28,6 +29,10 @@ public class DronePortScreen extends AbstractContainerScreen<DronePortMenu> {
     /** Slots 9–15 (after the 9 cargo slots) are the drone + upgrade configuration wells. */
     private static final int CONFIG_START = 9;
     private static final int CONFIG_END = 16;
+
+    /** The hint wraps in the gap between the configuration wells and the inventory label: two lines fit. */
+    private static final int HINT_Y = 65;
+    private static final int HINT_LAST_Y = 74;
 
     public DronePortScreen(DronePortMenu menu, Inventory playerInventory, Component title) {
         //? if >=26.1 {
@@ -107,8 +112,15 @@ public class DronePortScreen extends AbstractContainerScreen<DronePortMenu> {
     *///?}
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
-        extractor.text(this.font, Component.translatable("block.nerologistics.drone_port.hint"),
-                8, 36, SUBTLE, false);
+        int y = HINT_Y;
+        for (FormattedCharSequence line : this.font.split(Component.translatable("block.nerologistics.drone_port.hint"),
+                this.imageWidth - 16)) {
+            if (y > HINT_LAST_Y) {
+                break;
+            }
+            extractor.text(this.font, line, 8, y, SUBTLE, false);
+            y += 9;
+        }
         extractor.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, SUBTLE, false);
     }
 
