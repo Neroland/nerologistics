@@ -11,7 +11,7 @@
   logistics network); add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerologistics`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerologistics`. Author: **Neroland**.
-- Version: **0.19.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.38.0). 0.19.0 adds
+- Version: **0.19.1** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.38.1). 0.19.0 adds
   **Freight Track and trains** (`rail/`): pure `RailGraph` (the saved track map, `RailData`, per dimension), `TrackLayout`
   (curves and slopes), `TrackRoute` and `TrainRun` (the timetable, saved on the `CargoManifest`); `RailNetwork` keeps the
   map in step with loaded chunks (`getChunkNow` only, never loads one) and `TrainHauls` draws the unsaved
