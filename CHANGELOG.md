@@ -32,7 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Requires Neroland Core 1.38.1.
 - Updated the Neroland build plugins to 0.6.2.
-- Builds against Nerospace 2.23.0 and NeoForge 26.4.1.7-beta.
+- Builds against Nerospace 2.23.1 and NeoForge 26.4.1.7-beta.
 
 ### Fixed
 
