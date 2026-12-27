@@ -80,6 +80,7 @@ See [Drone Ports](Drone-Ports.md).
 - **`trackedTicksPerBlock`** (default `1`) — ticks a Freight Train takes per block of track.
 - **`trackedBulkPerTrip`** (default `54`) — max buffer slots hauled per trip when track joins the two stations.
 - **`trainWaitTicks`** (default `2400`) — ticks a train waits at broken track before its cargo goes on by timer.
+- **`colonyFreight`** (default `true`) — lets colonies send their trade by train between stations on their own ground.
 - **`showTrains`** (default `true`) — draw Freight Trains near players; hauls run the same without them.
 - **`maxVisibleTrains`** (default `16`) — most Freight Trains drawn at once in one dimension.
 

@@ -57,6 +57,28 @@ A train stops at the gap and waits for up to 2 minutes. Lay the missing piece an
 leaves the track and its cargo finishes the trip by timer, at the slower speed. Until the track is whole again, the
 station sends its loads the way it does without track.
 
+## Colony trade
+
+With NeroColonies 1.10.0 or newer, a trade lane between two colonies can go by train.
+
+1. Place a **Train Station** on the ground of each colony, in the same dimension.
+2. Join them with track for the faster trip, or leave the track out and stay within 2,048 blocks.
+3. Leave both stations without a name, or give both the same name. A station without a name sends to every station; a
+   station with a name sends only to its own line.
+
+That is all. The colonies find the stations and load the goods themselves.
+
+- A station serves colonies in both directions, whether it is set to load or to unload. That setting is for its own
+  buffer, and colony goods never go through the buffer or into your storage.
+- A trip takes the same time and holds as many stacks as an ordinary haul, and it needs no power. On track you see a
+  Freight Train, and it waits at a gap like any other.
+- The goods wait at the far end until the colony there collects them. If the station at either end is gone when the train
+  would arrive, they go back to the colony that sent them.
+- A station is known from the first time it is loaded, and from then on trade continues while nobody is near.
+- Use the Track Gauge on a station to see how many colony loads are on their way from or to it.
+
+Server owners can turn this off with `colonyFreight`. Loads already under way still finish their trip.
+
 ## Track Gauge
 
 The **Track Gauge** (three copper ingots, a compass and a piece of Freight Track) tells you what a line is doing.
@@ -88,6 +110,7 @@ With a Neroland map mod installed, a train near you is drawn along its track, an
 | `trackedTicksPerBlock` | `1` | Ticks per block of track. |
 | `trackedBulkPerTrip` | `54` | Most stacks per trip by train. |
 | `trainWaitTicks` | `2400` | How long a train waits at broken track. |
+| `colonyFreight` | `true` | Lets colonies trade by train between stations on their own ground. |
 | `showTrains` | `true` | Draws trains near players. Hauls run the same without them. |
 | `maxVisibleTrains` | `16` | Most trains drawn at once in one dimension. |
 

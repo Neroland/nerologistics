@@ -8,9 +8,9 @@ import net.minecraft.server.MinecraftServer;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
+import za.co.neroland.nerologistics.rail.TrainHauls;
 import za.co.neroland.nerologistics.rail.TrainRun;
 import za.co.neroland.nerologistics.ship.CargoManifest;
-import za.co.neroland.nerologistics.ship.ShipmentState;
 
 /**
  * The {@code trains} section: hauls under way on Freight Track from or to a train station in the requester's reach. It
@@ -31,7 +31,7 @@ final class NeroLogisticsLinkTrains {
         }
         long now = server.overworld().getGameTime();
         int wait = NeroLogisticsConfig.trainWaitTicks();
-        for (CargoManifest manifest : ShipmentState.cached(server).snapshot()) {
+        for (CargoManifest manifest : TrainHauls.underWay(server)) {
             if (trains.size() >= MAX_TRAINS) {
                 return;
             }

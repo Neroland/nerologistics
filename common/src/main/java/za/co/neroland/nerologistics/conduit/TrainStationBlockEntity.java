@@ -24,9 +24,11 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
+import za.co.neroland.nerologistics.freight.FreightDesk;
 import za.co.neroland.nerologistics.network.TrainStationRegistry;
 import za.co.neroland.nerologistics.rail.RailNetwork;
 import za.co.neroland.nerologistics.rail.TrackRoute;
+import za.co.neroland.nerologistics.rail.TrainTimes;
 import za.co.neroland.nerologistics.registry.ModBlockEntities;
 import za.co.neroland.nerologistics.ship.ShipmentManager;
 
@@ -93,6 +95,9 @@ public class TrainStationBlockEntity extends AbstractTerminalBlockEntity impleme
     public void setLine(String line) {
         this.line = line == null ? "" : line;
         setChanged();
+        if (this.joined && this.level instanceof ServerLevel serverLevel) {
+            FreightDesk.cached(serverLevel.getServer()).station(serverLevel.dimension(), this.worldPosition, this.line);
+        }
     }
 
     @Override
@@ -146,12 +151,24 @@ public class TrainStationBlockEntity extends AbstractTerminalBlockEntity impleme
         }
     }
 
+    //? if >=1.21.5 {
+    /** The station is broken, not just unloaded: colony freight can't use it any more. */
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        if (this.level instanceof ServerLevel serverLevel) {
+            FreightDesk.cached(serverLevel.getServer()).stationGone(serverLevel.dimension(), pos);
+        }
+    }
+    //?}
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, TrainStationBlockEntity be) {
         if (level.isClientSide() || !(level instanceof ServerLevel serverLevel)) {
             return;
         }
         if (!be.joined) {
             TrainStationRegistry.onPlaced(level, pos);
+            FreightDesk.cached(serverLevel.getServer()).station(serverLevel.dimension(), pos, be.line);
             be.joined = true;
         }
         if (!NeroLogisticsConfig.enableTrains() || be.mode != Mode.LOAD) {
@@ -183,10 +200,8 @@ public class TrainStationBlockEntity extends AbstractTerminalBlockEntity impleme
         if (payload.isEmpty()) {
             return;
         }
-        double distance = Math.sqrt(pos.distSqr(dest));
-        int transit = (int) Math.max(NeroLogisticsConfig.trainMinTransitTicks(),
-                Math.min((long) (distance * NeroLogisticsConfig.trainTicksPerBlock()), 1_728_000L));
-        ShipmentManager.ship(server, payload, level.dimension(), pos, level.dimension(), dest, transit);
+        ShipmentManager.ship(server, payload, level.dimension(), pos, level.dimension(), dest,
+                (int) TrainTimes.withoutTrack(pos, dest));
         TrainStationBlock.lowerArm(level, pos);
         setChanged();
     }
@@ -219,17 +234,11 @@ public class TrainStationBlockEntity extends AbstractTerminalBlockEntity impleme
         List<ItemStack> payload = collectPayload(NeroLogisticsConfig.trackedBulkPerTrip());
         if (!payload.isEmpty()) {
             ShipmentManager.shipByTrack(level, payload, pos, ends.get(this.route.block(this.route.end())), this.route,
-                    travelTicks(this.route));
+                    TrainTimes.byTrack(this.route));
             TrainStationBlock.lowerArm(level, pos);
             setChanged();
         }
         return true;
-    }
-
-    /** How long a Freight Train takes for {@code route}. */
-    public static long travelTicks(TrackRoute route) {
-        return Math.max(NeroLogisticsConfig.trainMinTransitTicks(),
-                (long) route.end() * NeroLogisticsConfig.trackedTicksPerBlock());
     }
 
     /** Take up to the per-trip bulk limit of non-empty stacks out of the buffer. */
@@ -266,11 +275,11 @@ public class TrainStationBlockEntity extends AbstractTerminalBlockEntity impleme
 
     @Nullable
     private static BlockPos nearestInRange(BlockPos pos, List<TrainStationBlockEntity> stations) {
-        double best = (double) NeroLogisticsConfig.trainMaxRange() * NeroLogisticsConfig.trainMaxRange();
+        double best = Double.MAX_VALUE;
         BlockPos nearest = null;
         for (TrainStationBlockEntity station : stations) {
             double distance = pos.distSqr(station.getBlockPos());
-            if (distance <= best && (nearest == null || distance < best)) {
+            if (distance < best && TrainTimes.inRange(pos, station.getBlockPos())) {
                 nearest = station.getBlockPos();
                 best = distance;
             }

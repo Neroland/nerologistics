@@ -2,6 +2,7 @@ package za.co.neroland.nerologistics.lifecycle;
 
 import za.co.neroland.nerologistics.conduit.RocketCargoPortBlockEntity;
 import za.co.neroland.nerologistics.dashboard.LogisticsMetrics;
+import za.co.neroland.nerologistics.freight.FreightDesk;
 import za.co.neroland.nerologistics.link.NeroLogisticsLinkEvents;
 import za.co.neroland.nerologistics.network.DronePortRegistry;
 import za.co.neroland.nerologistics.network.NetworkManager;
@@ -39,6 +40,7 @@ public final class ServerStateReset {
         ShipmentManager.clearAll();
         TrainHauls.clearAll();
         RailData.clearCache();
+        FreightDesk.clearCache();
         RouteProviders.resetAll(); // origin-pad id cache + queued Nerospace flight events
         LogisticsMetrics.clearAll();
         RocketCargoPortBlockEntity.clearAll();

@@ -1,7 +1,9 @@
 package za.co.neroland.nerologistics.rail;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 import net.minecraft.core.BlockPos;
@@ -15,13 +17,15 @@ import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
 import za.co.neroland.nerologistics.entity.FreightTrainEntity;
+import za.co.neroland.nerologistics.freight.FreightDesk;
 import za.co.neroland.nerologistics.registry.ModEntities;
 import za.co.neroland.nerologistics.ship.CargoManifest;
 import za.co.neroland.nerologistics.ship.ShipmentState;
 
 /**
  * Keeps tracked hauls on time when their track changes, and draws the trains players are near. The cargo lives in the
- * shipment queue alone, so nothing here can lose or copy an item. Never loads a chunk. Server thread only.
+ * shipment queue, or in the freight desk for colony freight, so nothing here can lose or copy an item. Never loads a
+ * chunk. Server thread only.
  */
 public final class TrainHauls {
 
@@ -45,12 +49,14 @@ public final class TrainHauls {
     /** Track was laid, bent or lifted at {@code pos}: every train still heading there looks at its way again. */
     static void trackChanged(ServerLevel level, BlockPos pos) {
         MinecraftServer server = level.getServer();
+        long now = server.overworld().getGameTime();
+        int wait = NeroLogisticsConfig.trainWaitTicks();
+        FreightDesk.cached(server).trackChanged(level.dimension(), pos, RailNetwork.graph(level), now, wait,
+                NeroLogisticsConfig.trainTicksPerBlock());
         ShipmentState state = ShipmentState.cached(server);
         if (state.count() == 0) {
             return;
         }
-        long now = server.overworld().getGameTime();
-        int wait = NeroLogisticsConfig.trainWaitTicks();
         for (CargoManifest manifest : state.snapshot()) {
             TrainRun run = manifest.run().orElse(null);
             if (run == null || !manifest.destDim().equals(level.dimension()) || run.route().indexOf(pos) < 0) {
@@ -62,6 +68,22 @@ public final class TrainHauls {
                         next.arrival(wait, NeroLogisticsConfig.trainTicksPerBlock())));
             }
         }
+    }
+
+    /** Every haul between stations and every load of colony freight under way. Read only. */
+    public static List<CargoManifest> underWay(MinecraftServer server) {
+        ShipmentState state = ShipmentState.cached(server);
+        List<CargoManifest> freight = FreightDesk.cached(server).hauls();
+        if (state.count() == 0) {
+            return freight;
+        }
+        List<CargoManifest> own = state.snapshot();
+        if (freight.isEmpty()) {
+            return own;
+        }
+        List<CargoManifest> all = new ArrayList<>(own);
+        all.addAll(freight);
+        return all;
     }
 
     /** How many cargo cars {@code stacks} fill. */
@@ -77,8 +99,8 @@ public final class TrainHauls {
 
     /** Moves the trains that are drawn, and draws or removes them as players come and go. */
     public static void tick(MinecraftServer server) {
-        ShipmentState state = ShipmentState.cached(server);
-        if (state.count() == 0 && TRAINS.isEmpty()) {
+        List<CargoManifest> hauls = underWay(server);
+        if (hauls.isEmpty() && TRAINS.isEmpty()) {
             return;
         }
         long now = server.overworld().getGameTime();
@@ -89,7 +111,7 @@ public final class TrainHauls {
             train.seen = false;
             drawn.merge(train.dimension, 1, Integer::sum);
         }
-        for (CargoManifest manifest : state.count() == 0 ? java.util.List.<CargoManifest>of() : state.snapshot()) {
+        for (CargoManifest manifest : hauls) {
             TrainRun run = manifest.run().orElse(null);
             if (run == null || run.route().end() < 1) {
                 continue;

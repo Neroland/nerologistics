@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Block;
 import za.co.neroland.nerologistics.NeroLogisticsCommon;
 import za.co.neroland.nerologistics.item.PatternCardItem;
 import za.co.neroland.nerologistics.item.TrackGaugeItem;
+import za.co.neroland.nerologistics.item.TrainStationItem;
 import za.co.neroland.nerologistics.item.WirelessTerminalItem;
 import za.co.neroland.nerologistics.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.nerologistics.storage.StorageCellItem;
@@ -87,7 +88,8 @@ public final class ModItems {
 
     // --- Stage 12: native trains --------------------------------------------
     public static final RegistryEntry<BlockItem> TRAIN_STATION_ITEM =
-            blockItem("train_station", ModBlocks.TRAIN_STATION);
+            ITEMS.register("train_station", key -> new TrainStationItem(ModBlocks.TRAIN_STATION.get(),
+                    new Item.Properties().setId(key)));
     public static final RegistryEntry<BlockItem> FREIGHT_TRACK_ITEM =
             blockItem("freight_track", ModBlocks.FREIGHT_TRACK);
     public static final RegistryEntry<BlockItem> TRACK_JUNCTION_ITEM =

@@ -31,7 +31,7 @@ public final class NeroLogisticsCommon {
      * checklist: every {@code mod_version} bump must update this constant too</b>; it is not
      * build-injected.
      */
-    public static final String MOD_VERSION = "0.19.1";
+    public static final String MOD_VERSION = "0.20.0";
 
     public static final Logger LOGGER = LoggerFactory.getLogger("NeroLogistics");
 
@@ -72,6 +72,8 @@ public final class NeroLogisticsCommon {
                         QuestPerksState.TYPE, perks, QuestPerksState.ID.toString());
             }
         });
+        // Trains for Core's freight contract (colony trade); asks nothing of the mods that use it.
+        za.co.neroland.nerologistics.freight.TrainFreight.register();
         // LAST: expose NeroLogistics to companion clients through Core's link registry. Registered
         // after everything above so a client is never told about a subsystem the mod has not finished
         // wiring, and wrapped internally so a link failure can never take the mod down.

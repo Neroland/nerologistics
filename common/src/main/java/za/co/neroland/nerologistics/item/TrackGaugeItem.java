@@ -19,9 +19,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.nerologistics.conduit.TrainStationBlockEntity;
+import za.co.neroland.nerologistics.freight.FreightDesk;
 import za.co.neroland.nerologistics.rail.RailGraph;
 import za.co.neroland.nerologistics.rail.RailNetwork;
 import za.co.neroland.nerologistics.rail.TrackRoute;
+import za.co.neroland.nerologistics.rail.TrainTimes;
 import za.co.neroland.nerologistics.registry.ModDataComponents;
 
 /**
@@ -59,6 +61,10 @@ public class TrackGaugeItem extends Item {
     }
 
     private static void readStation(ServerLevel level, ServerPlayer player, TrainStationBlockEntity station) {
+        if (TrainStationItem.carriesTrade()) {
+            tell(player, "colony", FreightDesk.cached(level.getServer())
+                    .underWay(level.dimension(), station.getBlockPos()));
+        }
         List<BlockPos> starts = RailNetwork.beside(level, station.getBlockPos());
         if (starts.isEmpty()) {
             tell(player, "no_track");
@@ -94,7 +100,7 @@ public class TrackGaugeItem extends Item {
         TrackRoute route = RailNetwork.route(level, starts, goals);
         if (route != null) {
             tell(player, "route", route.length(),
-                    String.format(Locale.ROOT, "%.1f", TrainStationBlockEntity.travelTicks(route) / 20.0D));
+                    String.format(Locale.ROOT, "%.1f", TrainTimes.byTrack(route) / 20.0D));
             light(level, player, route);
             return;
         }
