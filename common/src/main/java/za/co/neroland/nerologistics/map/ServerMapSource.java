@@ -19,9 +19,9 @@ import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
 import za.co.neroland.nerologistics.entity.DeliveryDroneEntity;
 import za.co.neroland.nerologistics.network.DronePortRegistry;
 import za.co.neroland.nerologistics.network.TrainStationRegistry;
+import za.co.neroland.nerologistics.rail.TrainHauls;
 import za.co.neroland.nerologistics.rail.TrainRun;
 import za.co.neroland.nerologistics.ship.CargoManifest;
-import za.co.neroland.nerologistics.ship.ShipmentState;
 
 /**
  * The live source: the per-dimension registries the ports and stations keep while loaded, the durable
@@ -54,7 +54,7 @@ final class ServerMapSource implements NeroLogisticsMapSource {
         long now = server.overworld().getGameTime();
         int wait = NeroLogisticsConfig.trainWaitTicks();
         List<Route> out = new ArrayList<>();
-        for (CargoManifest manifest : ShipmentState.cached(server).snapshot()) {
+        for (CargoManifest manifest : TrainHauls.underWay(server)) {
             if (dimension.equals(manifest.fromDim()) && dimension.equals(manifest.destDim())
                     && stations.contains(manifest.fromPos())) {
                 out.add(manifest.run().map(run -> new Route(manifest.fromPos(), manifest.destPos(),

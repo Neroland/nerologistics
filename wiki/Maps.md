@@ -23,6 +23,8 @@ Since 0.12.0 a route that is under way is drawn as a line pointing the way the g
 only when **both** of its ends are within 64 blocks of you, so it never points at a station or port farther
 away than the markers would show. Several drones flying the same run draw one line.
 
+Colony trade by train is drawn the same way.
+
 A line is **flowing** while something moves along it, and **stalled** while a Freight Train waits at broken track.
 NeroLogistics only knows a route while it is in use. A load station
 or an export port picks its destination afresh for each haul or dispatch, so there is no idle or stalled

@@ -11,7 +11,15 @@
   logistics network); add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerologistics`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerologistics`. Author: **Neroland**.
-- Version: **0.19.1** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.38.1). 0.19.0 adds
+- Version: **0.20.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.39.0). 0.20.0 adds
+  **colony freight** (`freight/`), the provider `nerologistics:train` for Core's freight contract: `TrainFreight` over the
+  `World` seam, the pure `FreightPlan` (which two stations, with the ordinary haul's rules; load/unload mode is ignored,
+  because freight never enters a station's buffer) and `FreightDesk`, the `SavedData` `nerologistics:colony_freight` with
+  every station's position and line, Core's `FreightHold` and the trips. A trip is a `TrainRun`; `TrainHauls.underWay` adds
+  the desk's trips to the shipment queue for the drawn trains, the map and the link module, as a read-only picture. Stations
+  are recorded on their first tick, forgotten when broken and checked against loaded chunks before use; no chunk is loaded.
+  Never put freight in a station, in `ShipmentState` or in a player's hands. Timing for both kinds of haul is in
+  `rail/TrainTimes`. Setting `colonyFreight`. 0.19.0 adds
   **Freight Track and trains** (`rail/`): pure `RailGraph` (the saved track map, `RailData`, per dimension), `TrackLayout`
   (curves and slopes), `TrackRoute` and `TrainRun` (the timetable, saved on the `CargoManifest`); `RailNetwork` keeps the
   map in step with loaded chunks (`getChunkNow` only, never loads one) and `TrainHauls` draws the unsaved

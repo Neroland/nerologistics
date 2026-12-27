@@ -122,6 +122,8 @@ positions and ticks — no player data) so its dashboard stays right across rest
 dashboard's per-dimension throughput totals themselves (keyed by dimension id only — no player data).
 Since 0.19.0 it also keeps a map of placed Freight Track per dimension (block positions and shapes only, never who
 laid a piece), and a haul on track remembers its route and timetable.
+Since 0.20.0 it also keeps where Train Stations stand and the line name each was given, and the goods, stations and times
+of colony trade by train. It never keeps who placed a station or who owns a colony.
 
 ### Quest perks (NeroQuests or any quest pack, optional)
 

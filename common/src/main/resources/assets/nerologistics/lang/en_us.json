@@ -134,6 +134,8 @@
 
   "block.nerologistics.train_station": "Train Station",
   "item.nerologistics.train_station": "Train Station",
+  "tooltip.nerologistics.train_station.colony": "Colonies trade by train between stations on their own ground",
+  "freight.nerologistics.train": "Freight Train",
   "block.nerologistics.train_station.mode": "Train station: %s",
   "block.nerologistics.train_station.mode.load": "load (send)",
   "block.nerologistics.train_station.mode.unload": "unload (receive)",
@@ -144,6 +146,7 @@
   "item.nerologistics.track_junction": "Track Junction",
   "entity.nerologistics.freight_train": "Freight Train",
   "item.nerologistics.track_gauge": "Track Gauge",
+  "item.nerologistics.track_gauge.colony": "A colony can trade through this station. Colony loads under way: %s",
   "item.nerologistics.track_gauge.no_track": "No track touches this station",
   "item.nerologistics.track_gauge.no_partner": "%s pieces of track, and no station with track to trade with",
   "item.nerologistics.track_gauge.marked": "Start marked on a line of %s pieces. Use the gauge on another piece to measure.",

@@ -80,7 +80,7 @@ in game. And the **shipping class lives on the port, not the shipment**, which i
 
 ### `trains`
 
-Hauls under way on [Freight Track](Trains.md), when the station they left or the one they are going to is in range.
+Hauls under way on [Freight Track](Trains.md), when the station they left or the one they are going to is in range. Colony trade on track counts too.
 `trains` holds up to 64 rows:
 
 - `id` (made up for each trip), `track_blocks` (the length of the route) and `progress` (0 to 1);

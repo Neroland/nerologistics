@@ -79,6 +79,9 @@ public final class NeroLogisticsConfig {
     private static final ConfigValue<Integer> MAX_VISIBLE_TRAINS = SCHEMA.intRange("maxVisibleTrains",
             16, 0, 256, true, "most Freight Trains drawn at once in one dimension");
 
+    private static final ConfigValue<Boolean> COLONY_FREIGHT = SCHEMA.bool("colonyFreight",
+            true, true, "let colonies send their trade by train between Train Stations on their own ground");
+
     // --- Stage 11: drone ports ---------------------------------------------
     private static final ConfigValue<Integer> MAX_DRONES_PER_PORT = SCHEMA.intRange("maxDronesPerPort",
             8, 1, 256, true, "hard cap on drones (parallel lanes) a single drone port counts");
@@ -356,6 +359,10 @@ public final class NeroLogisticsConfig {
 
     public static int maxVisibleTrains() {
         return MAX_VISIBLE_TRAINS.get();
+    }
+
+    public static boolean colonyFreight() {
+        return COLONY_FREIGHT.get();
     }
 
     public static int maxDronesPerPort() {

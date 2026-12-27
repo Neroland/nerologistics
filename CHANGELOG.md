@@ -5,6 +5,27 @@ All notable changes to **NeroLogistics** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.20.0] - 2026-12-27
+
+### Added
+
+- Colonies can trade by train. When a Train Station stands on the ground of each of two colonies, a trade lane between
+  them can send its goods from one station to the other, with Freight Track or without it. This needs a version of
+  NeroColonies with trade lanes.
+- On track, colony goods ride a Freight Train you can watch. It takes the same time and holds as much as any other train,
+  and it waits at broken track the same way.
+- Colony goods stay apart from yours. They never enter a station's buffer, and they wait at the other end until the colony
+  collects them. If a station at either end is gone when the train arrives, the goods go back to the sender.
+- With NeroColonies installed, the Train Station's tooltip mentions colony trade, and the Track Gauge shows how many colony
+  loads are on their way to or from a station.
+- The server setting `colonyFreight` turns this off. It is on by default.
+
+### Changed
+
+- Requires Neroland Core 1.39.0.
+- Updated the Neroland build plugins to 0.6.3.
+- Stations in worlds from older versions become known to colonies the first time someone is near them.
+
 ## [0.19.1] - 2026-12-26
 
 ### Changed

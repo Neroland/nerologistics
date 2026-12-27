@@ -77,6 +77,18 @@ public class TrainStationBlock extends OrientedDeviceBlock {
         }
     }
 
+    //? if <1.21.5 {
+    /*// From 1.21.5 the block entity reports this itself.
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
+        if (level instanceof ServerLevel serverLevel && !state.is(newState.getBlock())) {
+            za.co.neroland.nerologistics.freight.FreightDesk.cached(serverLevel.getServer())
+                    .stationGone(serverLevel.dimension(), pos);
+        }
+    }
+    *///?}
+
     protected MapCodec<TrainStationBlock> codec() {
         return CODEC;
     }

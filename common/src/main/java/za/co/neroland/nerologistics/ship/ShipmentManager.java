@@ -22,6 +22,7 @@ import org.jetbrains.annotations.Nullable;
 import za.co.neroland.nerologistics.conduit.TrainStationBlock;
 import za.co.neroland.nerologistics.config.NeroLogisticsConfig;
 import za.co.neroland.nerologistics.dashboard.LogisticsMetrics;
+import za.co.neroland.nerologistics.freight.TrainFreight;
 import za.co.neroland.nerologistics.quest.QuestHooks;
 import za.co.neroland.nerologistics.link.NeroLogisticsLinkEvents;
 import za.co.neroland.nerologistics.rail.RailNetwork;
@@ -143,6 +144,7 @@ public final class ShipmentManager {
         RouteProviders.tickAll(server); // Nerospace flight-event drain + reconciliation (no-op when idle)
         RailNetwork.tick(server);
         TrainHauls.tick(server);
+        TrainFreight.tick(server);
         long now = server.overworld().getGameTime();
         // The per-tick path reads the instance cached for this server; the full guarded accessor (which
         // also keeps the recovery backup fresh) runs once a second. Empty queue = no further work.
