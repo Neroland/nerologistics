@@ -11,7 +11,8 @@
   logistics network); add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerologistics`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerologistics`. Author: **Neroland**.
-- Version: **0.20.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.39.0). 0.20.0 adds
+- Version: **0.21.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.39.2). 0.21.0 gives the block
+  textures the Neroland block style. 0.20.0 adds
   **colony freight** (`freight/`), the provider `nerologistics:train` for Core's freight contract: `TrainFreight` over the
   `World` seam, the pure `FreightPlan` (which two stations, with the ordinary haul's rules; load/unload mode is ignored,
   because freight never enters a station's buffer) and `FreightDesk`, the `SavedData` `nerologistics:colony_freight` with
@@ -104,6 +105,9 @@
 
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
+- **Block textures go through `tools/neroland_style.py`** (`save_block` from a generator, `--check` to verify). It keeps
+  every pixel's colour and only changes shading, with one fixed curve for every texture. See-through textures (the duct
+  tubes) and names with `glow` or `screen` are left as drawn. Never run a hue change over a block.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports.
