@@ -11,10 +11,9 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image
-
 from gen_crafting_art import (ASSETS, BRASS, BRASS_D, BRASS_L, CARD, CARD_D, CARD_L, DARK, EDGE, GLOW, GLOW_L, HULL,
-                              LINE, PLATE, TEAL, TEAL_D, Sheet, around, element, grain, model, strip)
+                              LINE, PLATE, TEAL, TEAL_D, Sheet, around, element, grain, image_matches, model, strip,
+                              write_image)
 
 TEAL_L = "#c4fff4"
 WHITE_D, WHITE, WHITE_L = "#8f9bb0", "#c3ccdb", "#eef2f8"
@@ -368,10 +367,10 @@ def main():
     for name, image in images.items():
         path = ASSETS / "textures" / (name + ".png")
         if check:
-            if not path.exists() or Image.open(path).convert("RGBA").tobytes() != image.tobytes():
+            if not image_matches(image, path):
                 stale.append(path.name)
         else:
-            image.save(path)
+            write_image(image, path)
     for name, data in texts.items():
         path = ASSETS / name
         text = json.dumps(data, indent=2) + "\n"

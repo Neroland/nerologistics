@@ -12,6 +12,8 @@ from pathlib import Path
 
 from PIL import Image
 
+import neroland_style
+
 ASSETS = Path(__file__).resolve().parent.parent / "common/src/main/resources/assets/nerologistics"
 
 LINE, DARK, HULL, PLATE, EDGE = "#14171e", "#1b1f28", "#2a303c", "#3a4252", "#566178"
@@ -19,6 +21,30 @@ BRASS_D, BRASS, BRASS_L = "#7d5a22", "#c08f3c", "#f0c96a"
 GLOW, GLOW_L = "#ffb43c", "#ffe9a8"
 CARD_D, CARD, CARD_L = "#a89a78", "#d8cba4", "#efe6c8"
 TEAL_D, TEAL = "#1d5b5c", "#4fd0c4"
+
+
+def is_block(path):
+    return path.parent == ASSETS / "textures/block"
+
+
+def write_image(image, path):
+    """Block textures get the Neroland block style on the way out; everything else is saved as drawn."""
+    if is_block(path):
+        neroland_style.save_block(image, str(path))
+    else:
+        image.save(path)
+
+
+def image_matches(image, path):
+    """Whether the file holds what write_image would write."""
+    if not path.exists():
+        return False
+    if is_block(path):
+        image = neroland_style.finish(image, path.stem, ASSETS.name)
+    with Image.open(path) as current:
+        if is_block(path) and not neroland_style.is_finished(current):
+            return False
+        return current.size == image.size and current.convert("RGBA").tobytes() == image.tobytes()
 
 
 class Sheet:
@@ -216,10 +242,10 @@ def main():
     for name, image in images.items():
         path = ASSETS / "textures" / (name + ".png")
         if check:
-            if not path.exists() or Image.open(path).convert("RGBA").tobytes() != image.tobytes():
+            if not image_matches(image, path):
                 stale.append(path.name)
         else:
-            image.save(path)
+            write_image(image, path)
     for name, data in texts.items():
         path = ASSETS / name
         text = json.dumps(data, indent=2) + "\n"

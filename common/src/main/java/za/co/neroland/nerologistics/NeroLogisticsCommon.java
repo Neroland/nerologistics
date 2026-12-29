@@ -31,7 +31,7 @@ public final class NeroLogisticsCommon {
      * checklist: every {@code mod_version} bump must update this constant too</b>; it is not
      * build-injected.
      */
-    public static final String MOD_VERSION = "0.20.0";
+    public static final String MOD_VERSION = "0.21.0";
 
     public static final Logger LOGGER = LoggerFactory.getLogger("NeroLogistics");
 
